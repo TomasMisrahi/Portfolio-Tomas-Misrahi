@@ -13,10 +13,10 @@
   <meta name="description" content="Especialista en Marketing Digital orientado a performance, analítica avanzada (GA4), CRO, base Full-Stack y soluciones con Inteligencia Artificial." />
   <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
 
-  <!-- Tipografías editoriales de la referencia: Inter Tight (Display + Light Italic) & DM Sans (Body/UI) -->
+  <!-- Tipografía editorial variable (DM Sans opsz 9..40, pesos finos 200..700 + cursiva liviana) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&amp;family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,300;1,400&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200..700;1,9..40,200..500&amp;display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
   <script>
@@ -34,13 +34,13 @@
           },
           fontFamily: {
             sans: ['DM Sans', 'sans-serif'],
-            display: ['Inter Tight', 'DM Sans', 'sans-serif']
+            display: ['DM Sans', 'sans-serif']
           }
         }
       }
     };
   </script>
-  <link rel="stylesheet" href="./assets/css/v2.css?v=7" />
+  <link rel="stylesheet" href="./assets/css/v2.css?v=8" />
 </head>
 
 <body class="bg-[#090605] text-[#FAF8F5] antialiased selection:bg-[#F35B1A] selection:text-white">
@@ -163,19 +163,19 @@
 
         <!-- Left Display Block -->
         <div class="lg:col-span-8">
-          <div class="v2-eyebrow mb-4 sm:mb-5 v2-hero-enter v2-hero-delay-1">
+          <div class="v2-eyebrow mb-8 sm:mb-10 v2-hero-enter v2-hero-delay-1">
             Especialista en Marketing Digital
           </div>
 
           <div class="relative">
-            <h1 class="font-display uppercase text-white text-[clamp(2.65rem,8.3vw,7.5rem)] leading-[0.88] font-medium tracking-[-0.045em] v2-hero-enter v2-hero-delay-2">
+            <h1 class="v2-hero-title font-display uppercase text-white text-[clamp(2.55rem,7.8vw,7.1rem)] leading-[0.89] tracking-[-0.045em] v2-hero-enter v2-hero-delay-2">
               <span class="block">DISEÑO</span>
               <span class="block">CRECIMIENTO</span>
               <span class="block font-display-italic text-white/95">DIGITAL</span>
             </h1>
 
             <!-- Signature Glass Micro-Tag (mirrors "DIFFERENT THINKING", aligned beside DISEÑO on line 1 above CRECIMIENTO) -->
-            <div class="hidden xl:block xl:absolute xl:left-[clamp(23.5rem,29.5vw,27.5rem)] xl:top-[3%] v2-glass-tag rounded-xl px-4 py-3 max-w-[215px] v2-hero-enter v2-hero-delay-3">
+            <div class="hidden xl:block xl:absolute xl:left-[clamp(25rem,31.5vw,29.5rem)] xl:top-[3%] v2-glass-tag rounded-xl px-4 py-3 max-w-[215px] v2-hero-enter v2-hero-delay-3">
               <p class="text-[10px] font-semibold uppercase tracking-[0.12em] text-white mb-1">ENFOQUE HÍBRIDO</p>
               <p class="text-[11px] leading-snug text-white/75">Estrategia, analítica avanzada y código bajo un mismo perfil.</p>
             </div>
@@ -222,11 +222,11 @@
         <!-- Bottom-Left Twin Stat Cards (Warm Cream + Frosted Glass) -->
         <div class="lg:col-span-4 grid grid-cols-2 gap-3">
           <div class="v2-card-cream v2-hover-lift rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-h-[120px]">
-            <p class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#120D0B]">+80</p>
+            <p class="font-display text-3xl sm:text-4xl font-normal tracking-tight text-[#120D0B]">+80</p>
             <p class="text-[11px] leading-snug text-[#6B615A] mt-3">Formularios CRM y reportes automatizados</p>
           </div>
           <div class="v2-glass v2-hover-lift rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-h-[120px]">
-            <p class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white">+40%</p>
+            <p class="font-display text-3xl sm:text-4xl font-normal tracking-tight text-white">+40%</p>
             <p class="text-[11px] leading-snug text-white/75 mt-3">Crecimiento sostenido en tráfico orgánico</p>
           </div>
         </div>
@@ -302,7 +302,7 @@
           <div class="v2-eyebrow">Metodología</div>
         </div>
         <div class="lg:col-span-8" data-motion="from-right" data-motion-stagger="0.12">
-          <h2 class="font-display uppercase text-[clamp(2.1rem,4.6vw,3.9rem)] leading-[0.98] font-medium tracking-[-0.035em] text-white">
+          <h2 class="font-display uppercase text-[clamp(2.1rem,4.6vw,3.9rem)] leading-[0.98] font-normal tracking-[-0.04em] text-white">
             TRANSFORMO DATOS EN <span class="text-[#F35B1A]">CRECIMIENTO Y VENTAS REALES</span>
           </h2>
         </div>
@@ -358,7 +358,7 @@
             <div class="absolute bottom-5 left-5 right-5 z-20 flex items-center">
               <div class="inline-flex items-center gap-3 rounded-full bg-black/55 backdrop-blur-md border border-white/15 pl-1.5 pr-4 py-1.5">
                 <span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center text-xs font-bold text-white">+3</span>
-                <span class="text-xs text-white/85">años impulsando marketing digital</span>
+                <span class="text-xs text-white/85">años impulsando negocios</span>
               </div>
             </div>
           </div>
@@ -470,7 +470,7 @@
           <div class="v2-eyebrow">Servicios</div>
         </div>
         <div class="lg:col-span-8 lg:text-right" data-motion="from-right" data-motion-stagger="0.12">
-          <h2 class="font-display uppercase text-[clamp(2.1rem,4.6vw,3.9rem)] leading-[0.98] font-medium tracking-[-0.035em] text-white">
+          <h2 class="font-display uppercase text-[clamp(2.1rem,4.6vw,3.9rem)] leading-[0.98] font-normal tracking-[-0.04em] text-white">
             <span class="text-[#F35B1A]">CÓMO ESCALO</span> NEGOCIOS<br class="hidden sm:inline" /> DE ALTO RENDIMIENTO
           </h2>
         </div>
@@ -633,7 +633,7 @@
           <div class="v2-eyebrow mb-4 lg:mb-0">Inteligencia Artificial</div>
         </div>
         <div class="lg:col-span-8" data-motion="from-right" data-motion-stagger="0.1">
-          <h2 class="font-display uppercase text-[clamp(2.1rem,4.6vw,3.9rem)] leading-[0.98] font-medium tracking-[-0.035em] text-white mb-4">
+          <h2 class="font-display uppercase text-[clamp(2.1rem,4.6vw,3.9rem)] leading-[0.98] font-normal tracking-[-0.04em] text-white mb-4">
             SOLUCIONES &amp; <span class="text-[#F35B1A]">HERRAMIENTAS IA</span>
           </h2>
           <p class="text-sm sm:text-base text-[#9F958E] max-w-2xl leading-relaxed">
@@ -811,7 +811,7 @@
           <div class="v2-eyebrow mb-4 lg:mb-0">Casos de Éxito</div>
         </div>
         <div class="lg:col-span-8" data-motion="from-right" data-motion-stagger="0.1">
-          <h2 class="font-display uppercase text-[clamp(2.1rem,4.6vw,3.9rem)] leading-[0.98] font-medium tracking-[-0.035em] text-white mb-4">
+          <h2 class="font-display uppercase text-[clamp(2.1rem,4.6vw,3.9rem)] leading-[0.98] font-normal tracking-[-0.04em] text-white mb-4">
             <span class="text-[#F35B1A]">RESULTADOS</span> MEDIBLES<br class="hidden sm:inline" /> EN PRODUCCIÓN
           </h2>
           <p class="text-sm sm:text-base text-[#9F958E] max-w-2xl leading-relaxed">
@@ -924,7 +924,7 @@
           <div class="v2-eyebrow">Trayectoria</div>
         </div>
         <div class="lg:col-span-8" data-motion="from-right" data-motion-stagger="0.1">
-          <h2 class="font-display uppercase text-[clamp(2.1rem,4.6vw,3.9rem)] leading-[0.98] font-medium tracking-[-0.035em] text-white">
+          <h2 class="font-display uppercase text-[clamp(2.1rem,4.6vw,3.9rem)] leading-[0.98] font-normal tracking-[-0.04em] text-white">
             EXPERIENCIA <span class="text-[#F35B1A]">PROFESIONAL</span>
           </h2>
         </div>
@@ -1095,7 +1095,7 @@
       <!-- Top Centered Header + Direct Contact Pills -->
       <div class="relative z-10 text-center max-w-3xl mx-auto mb-12 sm:mb-14" data-motion="from-bottom">
         <div class="v2-eyebrow mb-5">Contacto</div>
-        <h2 class="font-display uppercase text-[clamp(2.4rem,5.8vw,4.6rem)] leading-[0.95] font-medium tracking-[-0.035em] text-white mb-5">
+        <h2 class="font-display uppercase text-[clamp(2.4rem,5.8vw,4.6rem)] leading-[0.95] font-normal tracking-[-0.04em] text-white mb-5">
           IMPULSEMOS TU <span class="font-display-italic text-[#F35B1A]">CRECIMIENTO</span>
         </h2>
         <p class="text-sm sm:text-base text-[#A89E96] leading-relaxed mb-8">

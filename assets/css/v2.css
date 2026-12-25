@@ -80,17 +80,24 @@ section {
   }
 }
 
-/* Display Typography matching Reference */
+/* Display Typography matching Reference (slender geometric DM Sans variable optical cut) */
 .font-display {
-  font-family: 'Inter Tight', 'DM Sans', sans-serif;
-  letter-spacing: -0.035em;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.04em;
+}
+
+.v2-hero-title {
+  font-weight: 280;
+  font-variation-settings: 'wght' 280, 'opsz' 40;
 }
 
 .font-display-italic {
-  font-family: 'Inter Tight', 'DM Sans', sans-serif;
-  font-weight: 300;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 215;
   font-style: italic;
-  letter-spacing: -0.025em;
+  font-variation-settings: 'wght' 215, 'opsz' 40;
+  letter-spacing: -0.03em;
 }
 
 /* Hero Container & Studio Backlight Composition */
