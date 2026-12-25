@@ -1,5 +1,10 @@
 User-agent: *
 Allow: /
+Disallow: /old
+Disallow: /old.html
+Disallow: /old-en
+Disallow: /old-en.html
+Disallow: /version-vieja
 
 # Motores de Inteligencia Artificial & Buscadores Generativos (GEO / AEO)
 User-agent: GPTBot
@@ -45,4 +50,3 @@ User-agent: Bingbot
 Allow: /
 
 Sitemap: https://portfolio-tomas-misrahi.netlify.app/sitemap.xml
-

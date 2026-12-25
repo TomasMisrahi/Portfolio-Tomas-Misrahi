@@ -476,16 +476,17 @@ window.selectServiceAndScroll = function (serviceValue) {
   }
 };
 
-// 7. Netlify Form AJAX Submit Handler
+// 7. Netlify Form AJAX Submit Handler (Bilingual ES / EN)
 const v2Form = document.querySelector('form[name="contacto"]');
 if (v2Form) {
+  const isEnPage = (document.documentElement.lang || '').toLowerCase().startsWith('en');
   v2Form.addEventListener('submit', function (e) {
     e.preventDefault();
     const submitBtn = v2Form.querySelector('button[type="submit"]');
     const labelSpan = submitBtn.querySelector('.v2-submit-label');
     const originalText = labelSpan ? labelSpan.textContent : submitBtn.textContent;
 
-    if (labelSpan) labelSpan.textContent = 'ENVIANDO...';
+    if (labelSpan) labelSpan.textContent = isEnPage ? 'SENDING...' : 'ENVIANDO...';
     submitBtn.disabled = true;
     submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
 
@@ -499,13 +500,13 @@ if (v2Form) {
       .then(() => {
         if (typeof window.gtag === 'function') {
           window.gtag('event', 'generate_lead', {
-            event_category: 'Contacto',
-            event_label: 'Envio Formulario Portfolio V2',
+            event_category: isEnPage ? 'Contact' : 'Contacto',
+            event_label: isEnPage ? 'Portfolio Contact Form EN' : 'Envio Formulario Portfolio ES',
             form_name: 'contacto',
-            language: 'es',
+            language: isEnPage ? 'en' : 'es',
           });
         }
-        if (labelSpan) labelSpan.textContent = '¡MENSAJE ENVIADO!';
+        if (labelSpan) labelSpan.textContent = isEnPage ? 'MESSAGE SENT!' : '¡MENSAJE ENVIADO!';
         submitBtn.classList.remove('v2-btn-orange');
         submitBtn.style.backgroundColor = '#16A34A';
         v2Form.reset();
@@ -519,7 +520,7 @@ if (v2Form) {
         }, 4500);
       })
       .catch(() => {
-        if (labelSpan) labelSpan.textContent = 'ERROR AL ENVIAR — REINTENTAR';
+        if (labelSpan) labelSpan.textContent = isEnPage ? 'ERROR SENDING — RETRY' : 'ERROR AL ENVIAR — REINTENTAR';
         submitBtn.style.backgroundColor = '#DC2626';
         setTimeout(() => {
           if (labelSpan) labelSpan.textContent = originalText;
