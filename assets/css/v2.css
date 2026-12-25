@@ -54,7 +54,14 @@ section {
   color: #ffffff;
 }
 
-/* Unified 80% Desktop Container + Clean Mobile Width */
+/* Hero Wide Stage Container (grand ~96% desktop framing with slim margin, like reference) */
+.v2-hero-container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Inner Editorial Sections Container (~86% desktop width: visibly stepped inward from Hero, without excess side void) */
 .v2-container {
   width: 100%;
   margin-left: auto;
@@ -62,9 +69,14 @@ section {
 }
 
 @media (min-width: 1024px) {
+  .v2-hero-container {
+    width: 96%;
+    max-width: 1840px;
+  }
+
   .v2-container {
-    width: 80%;
-    max-width: 1360px;
+    width: 86%;
+    max-width: 1580px;
   }
 }
 
