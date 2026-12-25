@@ -1,16 +1,11 @@
 # Official English landing route (/en)
-/en/              /en             301!
 /en               /en.html        200
 
 # Archived V1 portfolio routes for side-by-side comparison (noindex)
-/old/             /old            301!
 /old              /old.html       200
-/version-vieja/   /version-vieja  301!
 /version-vieja    /old.html       200
-/old-en/          /old-en         301!
 /old-en           /old-en.html    200
 
 # Redirect former V2 preview URLs to official home
 /v2               /               301!
-/v2/              /               301!
 /v2.html          /               301!
