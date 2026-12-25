@@ -123,50 +123,52 @@ section {
     linear-gradient(180deg, rgba(10, 6, 4, 0.42) 0%, rgba(10, 6, 4, 0) 26%, rgba(10, 6, 4, 0) 68%, rgba(10, 6, 4, 0.64) 100%);
 }
 
-/* Ambient Atmospheric Glows bridging Dark Sections (80% current section / 20% bleeding into next) */
+/* Pronounced Lunar Semicircle Halos bridging Dark Sections (80% current section / 20% bleeding into next) */
 .v2-glow-left,
 .v2-glow-right {
   position: absolute;
-  width: min(960px, 95vw);
-  height: 740px;
-  bottom: -175px;
+  width: 560px;
+  height: 560px;
+  bottom: -120px;
   border-radius: 9999px;
   background: radial-gradient(
-    ellipse 68% 64% at 50% 50%,
-    rgba(243, 91, 26, 0.36) 0%,
-    rgba(210, 68, 16, 0.22) 36%,
-    rgba(130, 38, 9, 0.10) 62%,
-    transparent 80%
+    circle at 50% 50%,
+    rgba(255, 108, 28, 0.58) 0%,
+    rgba(243, 91, 26, 0.44) 22%,
+    rgba(196, 62, 14, 0.28) 44%,
+    rgba(128, 36, 8, 0.14) 64%,
+    rgba(64, 18, 4, 0.05) 80%,
+    transparent 94%
   );
-  filter: blur(68px);
+  filter: blur(16px);
   pointer-events: none;
   z-index: 0;
   will-change: transform;
 }
 
 .v2-glow-left {
-  left: -24%;
+  left: -260px;
 }
 
 .v2-glow-right {
-  right: -24%;
+  right: -260px;
 }
 
 @media (min-width: 1024px) {
   .v2-glow-left,
   .v2-glow-right {
-    width: min(1240px, 80vw);
-    height: 960px;
-    bottom: -240px;
-    filter: blur(76px);
+    width: 820px;
+    height: 820px;
+    bottom: -175px;
+    filter: blur(20px);
   }
 
   .v2-glow-left {
-    left: -20%;
+    left: -375px;
   }
 
   .v2-glow-right {
-    right: -20%;
+    right: -375px;
   }
 }
 
