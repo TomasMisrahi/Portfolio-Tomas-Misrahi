@@ -530,3 +530,254 @@ if (v2Form) {
       });
   });
 }
+
+// 8. Custom Glowing Orange Comet-Dot Pointer (Desktop fine-pointer only)
+(function initCometCursor() {
+  const canvas = document.getElementById('v2CursorCanvas');
+  if (!canvas) return;
+
+  const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+  if (!finePointerQuery.matches) return;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let width = window.innerWidth;
+  let height = window.innerHeight;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function resizeCanvas() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeCanvas();
+
+  // State
+  let hasPointer = false;
+  let isInsideWindow = false;
+  let isHoveringInteractive = false;
+  let isPointerDown = false;
+
+  let targetX = -100;
+  let targetY = -100;
+  let headX = -100;
+  let headY = -100;
+
+  let visibilityAlpha = 0;
+  let currentRadius = 4.6;
+  let currentHoverMix = 0;
+
+  const TRAIL_LIFE_MS = 360;
+  const MAX_TRAIL_POINTS = 72;
+  const FOLLOW_SPEED = 14.5; // Smooth exponential follow slightly behind native cursor
+  const trail = [];
+
+  let rafId = null;
+  let lastFrameTime = performance.now();
+
+  const INTERACTIVE_SELECTOR = 'a, button, input, textarea, select, label, [role="button"], .v2-service-card';
+
+  function startLoop() {
+    if (rafId !== null) return;
+    lastFrameTime = performance.now();
+    rafId = requestAnimationFrame(renderFrame);
+  }
+
+  function onPointerMove(e) {
+    if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+
+    targetX = e.clientX;
+    targetY = e.clientY;
+
+    if (!hasPointer || visibilityAlpha < 0.04) {
+      headX = targetX;
+      headY = targetY;
+      trail.length = 0;
+      hasPointer = true;
+    }
+
+    isInsideWindow = true;
+    const el = e.target && e.target.closest ? e.target.closest(INTERACTIVE_SELECTOR) : null;
+    isHoveringInteractive = Boolean(el);
+    startLoop();
+  }
+
+  function onMouseLeave() {
+    isInsideWindow = false;
+    isHoveringInteractive = false;
+    isPointerDown = false;
+    startLoop();
+  }
+
+  function onPointerDown(e) {
+    if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+    isPointerDown = true;
+    startLoop();
+  }
+
+  function onPointerUp() {
+    isPointerDown = false;
+    startLoop();
+  }
+
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
+  window.addEventListener('pointerdown', onPointerDown, { passive: true });
+  window.addEventListener('pointerup', onPointerUp, { passive: true });
+  document.documentElement.addEventListener('mouseleave', onMouseLeave, { passive: true });
+  window.addEventListener('blur', onMouseLeave, { passive: true });
+  window.addEventListener('resize', () => {
+    resizeCanvas();
+    if (hasPointer) startLoop();
+  }, { passive: true });
+
+  function renderFrame(now) {
+    const dt = Math.min(Math.max((now - lastFrameTime) / 1000, 0.001), 0.05);
+    lastFrameTime = now;
+
+    // Smooth exponential follow (frame-rate independent)
+    const followAlpha = 1 - Math.exp(-dt * FOLLOW_SPEED);
+    headX += (targetX - headX) * followAlpha;
+    headY += (targetY - headY) * followAlpha;
+
+    // Visibility & hover transitions
+    const targetVisibility = hasPointer && isInsideWindow ? 1 : 0;
+    const visStep = 1 - Math.exp(-dt * (targetVisibility > visibilityAlpha ? 18 : 12));
+    visibilityAlpha += (targetVisibility - visibilityAlpha) * visStep;
+    if (Math.abs(targetVisibility - visibilityAlpha) < 0.004) {
+      visibilityAlpha = targetVisibility;
+    }
+
+    const targetHoverMix = isHoveringInteractive ? 1 : 0;
+    currentHoverMix += (targetHoverMix - currentHoverMix) * (1 - Math.exp(-dt * 14));
+
+    const baseRadius = isPointerDown ? 3.5 : (4.6 + currentHoverMix * 1.9);
+    currentRadius += (baseRadius - currentRadius) * (1 - Math.exp(-dt * 18));
+
+    // Append current head position into trail when moving
+    if (visibilityAlpha > 0.02) {
+      const lastPoint = trail[trail.length - 1];
+      const dx = lastPoint ? headX - lastPoint.x : 999;
+      const dy = lastPoint ? headY - lastPoint.y : 999;
+      if (dx * dx + dy * dy >= 0.64) {
+        trail.push({ x: headX, y: headY, t: now });
+        if (trail.length > MAX_TRAIL_POINTS) {
+          trail.shift();
+        }
+      }
+    }
+
+    // Prune expired points so the comet tail retracts smoothly into the dot on stop
+    while (trail.length > 0 && now - trail[0].t > TRAIL_LIFE_MS) {
+      trail.shift();
+    }
+
+    // Clear viewport
+    ctx.clearRect(0, 0, width, height);
+
+    if (visibilityAlpha > 0.005) {
+      // Build full live curve ending precisely at (headX, headY)
+      const pts = trail.length > 0 ? trail.concat([{ x: headX, y: headY, t: now }]) : [];
+
+      // Draw smooth curved tapering comet flare behind the dot
+      if (pts.length >= 2) {
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        for (let i = 1; i < pts.length; i++) {
+          const p0 = pts[Math.max(0, i - 2)];
+          const p1 = pts[i - 1];
+          const p2 = pts[i];
+
+          const startX = i === 1 ? p1.x : (p0.x + p1.x) * 0.5;
+          const startY = i === 1 ? p1.y : (p0.y + p1.y) * 0.5;
+          const endX = i === pts.length - 1 ? p2.x : (p1.x + p2.x) * 0.5;
+          const endY = i === pts.length - 1 ? p2.y : (p1.y + p2.y) * 0.5;
+
+          const age = Math.min(Math.max((now - p2.t) / TRAIL_LIFE_MS, 0), 1);
+          const posFactor = i / (pts.length - 1);
+          // Combine time decay and positional taper for a luminous, razor-sharp shooting-star tail
+          const strength = Math.pow(1 - age, 0.85) * Math.pow(posFactor, 0.95);
+          if (strength <= 0.01) continue;
+
+          // Pass 1: Soft burnt-orange outer reflection / halo along the curve
+          ctx.beginPath();
+          ctx.moveTo(startX, startY);
+          ctx.quadraticCurveTo(p1.x, p1.y, endX, endY);
+          ctx.strokeStyle = `rgba(243, 91, 26, ${(strength * 0.44 * visibilityAlpha).toFixed(3)})`;
+          ctx.lineWidth = 1.0 + strength * 8.0;
+          ctx.stroke();
+
+          // Pass 2: Crisp luminous fiery-orange core filament
+          const greenChannel = Math.round(108 + strength * 88); // #F36C1A -> #FFC45E near head
+          const blueChannel = Math.round(32 + strength * 80);
+          ctx.beginPath();
+          ctx.moveTo(startX, startY);
+          ctx.quadraticCurveTo(p1.x, p1.y, endX, endY);
+          ctx.strokeStyle = `rgba(255, ${greenChannel}, ${blueChannel}, ${(strength * 0.98 * visibilityAlpha).toFixed(3)})`;
+          ctx.lineWidth = 0.4 + strength * 3.0;
+          ctx.stroke();
+        }
+      }
+
+      // Outer ambient orange bloom around the dot
+      const haloRadius = (isPointerDown ? 26 : 20) + currentHoverMix * 8;
+      const haloGrad = ctx.createRadialGradient(headX, headY, 0, headX, headY, haloRadius);
+      haloGrad.addColorStop(0, `rgba(255, 138, 56, ${(0.48 * visibilityAlpha).toFixed(3)})`);
+      haloGrad.addColorStop(0.42, `rgba(243, 91, 26, ${(0.20 * visibilityAlpha).toFixed(3)})`);
+      haloGrad.addColorStop(1, 'rgba(243, 91, 26, 0)');
+      ctx.beginPath();
+      ctx.arc(headX, headY, haloRadius, 0, Math.PI * 2);
+      ctx.fillStyle = haloGrad;
+      ctx.fill();
+
+      // Subtle tactile focus ring when hovering interactive targets
+      if (currentHoverMix > 0.03) {
+        ctx.beginPath();
+        ctx.arc(headX, headY, currentRadius + 5.5, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 146, 62, ${(currentHoverMix * 0.55 * visibilityAlpha).toFixed(3)})`;
+        ctx.lineWidth = 1.15;
+        ctx.stroke();
+      }
+
+      // Main crisp circular luminous orange dot
+      const dotGrad = ctx.createRadialGradient(
+        headX - currentRadius * 0.22,
+        headY - currentRadius * 0.22,
+        currentRadius * 0.1,
+        headX,
+        headY,
+        currentRadius
+      );
+      dotGrad.addColorStop(0, `rgba(255, 224, 186, ${visibilityAlpha.toFixed(3)})`);
+      dotGrad.addColorStop(0.45, `rgba(255, 128, 44, ${visibilityAlpha.toFixed(3)})`);
+      dotGrad.addColorStop(1, `rgba(243, 91, 26, ${visibilityAlpha.toFixed(3)})`);
+
+      ctx.beginPath();
+      ctx.arc(headX, headY, currentRadius, 0, Math.PI * 2);
+      ctx.fillStyle = dotGrad;
+      ctx.fill();
+    }
+
+    // Check if settled at rest so we avoid burning idle CPU
+    const distToTarget = Math.hypot(targetX - headX, targetY - headY);
+    const isSettled =
+      trail.length === 0 &&
+      distToTarget < 0.15 &&
+      Math.abs(targetVisibility - visibilityAlpha) < 0.005 &&
+      Math.abs(targetHoverMix - currentHoverMix) < 0.008 &&
+      Math.abs(baseRadius - currentRadius) < 0.02;
+
+    if (isSettled) {
+      rafId = null;
+      if (targetVisibility === 0) {
+        ctx.clearRect(0, 0, width, height);
+      }
+    } else {
+      rafId = requestAnimationFrame(renderFrame);
+    }
+  }
+})();

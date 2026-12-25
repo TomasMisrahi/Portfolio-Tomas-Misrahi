@@ -420,6 +420,23 @@ section {
   box-shadow: 0 0 22px 5px rgba(255, 134, 52, 0.9);
 }
 
+/* Custom Glowing Comet Cursor Canvas (desktop fine-pointer only) */
+#v2CursorCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #v2CursorCanvas {
+    display: block;
+  }
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
