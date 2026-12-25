@@ -85,8 +85,75 @@ let tiltCurrent = 14;
 
 const timelineTrackEl = document.getElementById('v2TimelineTrack');
 const timelineBeamEl = document.getElementById('v2TimelineProgress');
+const connectorTrackEl = document.getElementById('v2ConnectorTrack');
+const connectorBeamEl = document.getElementById('v2ConnectorProgress');
 const timelineNodes = Array.from(document.querySelectorAll('.v2-timeline-node'));
-let timelineProgressCurrent = 0;
+
+const contactShellEl = document.getElementById('v2ContactShell');
+const contactSvgEl = document.getElementById('v2ContactBorderSvg');
+const contactPathLeft = document.getElementById('v2ContactPathLeft');
+const contactPathRight = document.getElementById('v2ContactPathRight');
+const contactGlowLeft = document.getElementById('v2ContactGlowLeft');
+const contactGlowRight = document.getElementById('v2ContactGlowRight');
+const contactJunctionTop = document.getElementById('v2ContactJunctionTop');
+const contactJunctionBottom = document.getElementById('v2ContactJunctionBottom');
+
+let spineProgressCurrent = 0;
+let borderProgressCurrent = 0;
+let contactHalfLen = 0;
+
+function buildContactBorderPaths() {
+  if (!contactShellEl || !contactSvgEl || !contactPathLeft || !contactPathRight) return;
+  const w = contactShellEl.offsetWidth;
+  const h = contactShellEl.offsetHeight;
+  if (w < 20 || h < 20) return;
+
+  const s = 1.5;
+  const r = Math.min(29, w * 0.25, h * 0.25);
+  const cx = w / 2;
+
+  contactSvgEl.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+  // Right branch: Top-Center -> Top-Right corner -> Right edge -> Bottom-Right corner -> Bottom-Center
+  const dRight = [
+    `M ${cx.toFixed(2)} ${s}`,
+    `H ${(w - r - s).toFixed(2)}`,
+    `A ${r} ${r} 0 0 1 ${(w - s).toFixed(2)} ${(r + s).toFixed(2)}`,
+    `V ${(h - r - s).toFixed(2)}`,
+    `A ${r} ${r} 0 0 1 ${(w - r - s).toFixed(2)} ${(h - s).toFixed(2)}`,
+    `H ${cx.toFixed(2)}`,
+  ].join(' ');
+
+  // Left branch: exact mirror Top-Center -> Top-Left corner -> Left edge -> Bottom-Left corner -> Bottom-Center
+  const dLeft = [
+    `M ${cx.toFixed(2)} ${s}`,
+    `H ${(r + s).toFixed(2)}`,
+    `A ${r} ${r} 0 0 0 ${s} ${(r + s).toFixed(2)}`,
+    `V ${(h - r - s).toFixed(2)}`,
+    `A ${r} ${r} 0 0 0 ${(r + s).toFixed(2)} ${(h - s).toFixed(2)}`,
+    `H ${cx.toFixed(2)}`,
+  ].join(' ');
+
+  contactPathRight.setAttribute('d', dRight);
+  contactPathLeft.setAttribute('d', dLeft);
+  if (contactGlowRight) contactGlowRight.setAttribute('d', dRight);
+  if (contactGlowLeft) contactGlowLeft.setAttribute('d', dLeft);
+
+  contactHalfLen = contactPathRight.getTotalLength();
+  [contactPathRight, contactPathLeft, contactGlowRight, contactGlowLeft].forEach((p) => {
+    if (!p) return;
+    p.style.strokeDasharray = `${contactHalfLen}`;
+    p.style.strokeDashoffset = `${contactHalfLen * (1 - borderProgressCurrent)}`;
+  });
+}
+
+buildContactBorderPaths();
+window.addEventListener('load', buildContactBorderPaths);
+if (typeof ResizeObserver === 'function' && contactShellEl) {
+  new ResizeObserver(buildContactBorderPaths).observe(contactShellEl);
+} else {
+  window.addEventListener('resize', buildContactBorderPaths);
+}
 
 function easeOutQuart(t) {
   return 1 - Math.pow(1 - t, 4);
@@ -185,22 +252,85 @@ function updateMotionFrame(time) {
     tiltPhoneEl.style.transform = `rotate(${tiltCurrent.toFixed(2)}deg) translate3d(0, ${((0.5 - progress) * 16).toFixed(2)}px, 0)`;
   }
 
-  // Update Experience vertical timeline orange beam & triangle pointer activation
+  // Update Continuous Experience Vertical Beam -> Connector Bridge -> Contact Dual-Side Perimeter Border
   if (timelineTrackEl && timelineBeamEl) {
     const trackTop = getUntransformedTop(timelineTrackEl);
     const trackHeight = Math.max(1, timelineTrackEl.offsetHeight);
-    const triggerLine = scrollY + vh * 0.62;
-    const targetFill = atPageBottom ? 1 : clamp01((triggerLine - trackTop) / trackHeight);
-    timelineProgressCurrent += (targetFill - timelineProgressCurrent) * smoothAlpha;
-    timelineBeamEl.style.transform = `scaleY(${timelineProgressCurrent.toFixed(4)})`;
+    const bridgeHeight = connectorTrackEl ? Math.max(0, connectorTrackEl.offsetHeight) : 0;
+    const totalVertical = trackHeight + bridgeHeight;
 
-    const beamBottomDocY = trackTop + trackHeight * timelineProgressCurrent;
+    const contactTop = contactShellEl
+      ? getUntransformedTop(contactShellEl)
+      : trackTop + totalVertical;
+
+    const maxScroll = Math.max(1, docHeight - vh);
+    const sStart = trackTop - vh * 0.65;
+    // Handoff triggers right as Contact top arrives at lower-mid viewport (~62%), leaving full scroll room to draw the border to 100% at page bottom
+    const sHandoff = Math.min(maxScroll - 160, contactTop - vh * 0.62);
+
+    // Stage 1: Unified vertical progress (Experience spine + Connector bridge) from 0 -> 1
+    const targetSpine = atPageBottom
+      ? 1
+      : clamp01((scrollY - sStart) / Math.max(120, sHandoff - sStart));
+    spineProgressCurrent += (targetSpine - spineProgressCurrent) * smoothAlpha;
+    if (targetSpine >= 0.999 && spineProgressCurrent >= 0.992) spineProgressCurrent = 1;
+    if (targetSpine <= 0.001 && spineProgressCurrent <= 0.004) spineProgressCurrent = 0;
+
+    const filledVerticalPx = spineProgressCurrent * totalVertical;
+    const expScale = clamp01(filledVerticalPx / trackHeight);
+    timelineBeamEl.style.transform = `scaleY(${expScale.toFixed(4)})`;
+
+    if (connectorBeamEl && bridgeHeight > 0) {
+      const bridgeScale = clamp01((filledVerticalPx - trackHeight) / bridgeHeight);
+      connectorBeamEl.style.transform = `scaleY(${bridgeScale.toFixed(4)})`;
+    }
+
+    // Activate each Experience triangle pointer as the vertical orange beam reaches it
+    const beamBottomDocY = trackTop + filledVerticalPx;
     for (let i = 0; i < timelineNodes.length; i++) {
       const nodeTop = getUntransformedTop(timelineNodes[i]);
       if (beamBottomDocY >= nodeTop - 16) {
         timelineNodes[i].classList.add('is-active');
       } else {
         timelineNodes[i].classList.remove('is-active');
+      }
+    }
+
+    // Stage 2: Contact Dual-Branch Symmetric Perimeter Border (Top-Center -> Left & Right -> Bottom-Center)
+    if (contactHalfLen > 0) {
+      // Only begins splitting outward once vertical spine has finished loading into Contact top-center
+      const rawBorder = atPageBottom
+        ? 1
+        : clamp01((scrollY - sHandoff) / Math.max(120, maxScroll - sHandoff));
+      const targetBorder = spineProgressCurrent >= 0.96 || atPageBottom ? rawBorder : 0;
+
+      borderProgressCurrent += (targetBorder - borderProgressCurrent) * smoothAlpha;
+      if (targetBorder >= 0.999 && borderProgressCurrent >= 0.992) borderProgressCurrent = 1;
+      if (targetBorder <= 0.001 && borderProgressCurrent <= 0.004) borderProgressCurrent = 0;
+
+      const offset = contactHalfLen * (1 - borderProgressCurrent);
+      const opacityStr = borderProgressCurrent > 0.004 ? '1' : '0';
+
+      [contactPathRight, contactPathLeft, contactGlowRight, contactGlowLeft].forEach((p) => {
+        if (!p) return;
+        p.style.strokeDashoffset = `${offset.toFixed(2)}`;
+        p.style.opacity = opacityStr;
+      });
+
+      if (contactJunctionTop) {
+        if (spineProgressCurrent >= 0.97) {
+          contactJunctionTop.classList.add('is-lit');
+        } else {
+          contactJunctionTop.classList.remove('is-lit');
+        }
+      }
+
+      if (contactJunctionBottom) {
+        if (borderProgressCurrent >= 0.985) {
+          contactJunctionBottom.classList.add('is-lit');
+        } else {
+          contactJunctionBottom.classList.remove('is-lit');
+        }
       }
     }
   }

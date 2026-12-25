@@ -395,6 +395,31 @@ section {
   transform: scale(1.15);
 }
 
+/* Contact Junction Spark & Dual-Branch Perimeter Glow */
+.v2-junction-dot {
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+}
+
+.v2-junction-dot.is-lit {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  box-shadow: 0 0 18px 4px rgba(243, 91, 26, 0.85);
+}
+
+.v2-junction-bottom {
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  opacity: 0;
+  transform: translate(-50%, 50%) scale(0.4);
+}
+
+.v2-junction-bottom.is-lit {
+  opacity: 1;
+  transform: translate(-50%, 50%) scale(1);
+  box-shadow: 0 0 22px 5px rgba(255, 134, 52, 0.9);
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
