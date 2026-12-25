@@ -1,0 +1,336 @@
+:root {
+  --bg-obsidian: #090605;
+  --bg-surface: #140E0B;
+  --bg-surface-elevated: #1C1410;
+  --accent-orange: #F35B1A;
+  --accent-orange-hover: #FF6E30;
+  --accent-amber: #FF8C3B;
+  --cream: #F6F1E9;
+  --cream-ink: #120D0B;
+  --cream-muted: #6B615A;
+  --ink-white: #FAF8F5;
+  --ink-muted: #9F958E;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-warm: rgba(243, 91, 26, 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--ink-white);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--ink-white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--accent-orange);
+  color: #ffffff;
+}
+
+/* Display Typography matching Reference */
+.font-display {
+  font-family: 'Inter Tight', 'DM Sans', sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.font-display-italic {
+  font-family: 'Inter Tight', 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: -0.025em;
+}
+
+/* Hero Container & Studio Backlight Composition */
+.v2-hero-shell {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(62% 85% at 62% 46%, rgba(255, 134, 52, 0.92) 0%, rgba(226, 86, 23, 0.78) 38%, rgba(114, 34, 9, 0.85) 68%, rgba(14, 8, 5, 0.98) 100%);
+  box-shadow: 0 28px 80px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+@media (min-width: 1024px) {
+  .v2-hero-shell {
+    border-radius: 34px;
+  }
+}
+
+.v2-hero-vignette {
+  background:
+    linear-gradient(90deg, rgba(10, 6, 4, 0.82) 0%, rgba(10, 6, 4, 0.38) 38%, rgba(10, 6, 4, 0.08) 65%, rgba(20, 8, 4, 0.22) 100%),
+    linear-gradient(180deg, rgba(10, 6, 4, 0.42) 0%, rgba(10, 6, 4, 0) 26%, rgba(10, 6, 4, 0) 68%, rgba(10, 6, 4, 0.62) 100%);
+}
+
+/* Ambient Atmospheric Glows behind Dark Sections */
+.v2-glow-left {
+  position: absolute;
+  width: 580px;
+  height: 580px;
+  left: -240px;
+  top: 22%;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(243, 91, 26, 0.22) 0%, rgba(180, 56, 12, 0.09) 42%, transparent 72%);
+  filter: blur(45px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.v2-glow-right {
+  position: absolute;
+  width: 620px;
+  height: 620px;
+  right: -240px;
+  top: 10%;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(243, 91, 26, 0.24) 0%, rgba(180, 56, 12, 0.1) 42%, transparent 72%);
+  filter: blur(55px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glass Surfaces */
+.v2-nav-pill {
+  background: rgba(14, 9, 7, 0.48);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.v2-glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.v2-glass-contact {
+  background: rgba(255, 200, 165, 0.16);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.45);
+}
+
+.v2-glass-tag {
+  background: rgba(18, 12, 9, 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.v2-card-dark {
+  background: linear-gradient(160deg, rgba(25, 18, 14, 0.92) 0%, rgba(15, 10, 8, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.v2-card-dark:hover {
+  border-color: rgba(243, 91, 26, 0.45);
+  box-shadow: 0 24px 48px -20px rgba(243, 91, 26, 0.18);
+}
+
+.v2-card-cream {
+  background-color: var(--cream);
+  color: var(--cream-ink);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.v2-card-cream:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.55);
+}
+
+.v2-card-orange {
+  background: linear-gradient(155deg, #FA6824 0%, #EC5010 100%);
+  color: #ffffff;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.v2-card-orange:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 54px -16px rgba(243, 91, 26, 0.48);
+}
+
+/* Eyebrow Pill Tag (exact reference style: dark pill + orange dot) */
+.v2-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.v2-eyebrow::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: var(--accent-orange);
+  flex-shrink: 0;
+}
+
+/* Signature Dual-Tone Pill CTA Buttons */
+.v2-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.32rem 0.35rem 0.32rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.v2-pill-btn:hover {
+  transform: translateY(-1px);
+}
+
+.v2-pill-btn .v2-arrow-circle {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.v2-pill-btn:hover .v2-arrow-circle svg {
+  transform: translate(1.5px, -1.5px);
+}
+
+.v2-pill-btn .v2-arrow-circle svg {
+  transition: transform 0.25s ease;
+}
+
+.v2-btn-orange {
+  background-color: var(--accent-orange);
+  color: #ffffff;
+}
+
+.v2-btn-orange:hover {
+  background-color: var(--accent-orange-hover);
+  box-shadow: 0 10px 28px -8px rgba(243, 91, 26, 0.65);
+}
+
+.v2-btn-orange .v2-arrow-circle {
+  background-color: #ffffff;
+  color: var(--accent-orange);
+}
+
+.v2-btn-cream {
+  background-color: var(--cream);
+  color: var(--cream-ink);
+}
+
+.v2-btn-cream:hover {
+  background-color: #ffffff;
+  box-shadow: 0 10px 26px -8px rgba(255, 255, 255, 0.3);
+}
+
+.v2-btn-cream .v2-arrow-circle {
+  background-color: var(--accent-orange);
+  color: #ffffff;
+}
+
+.v2-btn-glass {
+  background: rgba(15, 10, 8, 0.45);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+}
+
+.v2-btn-glass:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.v2-btn-glass .v2-arrow-circle {
+  background-color: #ffffff;
+  color: var(--cream-ink);
+}
+
+/* Floating Sticky Nav Bar when scrolled past hero */
+.v2-sticky-header {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Custom Checkbox Cards inside Contact Form */
+.v2-service-check input:checked + .v2-check-box {
+  background-color: var(--accent-orange);
+  border-color: var(--accent-orange);
+}
+
+.v2-service-check:has(input:checked) {
+  border-color: rgba(243, 91, 26, 0.8);
+  background: rgba(243, 91, 26, 0.12);
+}
+
+/* Contact CTA Container */
+.v2-contact-shell {
+  position: relative;
+  border-radius: 32px;
+  overflow: hidden;
+  background:
+    radial-gradient(65% 90% at 85% 15%, rgba(243, 91, 26, 0.28) 0%, rgba(130, 40, 10, 0.14) 45%, rgba(16, 10, 8, 0.98) 100%),
+    #110B09;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Reveal Animations */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090605;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2B1F1A;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-orange);
+}

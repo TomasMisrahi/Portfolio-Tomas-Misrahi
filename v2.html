@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090605" />
+  <meta name="color-scheme" content="dark" />
+  <!-- Evita indexación duplicada mientras v2 está en preview paralelo -->
+  <meta name="robots" content="noindex, nofollow" />
+
+  <title>Tomas Misrahi | Marketing Digital, Performance, CRO &amp; IA (Preview V2)</title>
+  <meta name="description" content="Especialista en Marketing Digital orientado a performance, analítica avanzada (GA4), CRO, base Full-Stack y soluciones con Inteligencia Artificial." />
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+
+  <!-- Tipografías editoriales de la referencia: Inter Tight (Display + Light Italic) & DM Sans (Body/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&amp;family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,300;1,400&amp;display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090605',
+            surface: '#140E0B',
+            accent: '#F35B1A',
+            cream: '#F6F1E9',
+            ink: '#120D0B',
+            muted: '#9F958E'
+          },
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            display: ['Inter Tight', 'DM Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="./assets/css/v2.css" />
+</head>
+
+<body class="bg-[#090605] text-[#FAF8F5] antialiased selection:bg-[#F35B1A] selection:text-white">
+
+  <!-- Floating Sticky Navigation (appears smoothly when scrolling past hero) -->
+  <div id="v2StickyNav"
+    class="v2-sticky-header fixed top-4 left-0 right-0 z-50 px-4 flex justify-center -translate-y-24 opacity-0 pointer-events-none">
+    <div class="v2-nav-pill rounded-full px-3 py-2 flex items-center gap-2 md:gap-4 shadow-2xl shadow-black/70 max-w-full">
+      <a href="#hero" class="pl-3 pr-2 text-base font-bold tracking-tight text-white whitespace-nowrap">
+        Misrahi<span class="text-[#F35B1A]">.</span>
+      </a>
+      <div class="hidden lg:flex items-center gap-1">
+        <a href="#hero" class="v2-section-link bg-white text-[#120D0B] px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Inicio</a>
+        <a href="#about" class="v2-section-link text-white/75 hover:text-white px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Metodología</a>
+        <a href="#services" class="v2-section-link text-white/75 hover:text-white px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Servicios</a>
+        <a href="#ai-solutions" class="v2-section-link text-white/75 hover:text-white px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Soluciones IA</a>
+        <a href="#portfolio" class="v2-section-link text-white/75 hover:text-white px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Casos</a>
+        <a href="#experience" class="v2-section-link text-white/75 hover:text-white px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Experiencia</a>
+      </div>
+      <a href="#contact" class="v2-pill-btn v2-btn-orange !py-1 !pl-4 !pr-1 !gap-2.5 !text-[11px]">
+        <span>Hablemos</span>
+        <span class="v2-arrow-circle !w-7 !h-7">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Mobile Fullscreen Navigation Drawer -->
+  <div id="v2MobileMenu"
+    class="fixed inset-0 z-[90] bg-[#090605]/95 backdrop-blur-2xl flex flex-col justify-between p-6 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="flex items-center justify-between">
+      <span class="text-xl font-bold tracking-tight text-white">Misrahi<span class="text-[#F35B1A]">.</span></span>
+      <button id="v2MobileMenuClose" aria-label="Cerrar menú"
+        class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:border-[#F35B1A] transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-5 my-auto">
+      <a href="#hero" class="font-display text-4xl font-medium uppercase text-white hover:text-[#F35B1A] transition-colors">Inicio</a>
+      <a href="#about" class="font-display text-4xl font-medium uppercase text-white hover:text-[#F35B1A] transition-colors">Metodología</a>
+      <a href="#services" class="font-display text-4xl font-medium uppercase text-white hover:text-[#F35B1A] transition-colors">Servicios</a>
+      <a href="#ai-solutions" class="font-display text-4xl font-medium uppercase text-white hover:text-[#F35B1A] transition-colors">Soluciones IA</a>
+      <a href="#portfolio" class="font-display text-4xl font-medium uppercase text-white hover:text-[#F35B1A] transition-colors">Casos de Éxito</a>
+      <a href="#experience" class="font-display text-4xl font-medium uppercase text-white hover:text-[#F35B1A] transition-colors">Experiencia</a>
+      <a href="#contact" class="font-display text-4xl font-medium uppercase text-[#F35B1A]">Contacto</a>
+    </nav>
+    <div class="flex items-center justify-between pt-6 border-t border-white/10">
+      <a href="./assets/cv/CV%20-%20Tomas%20Misrahi.pdf" download="CV - Tomas Misrahi.pdf" class="text-xs uppercase tracking-widest text-white/80 hover:text-white">Descargar CV ↓</a>
+      <a href="index.html" class="text-xs uppercase tracking-widest text-white/50 hover:text-white">Volver a V1</a>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: HERO (Exact Rounded Studio-Backlit Shell Composition)      -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="p-2.5 sm:p-4 lg:p-5">
+    <div class="v2-hero-shell max-w-[1440px] mx-auto min-h-[calc(100vh-2.5rem)] flex flex-col justify-between">
+
+      <!-- Dramatic Backlit Silhouette Portrait Placeholder (swap src when studio photo is ready) -->
+      <img
+        src="https://images.unsplash.com/photo-1767570076534-abf94ea2ec61?auto=format&amp;fit=crop&amp;w=1800&amp;q=85"
+        alt="Tomas Misrahi - Especialista en Marketing Digital &amp; Performance"
+        class="absolute inset-0 w-full h-full object-cover object-[54%_24%] mix-blend-luminosity opacity-75 scale-[1.03] pointer-events-none select-none"
+      />
+      <!-- Fiery Orange Studio Backlight + Dark Chiaroscuro Blending Layers -->
+      <div class="absolute inset-0 pointer-events-none"
+        style="background: radial-gradient(48% 72% at 60% 42%, rgba(255, 146, 62, 0.58) 0%, rgba(243, 91, 26, 0.42) 42%, rgba(92, 24, 6, 0.55) 75%, rgba(10, 6, 4, 0.92) 100%); mix-blend-mode: hard-light;"></div>
+      <div class="v2-hero-vignette absolute inset-0 pointer-events-none"></div>
+
+      <!-- TOP BAR INSIDE HERO -->
+      <header class="relative z-20 flex items-center justify-between px-5 sm:px-8 lg:px-10 pt-5 sm:pt-7">
+        <!-- Brand Wordmark -->
+        <a href="#hero" class="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-baseline gap-0.5">
+          Misrahi<span class="text-[#F35B1A] text-2xl sm:text-3xl leading-none">.</span>
+        </a>
+
+        <!-- Center Floating Pill Nav -->
+        <nav class="hidden lg:flex items-center gap-1 v2-nav-pill rounded-full p-1.5">
+          <a href="#hero" class="bg-white text-[#120D0B] px-4 py-1.5 rounded-full text-xs font-medium transition-all">Inicio</a>
+          <a href="#about" class="text-white/80 hover:text-white px-4 py-1.5 rounded-full text-xs font-medium transition-all">Metodología</a>
+          <a href="#services" class="text-white/80 hover:text-white px-4 py-1.5 rounded-full text-xs font-medium transition-all">Servicios</a>
+          <a href="#ai-solutions" class="text-white/80 hover:text-white px-4 py-1.5 rounded-full text-xs font-medium transition-all">Soluciones IA</a>
+          <a href="#portfolio" class="text-white/80 hover:text-white px-4 py-1.5 rounded-full text-xs font-medium transition-all">Casos</a>
+          <a href="#experience" class="text-white/80 hover:text-white px-4 py-1.5 rounded-full text-xs font-medium transition-all">Experiencia</a>
+          <a href="#contact" class="text-white/80 hover:text-white px-4 py-1.5 rounded-full text-xs font-medium transition-all">Contacto</a>
+        </nav>
+
+        <!-- Right Controls: CV Icon, LinkedIn Icon, Orange CTA Pill -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <a href="./assets/cv/CV%20-%20Tomas%20Misrahi.pdf" download="CV - Tomas Misrahi.pdf" title="Descargar CV (PDF)"
+            aria-label="Descargar CV"
+            class="hidden sm:inline-flex w-9 h-9 rounded-full v2-glass items-center justify-center text-white/90 hover:bg-white hover:text-[#120D0B] transition-all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/tomas-misrahi/details/certifications/" target="_blank" rel="noopener noreferrer"
+            title="Certificaciones Google" aria-label="Certificaciones Google"
+            class="hidden sm:inline-flex w-9 h-9 rounded-full v2-glass items-center justify-center text-white/90 hover:bg-white hover:text-[#120D0B] transition-all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </a>
+          <a href="#contact" class="v2-pill-btn v2-btn-orange">
+            <span>Hablemos</span>
+            <span class="v2-arrow-circle">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </span>
+          </a>
+          <button id="v2MobileMenuBtn" aria-label="Abrir menú"
+            class="lg:hidden w-9 h-9 rounded-full v2-glass flex items-center justify-center text-white">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- MIDDLE HERO CONTENT: Monumental Display Headline + Floating Contact Glass Card -->
+      <div class="relative z-20 px-5 sm:px-8 lg:px-10 pt-10 pb-8 lg:py-10 grid lg:grid-cols-12 gap-8 items-center my-auto">
+
+        <!-- Left Display Block -->
+        <div class="lg:col-span-8 relative">
+          <div class="v2-eyebrow mb-5 sm:mb-6">
+            Especialista en Marketing Digital — Full-Stack &amp; IA
+          </div>
+
+          <h1 class="font-display uppercase text-white text-[clamp(3.3rem,8.4vw,6.8rem)] leading-[0.91] font-medium tracking-[-0.04em]">
+            <span class="block">MARKETING</span>
+            <span class="block">DIGITAL</span>
+            <span class="block font-display-italic text-white/95">GROWTH</span>
+          </h1>
+
+          <!-- Signature Glass Micro-Tag (mirrors "DIFFERENT THINKING") -->
+          <div class="hidden md:block lg:absolute lg:left-[365px] xl:left-[435px] lg:top-[52%] mt-6 lg:mt-0 v2-glass-tag rounded-xl px-4 py-3 max-w-[215px]">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.12em] text-white mb-1">ENFOQUE HÍBRIDO</p>
+            <p class="text-[11px] leading-snug text-white/75">Estrategia, analítica avanzada y código bajo un mismo perfil.</p>
+          </div>
+        </div>
+
+        <!-- Right Floating Frosted Contact Card (mirrors "Available for new projects") -->
+        <div class="lg:col-span-4 flex lg:justify-end">
+          <div class="v2-glass-contact rounded-[22px] p-3.5 w-full sm:max-w-[300px] lg:max-w-[260px]">
+            <div class="flex items-center gap-2 px-1 pb-2.5">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+              </span>
+              <span class="text-[11px] font-medium text-white/90 tracking-tight">Disponible para proyectos</span>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-3.5 bg-[#19110D] border border-white/15">
+              <img
+                src="./assets/img/foto-perfil-Tomas-Misrahi.png"
+                alt="Tomas Misrahi"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+
+            <div class="px-1 mb-3.5">
+              <p class="text-xs font-semibold text-white truncate">tomasmisrahi1@gmail.com</p>
+              <p class="text-[11px] text-white/75 mt-0.5">+54 11 5618 0707</p>
+            </div>
+
+            <a href="#contact" class="v2-pill-btn v2-btn-orange w-full !py-1.5 !pl-4 !pr-1.5">
+              <span>Contactar</span>
+              <span class="v2-arrow-circle !w-7 !h-7">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM HERO ROW: Twin Metric Cards + Intro Paragraph & CTAs + Social Circles -->
+      <div class="relative z-20 px-5 sm:px-8 lg:px-10 pb-6 sm:pb-8 pt-2 grid lg:grid-cols-12 gap-6 items-end">
+
+        <!-- Bottom-Left Twin Stat Cards (Warm Cream + Frosted Glass) -->
+        <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+          <div class="v2-card-cream rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-h-[126px]">
+            <p class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#120D0B]">+80</p>
+            <p class="text-[11px] leading-snug text-[#6B615A] mt-3">Formularios CRM y reportes automatizados</p>
+          </div>
+          <div class="v2-glass rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-h-[126px]">
+            <p class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white">+40%</p>
+            <p class="text-[11px] leading-snug text-white/75 mt-3">Crecimiento sostenido en tráfico orgánico</p>
+          </div>
+        </div>
+
+        <!-- Bottom-Center Copy + Dual Pill CTAs -->
+        <div class="lg:col-span-5 lg:px-4">
+          <p class="text-xs sm:text-[13px] leading-relaxed text-white/85 max-w-md mb-4">
+            Especialista en Marketing Digital orientado a performance, Paid Media, analítica avanzada (GA4), CRO y herramientas con IA — diseñado a medida para escalar tu ROI.
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#contact" class="v2-pill-btn v2-btn-cream">
+              <span>Iniciar proyecto</span>
+              <span class="v2-arrow-circle">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </span>
+            </a>
+            <a href="#portfolio" class="v2-pill-btn v2-btn-glass">
+              <span>Ver casos</span>
+              <span class="v2-arrow-circle">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom-Right Circular Social Badges -->
+        <div class="lg:col-span-3 flex items-center lg:justify-end gap-2">
+          <a href="https://www.linkedin.com/in/tomas-misrahi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+            class="w-9 h-9 rounded-full v2-glass flex items-center justify-center text-[10px] font-semibold tracking-wider text-white/90 hover:bg-white hover:text-[#120D0B] transition-all">IN</a>
+          <a href="https://github.com/TomasMisrahi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+            class="w-9 h-9 rounded-full v2-glass flex items-center justify-center text-[10px] font-semibold tracking-wider text-white/90 hover:bg-white hover:text-[#120D0B] transition-all">GH</a>
+          <a href="https://wa.me/5491156180707?text=Hola%20Tomas!%20Vengo%20de%20tu%20portfolio%20y%20me%20gustaria%20charlar%20sobre%20tus%20servicios%20de%20marketing..." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+            class="w-9 h-9 rounded-full v2-glass flex items-center justify-center text-[10px] font-semibold tracking-wider text-white/90 hover:bg-white hover:text-[#120D0B] transition-all">WA</a>
+          <a href="./assets/cv/CV%20-%20Tomas%20Misrahi.pdf" download="CV - Tomas Misrahi.pdf" aria-label="Descargar CV"
+            class="w-9 h-9 rounded-full v2-glass flex items-center justify-center text-[10px] font-semibold tracking-wider text-white/90 hover:bg-[#F35B1A] hover:border-[#F35B1A] hover:text-white transition-all">CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TRUST & ECOSYSTEM STRIP (Exact Monochrome Brand Bar Below Hero)       -->
+  <!-- ===================================================================== -->
+  <div class="max-w-[1380px] mx-auto px-6 sm:px-10 py-8 sm:py-10 border-b border-white/[0.06]">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <p class="text-xs leading-snug text-[#8C827A] max-w-[200px]">
+        Empresas &amp; stack clave con el que escalo operaciones
+      </p>
+      <div class="flex flex-wrap items-center gap-x-8 sm:gap-x-11 gap-y-3 text-base sm:text-lg font-medium tracking-tight text-[#8E847C]">
+        <a href="https://www.linkedin.com/company/petersonsolutions/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">peterson</a>
+        <a href="https://www.linkedin.com/company/squads-ventures/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">squads·v</a>
+        <a href="https://www.linkedin.com/company/jjgroup-investments/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">j&amp;j group</a>
+        <span class="hover:text-white transition-colors">google ads</span>
+        <span class="hover:text-white transition-colors">hubspot</span>
+        <span class="hover:text-white transition-colors">ga4 · gtm</span>
+        <span class="hover:text-[#F35B1A] transition-colors">claude · gemini</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 2: METODOLOGÍA / ABOUT (Exact Reference Bento Composition)    -->
+  <!-- ===================================================================== -->
+  <section id="about" class="relative py-24 sm:py-32 scroll-mt-24 overflow-hidden">
+    <div class="v2-glow-left"></div>
+
+    <div class="relative z-10 max-w-[1280px] mx-auto px-6 sm:px-10">
+
+      <!-- Top Row: Eyebrow Left + Monumental Two-Tone Heading Right -->
+      <div class="grid lg:grid-cols-12 gap-8 items-start mb-14 sm:mb-16" data-reveal>
+        <div class="lg:col-span-4 pt-2">
+          <div class="v2-eyebrow">Metodología</div>
+        </div>
+        <div class="lg:col-span-8">
+          <h2 class="font-display uppercase text-[clamp(2.25rem,5.2vw,4.25rem)] leading-[0.98] font-medium tracking-[-0.035em] text-white">
+            TRANSFORMO DATOS EN <span class="text-[#F35B1A]">CRECIMIENTO Y VENTAS REALES</span>
+          </h2>
+        </div>
+      </div>
+
+      <!-- Main Asymmetric Bento Grid -->
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Left Tall Moody Editorial Device Card (mirrors smartphone studio flat-lay) -->
+        <div class="lg:col-span-4" data-reveal>
+          <div class="relative h-full min-h-[420px] lg:min-h-[500px] rounded-[28px] overflow-hidden border border-white/10 bg-[#140B07] flex items-center justify-center p-8 group">
+            <!-- Warm Terracotta Studio Backlight matching Reference -->
+            <div class="absolute inset-0 pointer-events-none"
+              style="background: radial-gradient(85% 70% at 88% 18%, rgba(255, 134, 62, 0.85) 0%, rgba(215, 76, 20, 0.48) 38%, rgba(36, 15, 8, 0.92) 78%, rgba(12, 7, 5, 1) 100%);"></div>
+            <!-- Soft studio orb light reflection in top-right -->
+            <div class="absolute -top-12 -right-12 w-56 h-56 rounded-full bg-gradient-to-br from-[#FFE0C2] via-[#FF8C42] to-transparent opacity-65 blur-xl pointer-events-none"></div>
+
+            <!-- Minimal Tilted Obsidian Device Mockup displaying Growth Pillars -->
+            <div class="relative z-10 w-[185px] sm:w-[205px] aspect-[9/18.5] rounded-[34px] bg-[#0D0907] p-2.5 shadow-[0_32px_65px_-12px_rgba(0,0,0,0.85)] border border-white/15 transform rotate-[12deg] group-hover:rotate-[8deg] transition-transform duration-700">
+              <div class="w-full h-full rounded-[26px] bg-[#EFE8DD] p-4 flex flex-col justify-between text-[#140E0B]">
+                <div class="flex items-center justify-between">
+                  <span class="w-8 h-1.5 rounded-full bg-[#140E0B]/20 mx-auto"></span>
+                </div>
+                <div class="my-auto space-y-3">
+                  <div class="text-center">
+                    <span class="text-[8px] font-bold uppercase tracking-[0.16em] text-[#F35B1A]">Data-Driven Stack</span>
+                    <p class="font-display text-sm font-semibold mt-0.5 text-[#140E0B]">ROI &amp; Performance</p>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 pt-1">
+                    <div class="rounded-xl bg-white/80 p-2.5 text-center border border-black/5">
+                      <span class="block text-xs font-bold text-[#140E0B]">GA4</span>
+                      <span class="block text-[8px] text-[#6B615A]">Tracking</span>
+                    </div>
+                    <div class="rounded-xl bg-white/80 p-2.5 text-center border border-black/5">
+                      <span class="block text-xs font-bold text-[#F35B1A]">CRO</span>
+                      <span class="block text-[8px] text-[#6B615A]">Conversión</span>
+                    </div>
+                    <div class="rounded-xl bg-white/80 p-2.5 text-center border border-black/5">
+                      <span class="block text-xs font-bold text-[#140E0B]">ADS</span>
+                      <span class="block text-[8px] text-[#6B615A]">Escala</span>
+                    </div>
+                    <div class="rounded-xl bg-[#140E0B] p-2.5 text-center text-white">
+                      <span class="block text-xs font-bold text-[#F35B1A]">IA</span>
+                      <span class="block text-[8px] text-white/75">Claude/Gem</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="h-1 w-14 rounded-full bg-[#140E0B]/25 mx-auto"></div>
+              </div>
+            </div>
+
+            <!-- Floating Bottom Pill (exact reference: "[10] years of digital experience") -->
+            <div class="absolute bottom-5 left-5 right-5 z-20 flex items-center">
+              <div class="inline-flex items-center gap-3 rounded-full bg-black/55 backdrop-blur-md border border-white/15 pl-1.5 pr-4 py-1.5">
+                <span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center text-xs font-bold text-white">+3</span>
+                <span class="text-xs text-white/85">años impulsando marketing digital</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Editorial Copy + Two Metric Bento Cards -->
+        <div class="lg:col-span-8 flex flex-col justify-between gap-8">
+
+          <!-- Top Copy & Pillars -->
+          <div data-reveal>
+            <p class="text-xl sm:text-2xl lg:text-[26px] leading-[1.32] font-normal text-white/95 mb-7">
+              Más que atraer clics vacíos, me enfoco en captar usuarios calificados y optimizar cada paso del embudo — combinando Paid Media, analítica avanzada, CRO, desarrollo Full-Stack y automatizaciones con IA.
+            </p>
+
+            <div class="grid sm:grid-cols-12 gap-6 items-center">
+              <div class="sm:col-span-7 grid sm:grid-cols-2 gap-5 text-xs leading-relaxed text-[#9F958E]">
+                <div>
+                  <h3 class="text-white font-semibold uppercase tracking-wider text-[11px] mb-1.5 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#F35B1A]"></span> Visión Estratégica
+                  </h3>
+                  <p>Análisis profundo de mercado y segmentación avanzada para impactar al usuario correcto en el momento preciso.</p>
+                </div>
+                <div>
+                  <h3 class="text-white font-semibold uppercase tracking-wider text-[11px] mb-1.5 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#F35B1A]"></span> Base Full-Stack
+                  </h3>
+                  <p>Tracking técnico avanzado, código a medida, velocidad web y automatizaciones que van más allá del marketing tradicional.</p>
+                </div>
+              </div>
+
+              <div class="sm:col-span-5 flex sm:justify-end">
+                <a href="#experience" class="v2-pill-btn v2-btn-glass">
+                  <span>Ver trayectoria</span>
+                  <span class="v2-arrow-circle">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Twin Metric Bento Cards (Exact Cream Card + Glowing Amber Dark Card) -->
+          <div class="grid sm:grid-cols-2 gap-5" data-reveal>
+
+            <!-- Cream Card (mirrors "350+ Trusted partners...") -->
+            <div class="v2-card-cream rounded-[24px] p-6 sm:p-7 flex flex-col justify-between min-h-[225px]">
+              <div>
+                <p class="font-display text-4xl sm:text-5xl font-medium tracking-tight text-[#120D0B]">+40</p>
+                <p class="text-xs leading-relaxed text-[#6B615A] mt-2 max-w-[230px]">
+                  Campañas multicanal y estrategias de performance gestionadas con foco directo en ROI.
+                </p>
+              </div>
+              <div class="flex items-center justify-between gap-3 pt-6 mt-4 border-t border-black/10">
+                <div class="flex items-center gap-2.5 text-[11px] font-semibold text-[#6B615A]">
+                  <span>peterson</span>
+                  <span>·</span>
+                  <span>squads</span>
+                  <span>·</span>
+                  <span>j&amp;j</span>
+                </div>
+                <a href="#contact" class="v2-pill-btn v2-btn-orange !py-1 !pl-3.5 !pr-1 !gap-2 !text-[10px]">
+                  <span>Empezar</span>
+                  <span class="v2-arrow-circle !w-6 !h-6">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Dark Glowing Amber Streaks Card (mirrors "400+ Trusted by growing brands...") -->
+            <div class="relative rounded-[24px] p-6 sm:p-7 flex flex-col justify-end min-h-[225px] overflow-hidden border border-white/10 group">
+              <img
+                src="https://images.unsplash.com/photo-1758653130020-a907ea4123f6?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+                alt="Optimización CRO y velocidad web"
+                class="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-tr from-[#0B0604] via-[#0B0604]/70 to-[#F35B1A]/20"></div>
+              <div class="relative z-10">
+                <p class="font-display text-4xl sm:text-5xl font-medium tracking-tight text-white">+30</p>
+                <p class="text-xs leading-relaxed text-white/80 mt-2 max-w-[240px]">
+                  Landings CRO y sitios optimizados — de la arquitectura técnica hasta la conversión final.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 3: SERVICIOS (Exact Reference Asymmetric Editorial Cards)     -->
+  <!-- ===================================================================== -->
+  <section id="services" class="relative py-24 sm:py-32 scroll-mt-24 overflow-hidden">
+    <div class="v2-glow-right"></div>
+
+    <div class="relative z-10 max-w-[1280px] mx-auto px-6 sm:px-10">
+
+      <!-- Section Header (Eyebrow Left + Right-Aligned Monumental Heading) -->
+      <div class="grid lg:grid-cols-12 gap-8 items-start mb-14 sm:mb-16" data-reveal>
+        <div class="lg:col-span-4 pt-2">
+          <div class="v2-eyebrow">Servicios</div>
+        </div>
+        <div class="lg:col-span-8 lg:text-right">
+          <h2 class="font-display uppercase text-[clamp(2.2rem,4.9vw,4rem)] leading-[0.98] font-medium tracking-[-0.035em] text-white">
+            <span class="text-[#F35B1A]">CÓMO ESCALO</span> NEGOCIOS<br class="hidden sm:inline" /> DE ALTO RENDIMIENTO
+          </h2>
+        </div>
+      </div>
+
+      <!-- ROW 1: Exact Reference Signature 4-Col Silhouette (Cream | Orange | Dark Quote Void | Cream) -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5 mb-5" data-reveal>
+
+        <!-- Service 1: Cream Card -->
+        <button type="button" onclick="selectServiceAndScroll('Performance Paid Media & Escala')"
+          class="v2-card-cream rounded-[24px] p-7 text-left flex flex-col justify-between min-h-[290px] group">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="text-2xl font-medium leading-tight tracking-tight text-[#120D0B]">
+              Performance<br />Paid Media
+            </h3>
+            <span class="w-9 h-9 rounded-full bg-[#120D0B] text-white flex items-center justify-center shrink-0 group-hover:bg-[#F35B1A] transition-colors">
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </span>
+          </div>
+          <div class="mt-8">
+            <p class="text-xs leading-relaxed text-[#6B615A] mb-4">
+              Gestión escalable de campañas en Google Ads, Meta Ads y LinkedIn orientadas a maximizar retorno de inversión (ROAS).
+            </p>
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-[#120D0B]/70">Google Ads · Meta · LinkedIn</span>
+          </div>
+        </button>
+
+        <!-- Service 2: Signature Vibrant Orange Featured Card -->
+        <button type="button" onclick="selectServiceAndScroll('Soluciones & Automatización con IA')"
+          class="v2-card-orange rounded-[24px] p-7 text-left flex flex-col justify-between min-h-[290px] group">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="text-2xl font-medium leading-tight tracking-tight text-white">
+              Soluciones &amp;<br />Automatización IA
+            </h3>
+            <span class="w-9 h-9 rounded-full bg-white text-[#120D0B] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </span>
+          </div>
+          <div class="mt-8">
+            <p class="text-xs leading-relaxed text-white/90 mb-4">
+              Web apps operativas, dashboards centralizados y cotizadores con Claude y Gemini para eliminar cuellos de botella.
+            </p>
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-white/80">Claude · Gemini · React</span>
+          </div>
+        </button>
+
+        <!-- Signature Center Breathing Quote Space (exact match to "You don't need everything — just what works") -->
+        <div class="rounded-[24px] p-7 flex flex-col items-center justify-center text-center min-h-[200px] lg:min-h-[290px] border border-dashed border-white/10 bg-white/[0.015]">
+          <span class="w-2 h-2 rounded-full bg-[#F35B1A] mb-4"></span>
+          <p class="text-sm sm:text-base font-normal text-[#A89E96] max-w-[200px] leading-relaxed">
+            No necesitás hacer todo — solo lo que <span class="text-white">realmente convierte</span>.
+          </p>
+        </div>
+
+        <!-- Service 3: Cream Card -->
+        <button type="button" onclick="selectServiceAndScroll('Dashboards de Analytics & Reporting')"
+          class="v2-card-cream rounded-[24px] p-7 text-left flex flex-col justify-between min-h-[290px] group">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="text-2xl font-medium leading-tight tracking-tight text-[#120D0B]">
+              Analítica<br />Avanzada
+            </h3>
+            <span class="w-9 h-9 rounded-full bg-[#120D0B] text-white flex items-center justify-center shrink-0 group-hover:bg-[#F35B1A] transition-colors">
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </span>
+          </div>
+          <div class="mt-8">
+            <p class="text-xs leading-relaxed text-[#6B615A] mb-4">
+              Configuración técnica de GA4, Google Tag Manager y tableros ejecutivos en Looker Studio para medir cada KPI.
+            </p>
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-[#120D0B]/70">GA4 · GTM · Looker Studio</span>
+          </div>
+        </button>
+
+      </div>
+
+      <!-- ROW 2: Completing all 6 Services cleanly in the same Editorial Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5" data-reveal>
+
+        <!-- Service 4: Dark Card -->
+        <button type="button" onclick="selectServiceAndScroll('SEO Técnico & Arquitectura Web')"
+          class="v2-card-dark rounded-[24px] p-7 text-left flex flex-col justify-between min-h-[235px] group">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="text-2xl font-medium leading-tight tracking-tight text-white">
+              SEO Técnico<br />&amp; CRO
+            </h3>
+            <span class="w-9 h-9 rounded-full bg-white/10 text-white border border-white/15 flex items-center justify-center shrink-0 group-hover:bg-[#F35B1A] group-hover:border-[#F35B1A] transition-colors">
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </span>
+          </div>
+          <p class="text-xs leading-relaxed text-[#9F958E] mt-6">
+            Auditorías técnicas, velocidad web (WPO), arquitectura multilingüe y optimización continua de la tasa de conversión.
+          </p>
+        </button>
+
+        <!-- Service 5: Cream Card -->
+        <button type="button" onclick="selectServiceAndScroll('Email Marketing & CRM Automation')"
+          class="v2-card-cream rounded-[24px] p-7 text-left flex flex-col justify-between min-h-[235px] group">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="text-2xl font-medium leading-tight tracking-tight text-[#120D0B]">
+              Email &amp; CRM<br />Automation
+            </h3>
+            <span class="w-9 h-9 rounded-full bg-[#120D0B] text-white flex items-center justify-center shrink-0 group-hover:bg-[#F35B1A] transition-colors">
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </span>
+          </div>
+          <p class="text-xs leading-relaxed text-[#6B615A] mt-6">
+            Funnels de nutrición automatizados, lead scoring e integración fluida con HubSpot, Mailchimp y CRM corporativos.
+          </p>
+        </button>
+
+        <!-- Service 6: Wide Dark Card (Spans 2 columns on desktop for asymmetric balance) -->
+        <button type="button" onclick="selectServiceAndScroll('Prospección B2B & Outbound Growth')"
+          class="lg:col-span-2 v2-card-dark rounded-[24px] p-7 text-left flex flex-col justify-between min-h-[235px] relative overflow-hidden group">
+          <div class="absolute -right-16 -bottom-16 w-56 h-56 rounded-full bg-[#F35B1A]/15 blur-3xl pointer-events-none"></div>
+          <div class="relative z-10 flex items-start justify-between gap-4">
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F35B1A] block mb-2">Outbound Engine</span>
+              <h3 class="text-2xl sm:text-3xl font-medium leading-tight tracking-tight text-white">
+                Prospección B2B &amp; Outbound Growth
+              </h3>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-[#F35B1A] text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </span>
+          </div>
+          <div class="relative z-10 mt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <p class="text-xs sm:text-sm leading-relaxed text-[#9F958E] max-w-md">
+              Activación de bases de datos enriquecidas con Apollo.io, dashboards interactivos con acceso directo a LinkedIn/CRM y copies comerciales listos para Cold Email y WhatsApp.
+            </p>
+            <span class="text-[11px] font-medium text-white/80 whitespace-nowrap">Consultar servicio →</span>
+          </div>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 4: SOLUCIONES & HERRAMIENTAS IA (3 Real Videos + Modals)      -->
+  <!-- ===================================================================== -->
+  <section id="ai-solutions" class="relative py-24 sm:py-32 scroll-mt-24 border-t border-white/[0.06]">
+    <div class="max-w-[1280px] mx-auto px-6 sm:px-10">
+
+      <div class="grid lg:grid-cols-12 gap-8 items-end mb-14 sm:mb-16" data-reveal>
+        <div class="lg:col-span-4">
+          <div class="v2-eyebrow mb-4 lg:mb-0">Inteligencia Artificial</div>
+        </div>
+        <div class="lg:col-span-8">
+          <h2 class="font-display uppercase text-[clamp(2.25rem,5vw,4rem)] leading-[0.98] font-medium tracking-[-0.035em] text-white mb-4">
+            SOLUCIONES &amp; <span class="text-[#F35B1A]">HERRAMIENTAS IA</span>
+          </h2>
+          <p class="text-sm sm:text-base text-[#9F958E] max-w-2xl leading-relaxed">
+            Plataformas y herramientas operativas diseñadas con Inteligencia Artificial para eliminar cuellos de botella, centralizar flujos de trabajo y potenciar el rendimiento comercial.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+
+        <!-- AI Tool 1: Reportes Centralizados -->
+        <article class="v2-card-dark rounded-[26px] p-5 sm:p-6 flex flex-col justify-between group" data-reveal>
+          <div>
+            <div class="aspect-video rounded-2xl overflow-hidden bg-black border border-white/10 mb-5">
+              <video class="w-full h-full object-cover" autoplay loop muted playsinline controls preload="metadata">
+                <source src="assets/video/reportes-marcomms.mp4" type="video/mp4" />
+                Tu navegador no soporta reproducción de video.
+              </video>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#F35B1A]/15 text-[#FF8C42] border border-[#F35B1A]/30">
+                ⚡ Claude · Full-Stack
+              </span>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-medium uppercase tracking-wider bg-white/5 text-white/70 border border-white/10">
+                Interna &amp; Externa
+              </span>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-medium text-white tracking-tight mb-2.5">
+              Website de Reportes Centralizados
+            </h3>
+            <p class="text-xs sm:text-[13px] text-[#9F958E] leading-relaxed mb-5">
+              Dashboard web full-stack que centraliza métricas de 5 pilares y estandariza reportes bajo una identidad visual única con filtrado dinámico y descargas duales.
+            </p>
+
+            <ul class="space-y-2 text-xs text-white/80 mb-6">
+              <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>5 Pilares:</strong> Social Media, Paid Media, Email, Webinars y Website.</span></li>
+              <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>Descargas Duales:</strong> Reportes ejecutivos externos vs. vistas operativas.</span></li>
+              <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>Stack:</strong> React 18, Supabase, Recharts, GitHub y Vercel.</span></li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openModal('modal-tool-1')" class="v2-pill-btn v2-btn-glass w-full">
+            <span>Ver detalles &amp; arquitectura</span>
+            <span class="v2-arrow-circle">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </span>
+          </button>
+        </article>
+
+        <!-- AI Tool 2: Entrega de Bases de Datos -->
+        <article class="v2-card-dark rounded-[26px] p-5 sm:p-6 flex flex-col justify-between group" data-reveal>
+          <div>
+            <div class="aspect-video rounded-2xl overflow-hidden bg-black border border-white/10 mb-5">
+              <video class="w-full h-full object-cover" autoplay loop muted playsinline controls preload="metadata">
+                <source src="assets/video/b2b-prospecting-gemini.mp4" type="video/mp4" />
+                Tu navegador no soporta reproducción de video.
+              </video>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#F35B1A]/15 text-[#FF8C42] border border-[#F35B1A]/30">
+                ⚡ Gemini · Prompt Eng.
+              </span>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-medium uppercase tracking-wider bg-white/5 text-white/70 border border-white/10">
+                Inteligencia Comercial
+              </span>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-medium text-white tracking-tight mb-2.5">
+              Entrega Profesional de Bases de Datos
+            </h3>
+            <p class="text-xs sm:text-[13px] text-[#9F958E] leading-relaxed mb-5">
+              Template interactivo con Gemini que convierte listados crudos en un cockpit de prospección comercial con filtros en vivo, KPIs y plantillas de outreach.
+            </p>
+
+            <ul class="space-y-2 text-xs text-white/80 mb-6">
+              <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>Filtros &amp; KPIs en Vivo:</strong> Rol, Empresa y País con exportación Excel.</span></li>
+              <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>LinkedIn &amp; CRM:</strong> Acceso en 1 clic a perfiles de tomadores de decisión.</span></li>
+              <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>Plantillas de Prospección IA:</strong> Textos para Cold Email, LinkedIn y WhatsApp listos para copiar y usarse comercialmente.</span></li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openModal('modal-tool-2')" class="v2-pill-btn v2-btn-glass w-full">
+            <span>Ver detalles &amp; arquitectura</span>
+            <span class="v2-arrow-circle">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </span>
+          </button>
+        </article>
+
+        <!-- AI Tool 3: Cotizador Inteligente -->
+        <article class="v2-card-dark rounded-[26px] p-5 sm:p-6 flex flex-col justify-between group" data-reveal>
+          <div>
+            <div class="aspect-video rounded-2xl overflow-hidden bg-black border border-white/10 mb-5">
+              <video class="w-full h-full object-cover" autoplay loop muted playsinline controls preload="metadata">
+                <source src="assets/video/cotizador-servicios-marcomms.mp4" type="video/mp4" />
+                Tu navegador no soporta reproducción de video.
+              </video>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#F35B1A]/15 text-[#FF8C42] border border-[#F35B1A]/30">
+                ⚡ Gemini · Pricing Engine
+              </span>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-medium uppercase tracking-wider bg-white/5 text-white/70 border border-white/10">
+                Cotizador SPA
+              </span>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-medium text-white tracking-tight mb-2.5">
+              Cotizador Inteligente de Servicios
+            </h3>
+            <p class="text-xs sm:text-[13px] text-[#9F958E] leading-relaxed mb-5">
+              Estimador interactivo desarrollado con Gemini para proyectar inversiones de marketing en tiempo real y eliminar cadenas interminables de emails.
+            </p>
+
+            <ul class="space-y-2 text-xs text-white/80 mb-6">
+              <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>8 Pilares:</strong> Diseño, Social, Eventos, Webinars, Paid Media, CRM, Web &amp; SEO.</span></li>
+              <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>Cálculo en Vivo:</strong> Rango mín/máx y promedio en barra fija.</span></li>
+              <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>Términos &amp; Variables:</strong> Desglose transparente de costos y descuentos.</span></li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openModal('modal-tool-3')" class="v2-pill-btn v2-btn-glass w-full">
+            <span>Ver detalles &amp; arquitectura</span>
+            <span class="v2-arrow-circle">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </span>
+          </button>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 5: CASOS DE ÉXITO (Editorial Dark + Metric Spotlight Cards)   -->
+  <!-- ===================================================================== -->
+  <section id="portfolio" class="relative py-24 sm:py-32 scroll-mt-24 border-t border-white/[0.06] overflow-hidden">
+    <div class="v2-glow-left"></div>
+
+    <div class="relative z-10 max-w-[1280px] mx-auto px-6 sm:px-10">
+
+      <div class="grid lg:grid-cols-12 gap-8 items-end mb-14 sm:mb-16" data-reveal>
+        <div class="lg:col-span-4">
+          <div class="v2-eyebrow mb-4 lg:mb-0">Casos de Éxito</div>
+        </div>
+        <div class="lg:col-span-8">
+          <h2 class="font-display uppercase text-[clamp(2.25rem,5vw,4rem)] leading-[0.98] font-medium tracking-[-0.035em] text-white mb-4">
+            <span class="text-[#F35B1A]">RESULTADOS</span> MEDIBLES<br class="hidden sm:inline" /> EN PRODUCCIÓN
+          </h2>
+          <p class="text-sm sm:text-base text-[#9F958E] max-w-2xl leading-relaxed">
+            Proyectos donde redujimos el costo de adquisición, optimizamos la velocidad técnica y escalamos captación y automatización con base en datos.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <!-- Caso 1: J&J Group -->
+        <article class="group relative rounded-[26px] overflow-hidden border border-white/10 hover:border-[#F35B1A]/50 transition-all min-h-[390px] flex flex-col justify-between p-7 bg-[#120C09]" data-reveal>
+          <img alt="J&amp;J Group" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+            class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-30 group-hover:scale-105 transition-all duration-700 mix-blend-luminosity" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#090605] via-[#090605]/85 to-[#090605]/30"></div>
+
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F35B1A]">J&amp;J Group</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-[11px] font-semibold text-white">+40% Tráfico</span>
+          </div>
+
+          <div class="relative z-10 mt-auto">
+            <h3 class="text-2xl font-medium text-white leading-tight tracking-tight mb-3">
+              Expansión Multilingüe y Adquisición Orgánica
+            </h3>
+            <p class="text-xs text-[#A89E96] leading-relaxed mb-6">
+              Reestructuración web técnica en 4 idiomas (ES, EN, ZH, DE), +20 piezas orgánicas y analítica guiada con GA4.
+            </p>
+            <button type="button" onclick="openModal('modal-case-1')" class="v2-pill-btn v2-btn-cream">
+              <span>Ver caso</span>
+              <span class="v2-arrow-circle">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Caso 2: Squads Ventures -->
+        <article class="group relative rounded-[26px] overflow-hidden border border-white/10 hover:border-[#F35B1A]/50 transition-all min-h-[390px] flex flex-col justify-between p-7 bg-[#120C09]" data-reveal>
+          <img alt="Squads Ventures" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+            class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-30 group-hover:scale-105 transition-all duration-700 mix-blend-luminosity" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#090605] via-[#090605]/85 to-[#090605]/30"></div>
+
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F35B1A]">Squads Ventures</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-[11px] font-semibold text-white">-40% Carga Web</span>
+          </div>
+
+          <div class="relative z-10 mt-auto">
+            <h3 class="text-2xl font-medium text-white leading-tight tracking-tight mb-3">
+              Desarrollo E-E-A-T &amp; Optimización Web Interna
+            </h3>
+            <p class="text-xs text-[#A89E96] leading-relaxed mb-6">
+              +30 landings biográficas en múltiples CMS, WPO en 5 websites (5s a 3s) y ciberseguridad con 2FA.
+            </p>
+            <button type="button" onclick="openModal('modal-case-2')" class="v2-pill-btn v2-btn-cream">
+              <span>Ver caso</span>
+              <span class="v2-arrow-circle">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Caso 3: Peterson Solutions (Featured Warm Highlight) -->
+        <article class="group relative rounded-[26px] overflow-hidden border border-[#F35B1A]/40 hover:border-[#F35B1A] transition-all min-h-[390px] flex flex-col justify-between p-7 bg-[#160C07]" data-reveal>
+          <img alt="Peterson Solutions" src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+            class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-30 group-hover:scale-105 transition-all duration-700 mix-blend-luminosity" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#090605] via-[#120905]/85 to-[#F35B1A]/20"></div>
+
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F35B1A]">Peterson Solutions</span>
+            <span class="px-3 py-1 rounded-full bg-[#F35B1A] text-[11px] font-semibold text-white">$5K–$10K/mes</span>
+          </div>
+
+          <div class="relative z-10 mt-auto">
+            <h3 class="text-2xl font-medium text-white leading-tight tracking-tight mb-3">
+              Full-Funnel Automation y Gestión de Performance
+            </h3>
+            <p class="text-xs text-[#C7BCB4] leading-relaxed mb-6">
+              Gestión de pauta B2B en Google &amp; Meta Ads y automatización de +80 formularios integrados al CRM HubSpot.
+            </p>
+            <button type="button" onclick="openModal('modal-case-3')" class="v2-pill-btn v2-btn-orange">
+              <span>Ver caso</span>
+              <span class="v2-arrow-circle">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 6: EXPERIENCIA PROFESIONAL (Editorial Clean Rows)             -->
+  <!-- ===================================================================== -->
+  <section id="experience" class="relative py-24 sm:py-32 scroll-mt-24 border-t border-white/[0.06]">
+    <div class="max-w-[1280px] mx-auto px-6 sm:px-10">
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start mb-14" data-reveal>
+        <div class="lg:col-span-4 pt-2">
+          <div class="v2-eyebrow">Trayectoria</div>
+        </div>
+        <div class="lg:col-span-8">
+          <h2 class="font-display uppercase text-[clamp(2.25rem,5vw,4rem)] leading-[0.98] font-medium tracking-[-0.035em] text-white">
+            EXPERIENCIA <span class="text-[#F35B1A]">PROFESIONAL</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="divide-y divide-white/10 border-y border-white/10">
+
+        <!-- Row 1: Peterson Solutions -->
+        <div class="py-8 sm:py-10 grid lg:grid-cols-12 gap-6 items-start group hover:bg-white/[0.02] px-4 -mx-4 rounded-2xl transition-colors" data-reveal>
+          <div class="lg:col-span-3">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#F35B1A]">May 2025 — Presente</p>
+            <a href="https://www.linkedin.com/company/petersonsolutions/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-lg font-medium text-white hover:text-[#F35B1A] transition-colors mt-1.5">
+              Peterson Solutions
+              <svg class="w-3.5 h-3.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+          <div class="lg:col-span-3">
+            <h3 class="text-xl font-medium text-white">Especialista en Marketing Digital</h3>
+          </div>
+          <div class="lg:col-span-6">
+            <ul class="space-y-2.5 text-sm text-[#9F958E]">
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span>Ejecuté +40 campañas de publicidad y generé +80 reportes de rendimiento para distintos pilares de Marketing.</span></li>
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span>Automaticé +80 formularios integrados al CRM corporativo para optimizar la captura y seguimiento de leads.</span></li>
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span>Gestioné el mantenimiento de 3 sitios web multirregionales bajo metodología CRO.</span></li>
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span>Creé y gestioné el mantenimiento de 3 sitios web con inteligencia artificial para automatizar procesos internos.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Row 2: Squads Ventures -->
+        <div class="py-8 sm:py-10 grid lg:grid-cols-12 gap-6 items-start group hover:bg-white/[0.02] px-4 -mx-4 rounded-2xl transition-colors" data-reveal>
+          <div class="lg:col-span-3">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#8C827A]">Nov 2024 — May 2025</p>
+            <a href="https://www.linkedin.com/company/squads-ventures/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-lg font-medium text-white hover:text-[#F35B1A] transition-colors mt-1.5">
+              Squads Ventures
+              <svg class="w-3.5 h-3.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+          <div class="lg:col-span-3">
+            <h3 class="text-xl font-medium text-white">Especialista en WordPress</h3>
+          </div>
+          <div class="lg:col-span-6">
+            <ul class="space-y-2.5 text-sm text-[#9F958E]">
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span>Gestioné y optimicé 5 sitios web en WordPress con un enfoque estratégico en CRO y SEO.</span></li>
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span>Diseñé y maqueté +30 landings para distintos clientes en múltiples CMS con foco en CRO.</span></li>
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span>Lideré auditorías técnicas periódicas enfocadas en SEO, rendimiento (WPO) y seguridad.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Row 3: J&J Group -->
+        <div class="py-8 sm:py-10 grid lg:grid-cols-12 gap-6 items-start group hover:bg-white/[0.02] px-4 -mx-4 rounded-2xl transition-colors" data-reveal>
+          <div class="lg:col-span-3">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#8C827A]">Nov 2023 — Nov 2024</p>
+            <a href="https://www.linkedin.com/company/jjgroup-investments/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-lg font-medium text-white hover:text-[#F35B1A] transition-colors mt-1.5">
+              J&amp;J Group
+              <svg class="w-3.5 h-3.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+          <div class="lg:col-span-3">
+            <h3 class="text-xl font-medium text-white">Analista Digital y de Negocio</h3>
+          </div>
+          <div class="lg:col-span-6">
+            <ul class="space-y-2.5 text-sm text-[#9F958E]">
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span>Coordiné la optimización técnica de una plataforma web corporativa con soporte en +4 idiomas.</span></li>
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span>Desarrollé la estrategia y contenido orgánico para artículos en el sitio web, TikTok e Instagram.</span></li>
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span>Ejecuté auditorías periódicas de SEO técnico y analítica web.</span></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 7: CONTACTO (Rounded Fiery-Obsidian Shell + Netlify Forms)    -->
+  <!-- ===================================================================== -->
+  <section id="contact" class="px-3 sm:px-6 lg:px-8 py-16 sm:py-24 scroll-mt-20">
+    <div class="v2-contact-shell max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 py-14 sm:py-20" data-reveal>
+
+      <!-- Top Centered Header + Direct Contact Pills -->
+      <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+        <div class="v2-eyebrow mb-5">Contacto</div>
+        <h2 class="font-display uppercase text-[clamp(2.4rem,5.8vw,4.6rem)] leading-[0.95] font-medium tracking-[-0.035em] text-white mb-5">
+          IMPULSEMOS TU <span class="font-display-italic text-[#F35B1A]">CRECIMIENTO</span>
+        </h2>
+        <p class="text-sm sm:text-base text-[#A89E96] leading-relaxed mb-8">
+          Si tu negocio necesita escalar y buscás un perfil que combine estrategia comercial, analítica avanzada e implementación técnica, coordinemos una videollamada.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <a href="mailto:tomasmisrahi1@gmail.com?subject=Consulta%20sobre%20Servicios%20de%20marketing&amp;body=Hola%20Tomas!%20Vengo%20de%20tu%20portfolio%20y%20me%20gustaria%20charlar%20sobre%20tus%20servicios%20de%20marketing..."
+            class="inline-flex items-center gap-3 px-5 py-3 rounded-full bg-white/[0.06] border border-white/15 hover:border-[#F35B1A] hover:bg-[#F35B1A]/10 transition-all text-sm font-medium text-white">
+            <span class="w-2 h-2 rounded-full bg-[#F35B1A]"></span>
+            <span>tomasmisrahi1@gmail.com</span>
+          </a>
+          <a href="https://wa.me/5491156180707?text=Hola%20Tomas!%20Vengo%20de%20tu%20portfolio%20y%20me%20gustaria%20charlar%20sobre%20tus%20servicios%20de%20marketing..."
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-3 px-5 py-3 rounded-full bg-white/[0.06] border border-white/15 hover:border-[#F35B1A] hover:bg-[#F35B1A]/10 transition-all text-sm font-medium text-white">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>WhatsApp · +54 11 5618 0707</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Spacious Full-Width Netlify Form -->
+      <div class="max-w-4xl mx-auto rounded-[24px] bg-[#0B0705]/75 border border-white/10 p-6 sm:p-10 backdrop-blur-xl">
+        <form class="space-y-6" name="contacto" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="contacto" />
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div>
+              <label for="v2-nombre" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#A89E96] mb-2">Nombre *</label>
+              <input id="v2-nombre" name="nombre" type="text" required placeholder="Tu nombre"
+                class="w-full rounded-xl bg-white/[0.04] border border-white/15 focus:border-[#F35B1A] focus:ring-1 focus:ring-[#F35B1A] text-white placeholder:text-white/30 px-4 py-3.5 text-sm transition-colors" />
+            </div>
+            <div>
+              <label for="v2-empresa" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#A89E96] mb-2">Empresa</label>
+              <input id="v2-empresa" name="empresa" type="text" placeholder="Nombre de empresa"
+                class="w-full rounded-xl bg-white/[0.04] border border-white/15 focus:border-[#F35B1A] focus:ring-1 focus:ring-[#F35B1A] text-white placeholder:text-white/30 px-4 py-3.5 text-sm transition-colors" />
+            </div>
+          </div>
+
+          <div>
+            <label for="v2-email" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#A89E96] mb-2">Correo *</label>
+            <input id="v2-email" name="email" type="email" required placeholder="tu@empresa.com"
+              class="w-full rounded-xl bg-white/[0.04] border border-white/15 focus:border-[#F35B1A] focus:ring-1 focus:ring-[#F35B1A] text-white placeholder:text-white/30 px-4 py-3.5 text-sm transition-colors" />
+          </div>
+
+          <div>
+            <span class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#A89E96] mb-3">Servicios de Interés</span>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <label class="v2-service-check flex items-start gap-3 p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
+                <input type="checkbox" name="servicios" value="Soluciones &amp; Automatización con IA"
+                  class="mt-0.5 rounded bg-transparent border-white/30 text-[#F35B1A] focus:ring-[#F35B1A] focus:ring-offset-0 shrink-0" />
+                <span>
+                  <span class="block text-sm font-medium text-white">Soluciones &amp; Automatización con IA</span>
+                  <span class="block text-[11px] text-[#9F958E] mt-1 leading-snug">Cotizadores interactivos, ingeniería de prompts y web apps a medida con LLMs.</span>
+                </span>
+              </label>
+
+              <label class="v2-service-check flex items-start gap-3 p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
+                <input type="checkbox" name="servicios" value="Prospección B2B &amp; Outbound Growth"
+                  class="mt-0.5 rounded bg-transparent border-white/30 text-[#F35B1A] focus:ring-[#F35B1A] focus:ring-offset-0 shrink-0" />
+                <span>
+                  <span class="block text-sm font-medium text-white">Prospección B2B &amp; Outbound Growth</span>
+                  <span class="block text-[11px] text-[#9F958E] mt-1 leading-snug">Activación de bases de datos, perfiles de LinkedIn y copies comerciales listos.</span>
+                </span>
+              </label>
+
+              <label class="v2-service-check flex items-start gap-3 p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
+                <input type="checkbox" name="servicios" value="Dashboards de Analytics &amp; Reporting"
+                  class="mt-0.5 rounded bg-transparent border-white/30 text-[#F35B1A] focus:ring-[#F35B1A] focus:ring-offset-0 shrink-0" />
+                <span>
+                  <span class="block text-sm font-medium text-white">Dashboards de Analytics &amp; Reporting</span>
+                  <span class="block text-[11px] text-[#9F958E] mt-1 leading-snug">Centralización de métricas multicanal, KPIs en vivo y reportes unificados.</span>
+                </span>
+              </label>
+
+              <label class="v2-service-check flex items-start gap-3 p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
+                <input type="checkbox" name="servicios" value="Performance Paid Media &amp; Escala"
+                  class="mt-0.5 rounded bg-transparent border-white/30 text-[#F35B1A] focus:ring-[#F35B1A] focus:ring-offset-0 shrink-0" />
+                <span>
+                  <span class="block text-sm font-medium text-white">Performance Paid Media &amp; Escala</span>
+                  <span class="block text-[11px] text-[#9F958E] mt-1 leading-snug">Campañas de adquisición en Google Ads, Meta y LinkedIn para maximizar ROI.</span>
+                </span>
+              </label>
+
+              <label class="v2-service-check flex items-start gap-3 p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
+                <input type="checkbox" name="servicios" value="SEO Técnico &amp; Arquitectura Web"
+                  class="mt-0.5 rounded bg-transparent border-white/30 text-[#F35B1A] focus:ring-[#F35B1A] focus:ring-offset-0 shrink-0" />
+                <span>
+                  <span class="block text-sm font-medium text-white">SEO Técnico &amp; Arquitectura Web</span>
+                  <span class="block text-[11px] text-[#9F958E] mt-1 leading-snug">Posicionamiento orgánico internacional, optimización CRO y velocidad web.</span>
+                </span>
+              </label>
+
+              <label class="v2-service-check flex items-start gap-3 p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
+                <input type="checkbox" name="servicios" value="Email Marketing &amp; CRM Automation"
+                  class="mt-0.5 rounded bg-transparent border-white/30 text-[#F35B1A] focus:ring-[#F35B1A] focus:ring-offset-0 shrink-0" />
+                <span>
+                  <span class="block text-sm font-medium text-white">Email Marketing &amp; CRM Automation</span>
+                  <span class="block text-[11px] text-[#9F958E] mt-1 leading-snug">Funnels de nutrición automatizados, lead scoring e integración fluida con CRM.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="v2-mensaje" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#A89E96] mb-2">Objetivo del Proyecto *</label>
+            <textarea id="v2-mensaje" name="mensaje" rows="4" required
+              placeholder="Contame un poco sobre tus objetivos y KPIs actuales..."
+              class="w-full rounded-xl bg-white/[0.04] border border-white/15 focus:border-[#F35B1A] focus:ring-1 focus:ring-[#F35B1A] text-white placeholder:text-white/30 px-4 py-3.5 text-sm resize-none transition-colors"></textarea>
+          </div>
+
+          <button type="submit" class="v2-pill-btn v2-btn-orange w-full !py-2 !pl-6 !pr-2">
+            <span class="v2-submit-label mx-auto">Enviar mensaje</span>
+            <span class="v2-arrow-circle !w-9 !h-9">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-white/[0.08] bg-[#090605]">
+    <div class="max-w-[1280px] mx-auto px-6 sm:px-10 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <a href="#hero" class="text-xl font-bold tracking-tight text-white">Misrahi<span class="text-[#F35B1A]">.</span></a>
+        <span class="text-xs text-[#7E746D]">© 2026 Tomas Misrahi — Todos los derechos reservados</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="index.html" class="px-3.5 py-1.5 rounded-full border border-white/15 text-[11px] text-white/70 hover:text-white hover:border-[#F35B1A] transition-colors">
+          Preview V2 · Ver versión actual (V1)
+        </a>
+        <a href="https://www.linkedin.com/in/tomas-misrahi/" target="_blank" rel="noopener noreferrer" class="text-xs text-[#9F958E] hover:text-white transition-colors">LinkedIn</a>
+        <a href="https://github.com/TomasMisrahi" target="_blank" rel="noopener noreferrer" class="text-xs text-[#9F958E] hover:text-white transition-colors">GitHub</a>
+        <a href="mailto:tomasmisrahi1@gmail.com" class="text-xs text-[#9F958E] hover:text-white transition-colors">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <a href="#hero" id="v2BackToTop" aria-label="Volver arriba"
+    class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-[#F35B1A] text-white shadow-xl shadow-[#F35B1A]/30 flex items-center justify-center translate-y-20 opacity-0 pointer-events-none transition-all duration-300 hover:scale-110">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+  </a>
+
+  <!-- ===================================================================== -->
+  <!-- MODALES DE CASOS DE ÉXITO (Estilizados en Obsidian + Orange)          -->
+  <!-- ===================================================================== -->
+
+  <!-- Modal Caso 1: J&J Group -->
+  <div id="modal-case-1" onclick="closeModalOutside(event, 'modal-case-1')"
+    class="v2-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="v2-modal-panel bg-[#140E0B] border border-white/15 rounded-[28px] w-full max-w-3xl max-h-[90vh] overflow-y-auto relative transform scale-95 transition-transform duration-300 shadow-2xl">
+      <button type="button" onclick="closeModal('modal-case-1')" aria-label="Cerrar modal"
+        class="sticky top-4 float-right mr-4 mt-4 w-10 h-10 rounded-full bg-[#090605]/90 border border-white/20 hover:border-[#F35B1A] text-white flex items-center justify-center z-20 transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="p-7 sm:p-10 clear-both">
+        <div class="v2-eyebrow mb-4">Empresa · J&amp;J Group</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-medium uppercase tracking-tight text-white mb-8">
+          Expansión Multilingüe y Adquisición Orgánica
+        </h2>
+        <div class="space-y-6">
+          <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-6">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#F35B1A] mb-2">El Desafío</h3>
+            <p class="text-sm sm:text-base text-[#C4BAB2] leading-relaxed">
+              La empresa necesitaba penetrar en mercados internacionales y consolidar su presencia digital, pero el tráfico orgánico estaba estancado y la captación de prospectos limitaba el crecimiento global.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-6">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#F35B1A] mb-2">La Solución</h3>
+            <p class="text-sm sm:text-base text-[#C4BAB2] leading-relaxed">
+              Implementamos una <strong class="text-white">estrategia integral de SEO técnico y marketing de contenidos omnicanal</strong>. Se reestructuró la arquitectura web completa soportando 4 idiomas (ES, EN, ZH, DE) y se organizó la distribución consistente de +20 piezas de contenido de alto valor en redes sociales guiados analíticamente por Google Analytics 4 (GA4).
+            </p>
+          </div>
+          <div class="rounded-2xl bg-[#F35B1A]/12 border border-[#F35B1A]/35 p-6">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF8C42] mb-2">El Resultado</h3>
+            <p class="text-sm sm:text-base text-white/95 leading-relaxed">
+              Se logró un <strong>crecimiento sostenido del 40%</strong> en el volumen total de tráfico mensual y un escalamiento directo en leads orgánicos cualificados que repercutieron favorablemente en la facturación.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Caso 2: Squads Ventures -->
+  <div id="modal-case-2" onclick="closeModalOutside(event, 'modal-case-2')"
+    class="v2-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="v2-modal-panel bg-[#140E0B] border border-white/15 rounded-[28px] w-full max-w-3xl max-h-[90vh] overflow-y-auto relative transform scale-95 transition-transform duration-300 shadow-2xl">
+      <button type="button" onclick="closeModal('modal-case-2')" aria-label="Cerrar modal"
+        class="sticky top-4 float-right mr-4 mt-4 w-10 h-10 rounded-full bg-[#090605]/90 border border-white/20 hover:border-[#F35B1A] text-white flex items-center justify-center z-20 transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="p-7 sm:p-10 clear-both">
+        <div class="v2-eyebrow mb-4">Empresa · Squads Ventures</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-medium uppercase tracking-tight text-white mb-8">
+          Desarrollo E-E-A-T para Clientes y Optimización Web
+        </h2>
+        <div class="space-y-6">
+          <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-6">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#F35B1A] mb-2">El Desafío</h3>
+            <p class="text-sm sm:text-base text-[#C4BAB2] leading-relaxed">
+              Teníamos la misión de operar en dos frentes simultáneos y críticos: humanizar la marca y portafolio de los clientes externos, y a nivel interno, optimizar drásticamente la seguridad y la velocidad de carga de 5 websites propios.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-6">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#F35B1A] mb-2">La Solución</h3>
+            <p class="text-sm sm:text-base text-[#C4BAB2] leading-relaxed">
+              Para el frente externo, se desarrollaron <strong class="text-white">más de 30 landing pages biográficas</strong> en múltiples CMS (WordPress, Webflow, etc.), apuntalando la confianza de los proyectos. Para la red interna, se ejecutaron exhaustivas auditorías técnicas WPO (Web Performance Optimization) junto al despliegue de perfiles de ciberseguridad avanzada con autenticación 2FA y ofuscación de accesos.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-[#F35B1A]/12 border border-[#F35B1A]/35 p-6">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF8C42] mb-2">El Resultado</h3>
+            <p class="text-sm sm:text-base text-white/95 leading-relaxed">
+              Se logró consolidar positivamente la <strong>autoridad de marca y E-E-A-T</strong> para proyectos de clientes. Puertas adentro, el ecosistema digital bajó sus tiempos de carga en un <strong>40% (pasando de 5 a 3 segundos)</strong> mitigando por completo vulnerabilidades externas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Caso 3: Peterson Solutions -->
+  <div id="modal-case-3" onclick="closeModalOutside(event, 'modal-case-3')"
+    class="v2-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="v2-modal-panel bg-[#140E0B] border border-white/15 rounded-[28px] w-full max-w-3xl max-h-[90vh] overflow-y-auto relative transform scale-95 transition-transform duration-300 shadow-2xl">
+      <button type="button" onclick="closeModal('modal-case-3')" aria-label="Cerrar modal"
+        class="sticky top-4 float-right mr-4 mt-4 w-10 h-10 rounded-full bg-[#090605]/90 border border-white/20 hover:border-[#F35B1A] text-white flex items-center justify-center z-20 transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="p-7 sm:p-10 clear-both">
+        <div class="v2-eyebrow mb-4">Empresa · Peterson Solutions</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-medium uppercase tracking-tight text-white mb-8">
+          Full-Funnel Automation y Gestión de Performance
+        </h2>
+        <div class="space-y-6">
+          <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-6">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#F35B1A] mb-2">El Desafío</h3>
+            <p class="text-sm sm:text-base text-[#C4BAB2] leading-relaxed">
+              El freno para el área de marketing radicaba en la dificultad operativa tanto para escalar la inversión publicitaria en B2B como para resolver la gran fricción técnica presente en la cualificación, scoring y el seguimiento eficiente de leads a medida que avanzaban en el embudo.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-6">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#F35B1A] mb-2">La Solución</h3>
+            <p class="text-sm sm:text-base text-[#C4BAB2] leading-relaxed">
+              Se tomó la gestión integral de la pauta publicitaria hiper-segmentada en Google y Meta Ads (invirtiendo presupuestos de <strong class="text-white">$5.000 a $10.000 USD/mes</strong>). En la parte baja del funnel, se implementó una táctica para unificar flujos de trabajo en HubSpot diseñando y automatizando la captura directa de <strong class="text-white">+80 formularios integrados al CRM corporativo</strong>.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-[#F35B1A]/12 border border-[#F35B1A]/35 p-6">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF8C42] mb-2">El Resultado</h3>
+            <p class="text-sm sm:text-base text-white/95 leading-relaxed">
+              Una mejora drástica a corto plazo en la limpieza y calidad comercial de los leads generados. La automatización inyectó <strong>visibilidad total y seguimiento trazable</strong> del ciclo de vida del usuario optimizando directamente el ROI por cuenta.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALES DE SOLUCIONES IA (Con Videos + Aclaraciones Exclusivas)       -->
+  <!-- ===================================================================== -->
+
+  <!-- Modal Tool 1: Reportes Centralizados -->
+  <div id="modal-tool-1" onclick="closeModalOutside(event, 'modal-tool-1')"
+    class="v2-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="v2-modal-panel bg-[#140E0B] border border-white/15 rounded-[28px] w-full max-w-3xl max-h-[90vh] overflow-y-auto relative transform scale-95 transition-transform duration-300 shadow-2xl">
+      <button type="button" onclick="closeModal('modal-tool-1')" aria-label="Cerrar modal"
+        class="sticky top-4 float-right mr-4 mt-4 w-10 h-10 rounded-full bg-[#090605]/90 border border-white/20 hover:border-[#F35B1A] text-white flex items-center justify-center z-20 transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="p-7 sm:p-10 clear-both">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <div class="v2-eyebrow">Solución Interna &amp; Externa</div>
+          <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#F35B1A]/15 text-[#FF8C42] border border-[#F35B1A]/30">⚡ Desarrollado con Claude</span>
+        </div>
+        <h2 class="font-display text-2xl sm:text-4xl font-medium uppercase tracking-tight text-white mb-6">
+          Repositorio Full-Stack de Analytics &amp; Plataforma Centralizada de Reportes
+        </h2>
+
+        <div class="mb-3 rounded-2xl overflow-hidden border border-white/15 bg-black aspect-video">
+          <video class="w-full h-full object-cover" autoplay loop muted playsinline controls preload="metadata">
+            <source src="assets/video/reportes-marcomms.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <p class="text-xs text-[#9F958E] italic text-center mb-8">
+          * Las cifras y métricas mostradas en pantalla y en el video han sido enmascaradas con "X" (sustituyendo cada dígito por una "X") a propósito con el fin de resguardar la confidencialidad de la información interna de la empresa.
+        </p>
+
+        <div class="space-y-6">
+          <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-6">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#F35B1A] mb-2">El Desafío</h3>
+            <p class="text-sm sm:text-base text-[#C4BAB2] leading-relaxed">
+              La medición y seguimiento del impacto de marketing operaba de forma fragmentada entre canales aislados (Google Ads, Meta Ads, LinkedIn, GA4, Google Search Console, Mailchimp y Livestorm), generando reportes manuales inconexos con estéticas dispares y retrasos operativos.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-6">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#F35B1A] mb-3">La Solución Desarrollada</h3>
+            <p class="text-sm text-[#C4BAB2] leading-relaxed mb-4">
+              Mediante <strong class="text-white">Ingeniería de Prompts y desarrollo asistido con Claude</strong>, se diseñó e implementó desde cero una app en producción con <strong class="text-white">React 18 + Vite, Tailwind CSS, Recharts, Supabase y CI/CD en GitHub y Vercel</strong>:
+            </p>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-[#C4BAB2]">
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span><strong class="text-white">Repositorio Central Unificado:</strong> Acceso inmediato a métricas y reportes de todos los clientes y pilares.</span></li>
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span><strong class="text-white">Unificación Estética e Identidad:</strong> Homogeneización visual completa de gráficos, tipografías y formatos.</span></li>
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span><strong class="text-white">Estructura de 5 Pilares:</strong> Social Media, Paid Media, Email Marketing, Webinars y Website (con subpilares como GA4 vs. GSC o Google Ads vs. Meta Ads).</span></li>
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span><strong class="text-white">Descargas Duales:</strong> Informe ejecutivo limpio para clientes vs. desglose operativo interno para el equipo.</span></li>
+            </ul>
+          </div>
+          <div class="rounded-2xl bg-[#F35B1A]/12 border border-[#F35B1A]/35 p-6">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF8C42] mb-2">El Impacto</h3>
+            <p class="text-sm sm:text-base text-white/95 leading-relaxed">
+              Eliminó la dispersión de datos, la disparidad estética y el armado manual de planillas, acortando drásticamente los tiempos de entrega y dotando a la dirección de una visión transparente y comparable del rendimiento global.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tool 2: Entrega Profesional de Bases de Datos -->
+  <div id="modal-tool-2" onclick="closeModalOutside(event, 'modal-tool-2')"
+    class="v2-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="v2-modal-panel bg-[#140E0B] border border-white/15 rounded-[28px] w-full max-w-3xl max-h-[90vh] overflow-y-auto relative transform scale-95 transition-transform duration-300 shadow-2xl">
+      <button type="button" onclick="closeModal('modal-tool-2')" aria-label="Cerrar modal"
+        class="sticky top-4 float-right mr-4 mt-4 w-10 h-10 rounded-full bg-[#090605]/90 border border-white/20 hover:border-[#F35B1A] text-white flex items-center justify-center z-20 transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="p-7 sm:p-10 clear-both">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <div class="v2-eyebrow">Inteligencia Comercial</div>
+          <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#F35B1A]/15 text-[#FF8C42] border border-[#F35B1A]/30">⚡ Desarrollado con Gemini</span>
+        </div>
+        <h2 class="font-display text-2xl sm:text-4xl font-medium uppercase tracking-tight text-white mb-6">
+          Template Interactivo para Entrega Profesional de Bases de Datos
+        </h2>
+
+        <div class="mb-8 rounded-2xl overflow-hidden border border-white/15 bg-black aspect-video">
+          <video class="w-full h-full object-cover" autoplay loop muted playsinline controls preload="metadata">
+            <source src="assets/video/b2b-prospecting-gemini.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <div class="space-y-6">
+          <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-6">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#F35B1A] mb-2">El Desafío</h3>
+            <p class="text-sm sm:text-base text-[#C4BAB2] leading-relaxed">
+              Entregar bases B2B en hojas de cálculo densas (Excel/CSV) generaba alta fricción para equipos SDR: horas perdidas filtrando manualmente, buscando perfiles en LinkedIn e improvisando mensajes en frío sin coherencia de marca.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-6">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#F35B1A] mb-3">La Solución Desarrollada con Gemini</h3>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-[#C4BAB2]">
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span><strong class="text-white">Filtrado Dinámico Multi-Columna:</strong> Por Rol/Cargo, Empresa y País con KPIs en vivo.</span></li>
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span><strong class="text-white">Acceso Directo a LinkedIn &amp; CRM:</strong> Botón en 1 clic a cada perfil y enlace directo al CRM.</span></li>
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span><strong class="text-white">Exportación a Excel Filtrada:</strong> Descarga respetando exactamente los filtros activos.</span></li>
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span><strong class="text-white">Plantillas de Prospección IA:</strong> Copies listos para Cold Email, LinkedIn y WhatsApp.</span></li>
+            </ul>
+          </div>
+          <div class="rounded-2xl bg-[#F35B1A]/12 border border-[#F35B1A]/35 p-6">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF8C42] mb-2">El Impacto</h3>
+            <p class="text-sm sm:text-base text-white/95 leading-relaxed">
+              Acelera la velocidad comercial (SDR velocity), convirtiendo listas planas en una herramienta de habilitación de ventas lista para ejecutar en minutos.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tool 3: Cotizador Inteligente -->
+  <div id="modal-tool-3" onclick="closeModalOutside(event, 'modal-tool-3')"
+    class="v2-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="v2-modal-panel bg-[#140E0B] border border-white/15 rounded-[28px] w-full max-w-3xl max-h-[90vh] overflow-y-auto relative transform scale-95 transition-transform duration-300 shadow-2xl">
+      <button type="button" onclick="closeModal('modal-tool-3')" aria-label="Cerrar modal"
+        class="sticky top-4 float-right mr-4 mt-4 w-10 h-10 rounded-full bg-[#090605]/90 border border-white/20 hover:border-[#F35B1A] text-white flex items-center justify-center z-20 transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="p-7 sm:p-10 clear-both">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <div class="v2-eyebrow">Cotizador Interactivo</div>
+          <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#F35B1A]/15 text-[#FF8C42] border border-[#F35B1A]/30">⚡ Desarrollado con Gemini</span>
+        </div>
+        <h2 class="font-display text-2xl sm:text-4xl font-medium uppercase tracking-tight text-white mb-6">
+          Cotizador Estimativo de Servicios de Marketing &amp; Comunicaciones
+        </h2>
+
+        <div class="mb-3 rounded-2xl overflow-hidden border border-white/15 bg-black aspect-video">
+          <video class="w-full h-full object-cover" autoplay loop muted playsinline controls preload="metadata">
+            <source src="assets/video/cotizador-servicios-marcomms.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <p class="text-xs text-[#9F958E] italic text-center mb-8">
+          * Las cifras, tarifas y estimaciones mostradas en pantalla y en el video son ficticias, diseñadas exclusivamente con fines demostrativos para ilustrar la funcionalidad de la herramienta.
+        </p>
+
+        <div class="space-y-6">
+          <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-6">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#F35B1A] mb-2">El Desafío</h3>
+            <p class="text-sm sm:text-base text-[#C4BAB2] leading-relaxed">
+              La cotización de servicios de marketing entre áreas regionales y clientes implicaba cadenas interminables de emails, cálculos manuales dispares y poca transparencia sobre las variables que ajustan un presupuesto.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-6">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#F35B1A] mb-3">La Solución Desarrollada con Gemini</h3>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-[#C4BAB2]">
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span><strong class="text-white">8 Pilares Centralizados:</strong> Diseño Gráfico, Social Media, Eventos, Webinars, Paid Media, CRM, Web &amp; SEO y Reportes.</span></li>
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span><strong class="text-white">Motor Dinámico en Vivo:</strong> Rango mínimo/máximo y promedio en barra fija resumen.</span></li>
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span><strong class="text-white">Descuentos Automáticos:</strong> Reglas por volumen (ej. secuencias &ge;3 emails) y tarifas segmentadas en Paid Media.</span></li>
+              <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span><strong class="text-white">Sublanding Términos &amp; Variables:</strong> Transparencia total sobre rush fees (&lt;48h), complejidad gráfica e idiomas.</span></li>
+            </ul>
+          </div>
+          <div class="rounded-2xl bg-[#F35B1A]/12 border border-[#F35B1A]/35 p-6">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF8C42] mb-2">El Impacto</h3>
+            <p class="text-sm sm:text-base text-white/95 leading-relaxed">
+              Elimina el cuello de botella comercial, permitiendo a clientes y equipos internos proyectar inversiones en segundos con total claridad y agilidad en las aprobaciones.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/v2.js"></script>
+</body>
+
+</html>
