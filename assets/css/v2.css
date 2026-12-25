@@ -375,6 +375,26 @@ section {
   transform-origin: center center;
 }
 
+/* Vertical Editorial Timeline (inspired by minimalist hairline + triangle pointers) */
+.v2-timeline-beam {
+  background: linear-gradient(180deg, #F35B1A 0%, #FF8C3B 85%, rgba(243, 91, 26, 0.45) 100%);
+  box-shadow: 0 0 14px rgba(243, 91, 26, 0.55);
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
+.v2-timeline-pointer {
+  transition: color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.v2-timeline-node.is-active .v2-timeline-pointer {
+  color: #F35B1A;
+  filter: drop-shadow(0 0 8px rgba(243, 91, 26, 0.75));
+  transform: scale(1.15);
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

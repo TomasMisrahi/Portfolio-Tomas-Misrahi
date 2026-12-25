@@ -83,6 +83,11 @@ const parallaxItems = Array.from(document.querySelectorAll('[data-parallax]')).m
 const tiltPhoneEl = document.querySelector('[data-parallax-tilt]');
 let tiltCurrent = 14;
 
+const timelineTrackEl = document.getElementById('v2TimelineTrack');
+const timelineBeamEl = document.getElementById('v2TimelineProgress');
+const timelineNodes = Array.from(document.querySelectorAll('.v2-timeline-node'));
+let timelineProgressCurrent = 0;
+
 function easeOutQuart(t) {
   return 1 - Math.pow(1 - t, 4);
 }
@@ -178,6 +183,26 @@ function updateMotionFrame(time) {
     const targetDeg = 16 - progress * 12;
     tiltCurrent += (targetDeg - tiltCurrent) * parallaxAlpha;
     tiltPhoneEl.style.transform = `rotate(${tiltCurrent.toFixed(2)}deg) translate3d(0, ${((0.5 - progress) * 16).toFixed(2)}px, 0)`;
+  }
+
+  // Update Experience vertical timeline orange beam & triangle pointer activation
+  if (timelineTrackEl && timelineBeamEl) {
+    const trackTop = getUntransformedTop(timelineTrackEl);
+    const trackHeight = Math.max(1, timelineTrackEl.offsetHeight);
+    const triggerLine = scrollY + vh * 0.62;
+    const targetFill = atPageBottom ? 1 : clamp01((triggerLine - trackTop) / trackHeight);
+    timelineProgressCurrent += (targetFill - timelineProgressCurrent) * smoothAlpha;
+    timelineBeamEl.style.transform = `scaleY(${timelineProgressCurrent.toFixed(4)})`;
+
+    const beamBottomDocY = trackTop + trackHeight * timelineProgressCurrent;
+    for (let i = 0; i < timelineNodes.length; i++) {
+      const nodeTop = getUntransformedTop(timelineNodes[i]);
+      if (beamBottomDocY >= nodeTop - 16) {
+        timelineNodes[i].classList.add('is-active');
+      } else {
+        timelineNodes[i].classList.remove('is-active');
+      }
+    }
   }
 
   requestAnimationFrame(updateMotionFrame);
