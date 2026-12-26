@@ -133,11 +133,11 @@ section {
   border-radius: 9999px;
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(255, 108, 28, 0.47) 0%,
-    rgba(243, 91, 26, 0.36) 22%,
-    rgba(196, 62, 14, 0.225) 44%,
-    rgba(128, 36, 8, 0.115) 64%,
-    rgba(64, 18, 4, 0.04) 80%,
+    rgba(255, 108, 28, 0.42) 0%,
+    rgba(243, 91, 26, 0.32) 22%,
+    rgba(196, 62, 14, 0.20) 44%,
+    rgba(128, 36, 8, 0.10) 64%,
+    rgba(64, 18, 4, 0.036) 80%,
     transparent 94%
   );
   filter: blur(16px);
