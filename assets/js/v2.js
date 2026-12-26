@@ -568,75 +568,125 @@ if (isFineDesktop && 'IntersectionObserver' in window) {
   }
 }
 
-// 5. Mobile Menu Toggle
+// 5. Mobile Menu & Modals Logic with Browser/Phone Back-Button Support (History API)
 const mobileMenuBtn = document.getElementById('v2MobileMenuBtn');
 const mobileMenuClose = document.getElementById('v2MobileMenuClose');
 const mobileMenu = document.getElementById('v2MobileMenu');
 
-function closeMobileMenu() {
-  if (!mobileMenu) return;
+let activeModalId = null;
+let mobileMenuOpen = false;
+
+function closeMobileMenuDom() {
+  if (!mobileMenu || !mobileMenuOpen) return;
+  mobileMenuOpen = false;
   mobileMenu.classList.add('opacity-0', 'pointer-events-none');
   document.body.style.overflow = '';
   if (lenisInstance) lenisInstance.start();
 }
 
+function closeMobileMenu(fromPopState = false) {
+  if (!mobileMenuOpen) return;
+  closeMobileMenuDom();
+  if (!fromPopState && history.state && history.state.v2Overlay === 'mobile-menu') {
+    history.back();
+  }
+}
+
 if (mobileMenuBtn && mobileMenu) {
   mobileMenuBtn.addEventListener('click', () => {
+    if (mobileMenuOpen) return;
+    mobileMenuOpen = true;
     mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
     document.body.style.overflow = 'hidden';
     if (lenisInstance) lenisInstance.stop();
+    try {
+      history.pushState({ v2Overlay: 'mobile-menu' }, '', window.location.pathname + window.location.search);
+    } catch (_) {}
   });
 }
 
 if (mobileMenuClose) {
-  mobileMenuClose.addEventListener('click', closeMobileMenu);
+  mobileMenuClose.addEventListener('click', () => closeMobileMenu(false));
 }
 
-// 6. Modals Logic (On-demand video loading when opened, instant pause when closed)
+// 6. Modals Logic (On-demand video loading + Phone Back button closes modal cleanly)
+function closeModalDom(id) {
+  const modal = document.getElementById(id);
+  if (!modal) return;
+  const modalVideo = modal.querySelector('video');
+  if (modalVideo && !modalVideo.paused) {
+    modalVideo.pause();
+  }
+  modal.classList.add('opacity-0', 'pointer-events-none');
+  const inner = modal.querySelector('.v2-modal-panel');
+  if (inner) inner.classList.add('scale-95');
+  document.body.style.overflow = '';
+  if (lenisInstance) lenisInstance.start();
+  if (activeModalId === id) activeModalId = null;
+}
+
 window.openModal = function (id) {
   const modal = document.getElementById(id);
-  if (modal) {
-    modal.classList.remove('opacity-0', 'pointer-events-none');
-    const inner = modal.querySelector('.v2-modal-panel');
-    if (inner) inner.classList.remove('scale-95');
-    document.body.style.overflow = 'hidden';
-    if (lenisInstance) lenisInstance.stop();
+  if (!modal) return;
 
-    const modalVideo = modal.querySelector('video');
-    if (modalVideo) {
-      hydrateVideo(modalVideo);
-      modalVideo.play().catch(() => {});
-    }
+  // Close any already-open modal cleanly first
+  if (activeModalId && activeModalId !== id) {
+    closeModalDom(activeModalId);
+  }
+
+  activeModalId = id;
+  modal.classList.remove('opacity-0', 'pointer-events-none');
+  const inner = modal.querySelector('.v2-modal-panel');
+  if (inner) {
+    inner.classList.remove('scale-95');
+    inner.scrollTop = 0;
+  }
+  document.body.style.overflow = 'hidden';
+  if (lenisInstance) lenisInstance.stop();
+
+  const modalVideo = modal.querySelector('video');
+  if (modalVideo) {
+    hydrateVideo(modalVideo);
+    modalVideo.play().catch(() => {});
+  }
+
+  // Push history entry so mobile hardware/gesture Back button closes the modal instead of leaving the site
+  if (!history.state || history.state.v2Overlay !== id) {
+    try {
+      history.pushState({ v2Overlay: id }, '', window.location.pathname + window.location.search);
+    } catch (_) {}
   }
 };
 
-window.closeModal = function (id) {
-  const modal = document.getElementById(id);
-  if (modal) {
-    const modalVideo = modal.querySelector('video');
-    if (modalVideo && !modalVideo.paused) {
-      modalVideo.pause();
-    }
-    modal.classList.add('opacity-0', 'pointer-events-none');
-    const inner = modal.querySelector('.v2-modal-panel');
-    if (inner) inner.classList.add('scale-95');
-    document.body.style.overflow = '';
-    if (lenisInstance) lenisInstance.start();
+window.closeModal = function (id, fromPopState = false) {
+  closeModalDom(id);
+  if (!fromPopState && history.state && history.state.v2Overlay === id) {
+    history.back();
   }
 };
 
 window.closeModalOutside = function (event, id) {
   if (event.target.id === id) {
-    window.closeModal(id);
+    window.closeModal(id, false);
   }
 };
 
+// Intercept phone/browser Back button when a modal or mobile drawer is open
+window.addEventListener('popstate', () => {
+  if (activeModalId) {
+    closeModalDom(activeModalId);
+  } else if (mobileMenuOpen) {
+    closeMobileMenuDom();
+  }
+});
+
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') {
-    closeMobileMenu();
-    document.querySelectorAll('.v2-modal-backdrop:not(.opacity-0)').forEach((modal) => {
-      window.closeModal(modal.id);
-    });
+    if (activeModalId) {
+      window.closeModal(activeModalId, false);
+    } else if (mobileMenuOpen) {
+      closeMobileMenu(false);
+    }
   }
 });
 

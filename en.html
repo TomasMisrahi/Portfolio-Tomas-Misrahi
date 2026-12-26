@@ -238,7 +238,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200..700;1,9..40,200..500&amp;display=swap" rel="stylesheet" />
 
   <!-- Static Pre-compiled Tailwind CSS (replaces 400KB render-blocking Play CDN JS compiler) -->
-  <link rel="stylesheet" href="/assets/css/tailwind-v2.min.css?v=2" />
+  <link rel="stylesheet" href="/assets/css/tailwind-v2.min.css?v=3" />
   <link rel="stylesheet" href="/assets/css/v2.css?v=16" />
 </head>
 
@@ -327,7 +327,7 @@
       <!-- TOP BAR INSIDE HERO -->
       <header class="relative z-20 flex items-center justify-between gap-2 lg:gap-3 px-4 sm:px-8 lg:px-5 xl:px-10 pt-4 sm:pt-6">
         <!-- Brand Wordmark -->
-        <a href="#hero" class="text-[15px] sm:text-xl lg:text-[17px] xl:text-2xl font-bold tracking-tight text-white flex items-baseline gap-0.5 whitespace-nowrap shrink-0">
+        <a href="#hero" class="text-lg sm:text-xl lg:text-[17px] xl:text-2xl font-bold tracking-tight text-white flex items-baseline gap-0.5 whitespace-nowrap shrink-0">
           Tomas Misrahi<span class="text-[#F35B1A] text-xl sm:text-3xl leading-none">.</span>
         </a>
 
@@ -356,34 +356,34 @@
           </a>
           <!-- Language Switcher Pill (ES | EN) -->
           <div role="group" aria-label="Language switcher"
-            class="inline-flex items-center rounded-full v2-glass p-0.5 text-[10px] sm:text-[11px] font-semibold tracking-wider shrink-0">
+            class="hidden sm:inline-flex items-center rounded-full v2-glass p-0.5 text-[10px] sm:text-[11px] font-semibold tracking-wider shrink-0">
             <a href="/" hreflang="es" class="px-2 sm:px-2.5 py-1.5 rounded-full text-white/75 hover:text-white leading-none transition-colors">ES</a>
             <span aria-current="page" class="px-2 sm:px-2.5 py-1.5 rounded-full bg-white text-[#120D0B] leading-none">EN</span>
           </div>
-          <a href="#contact" class="v2-pill-btn v2-btn-orange whitespace-nowrap shrink-0 max-sm:!py-1 max-sm:!pl-2.5 max-sm:!pr-1 max-sm:!gap-1.5 max-sm:!text-[10px] lg:!pl-3 xl:!pl-4 lg:!gap-2 xl:!gap-3">
+          <a href="#contact" class="v2-pill-btn v2-btn-orange !hidden sm:!inline-flex whitespace-nowrap shrink-0 lg:!pl-3 xl:!pl-4 lg:!gap-2 xl:!gap-3">
             <span>Let's Talk</span>
             <span class="v2-arrow-circle max-sm:!w-6 max-sm:!h-6">
               <svg class="w-3 sm:w-3.5 h-3 sm:h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </span>
           </a>
           <button id="v2MobileMenuBtn" aria-label="Open menu"
-            class="lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-full v2-glass flex items-center justify-center text-white shrink-0">
+            class="lg:hidden w-9 h-9 rounded-full v2-glass flex items-center justify-center text-white shrink-0">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>
           </button>
         </div>
       </header>
 
       <!-- MIDDLE HERO CONTENT: Monumental Display Headline + Floating Contact Glass Card -->
-      <div class="relative z-20 px-4 sm:px-8 lg:px-10 pt-8 pb-6 lg:py-6 grid lg:grid-cols-12 gap-8 items-center my-auto">
+      <div class="relative z-20 px-4 sm:px-8 lg:px-10 pt-5 pb-4 sm:pt-8 sm:pb-6 lg:py-6 grid lg:grid-cols-12 gap-5 sm:gap-8 items-center my-auto">
 
         <!-- Left Display Block -->
         <div class="lg:col-span-8">
-          <div class="v2-eyebrow mb-8 sm:mb-10 v2-hero-enter v2-hero-delay-1">
+          <div class="v2-eyebrow max-sm:!text-[9px] max-sm:!px-2.5 max-sm:!py-1 max-sm:!text-white/60 max-sm:!border-white/10 mb-5 sm:mb-10 v2-hero-enter v2-hero-delay-1">
             Digital Marketing Specialist
           </div>
 
           <div class="relative">
-            <h1 class="v2-hero-title font-display uppercase text-white text-[clamp(3.2rem,8.8vw,8.2rem)] leading-[0.87] tracking-[-0.045em] v2-hero-enter v2-hero-delay-2">
+            <h1 class="v2-hero-title font-display uppercase text-white text-[clamp(3.4rem,14.2vw,8.2rem)] sm:text-[clamp(3.4rem,8.8vw,8.2rem)] leading-[0.87] tracking-[-0.045em] v2-hero-enter v2-hero-delay-2">
               <span class="block">I DESIGN</span>
               <span class="block">DIGITAL</span>
               <span class="block font-display-italic text-white/95">GROWTH</span>
@@ -398,7 +398,7 @@
         </div>
 
         <!-- Right Floating Frosted Contact Card: Compact horizontal strip on mobile/tablet, full editorial card on desktop -->
-        <div class="lg:col-span-4 flex lg:justify-end v2-hero-enter v2-hero-delay-3" data-parallax="-0.06">
+        <div class="hidden md:flex lg:col-span-4 lg:justify-end v2-hero-enter v2-hero-delay-3" data-parallax="-0.06">
           <!-- Mobile & Tablet Compact Profile Strip (<1024px) -->
           <div class="lg:hidden v2-glass-contact rounded-2xl p-2.5 sm:p-3 w-full flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
@@ -484,17 +484,17 @@
           <p class="text-xs sm:text-[13px] leading-relaxed text-white/85 max-w-md mb-4">
             Performance-oriented across Paid Media, advanced analytics (GA4), CRO, and AI-powered tools — tailored to scale your ROI.
           </p>
-          <div class="flex flex-wrap items-center gap-3">
-            <a href="#contact" class="v2-pill-btn v2-btn-cream">
+          <div class="flex flex-nowrap items-center gap-2 sm:gap-3">
+            <a href="#contact" class="v2-pill-btn v2-btn-cream whitespace-nowrap max-sm:!py-1 max-sm:!pl-3 max-sm:!pr-1 max-sm:!gap-1.5 max-sm:!text-[10px]">
               <span>Start a Project</span>
-              <span class="v2-arrow-circle">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              <span class="v2-arrow-circle max-sm:!w-6 max-sm:!h-6">
+                <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
               </span>
             </a>
-            <a href="#portfolio" class="v2-pill-btn v2-btn-glass">
+            <a href="#portfolio" class="v2-pill-btn v2-btn-glass whitespace-nowrap max-sm:!py-1 max-sm:!pl-3 max-sm:!pr-1 max-sm:!gap-1.5 max-sm:!text-[10px]">
               <span>View Cases</span>
-              <span class="v2-arrow-circle">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              <span class="v2-arrow-circle max-sm:!w-6 max-sm:!h-6">
+                <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
               </span>
             </a>
           </div>
@@ -721,140 +721,141 @@
         </div>
       </div>
 
-      <!-- ROW 1 -->
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5 mb-5">
+      <!-- Unified Responsive Bento Grid (2-col compact on mobile / exact 4-col signature silhouette on desktop) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
 
-        <!-- Service 1 -->
-        <div data-motion="from-left-deep" data-motion-stagger="0">
+        <!-- Service 1: Paid Media -->
+        <div class="order-1 lg:order-1" data-motion="from-left-deep" data-motion-stagger="0">
           <button type="button" onclick="selectServiceAndScroll('Performance Paid Media & Scaling')"
-            class="v2-card-cream v2-hover-lift rounded-[24px] p-6 xl:p-7 text-left flex flex-col justify-between min-h-[280px] h-full w-full group">
-            <div class="flex items-start justify-between gap-3">
-              <h3 class="text-xl xl:text-2xl font-medium leading-tight tracking-tight text-[#120D0B]">
+            class="v2-card-cream v2-hover-lift rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 xl:p-7 text-left flex flex-col justify-between min-h-[152px] sm:min-h-[250px] lg:min-h-[280px] h-full w-full group">
+            <div class="flex items-start justify-between gap-2 sm:gap-3">
+              <h3 class="text-[15px] sm:text-xl xl:text-2xl font-medium leading-tight tracking-tight text-[#120D0B]">
                 Performance<br />Paid Media
               </h3>
-              <span class="w-9 h-9 rounded-full bg-[#120D0B] text-white flex items-center justify-center shrink-0 group-hover:bg-[#F35B1A] transition-colors">
-                <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#120D0B] text-white flex items-center justify-center shrink-0 group-hover:bg-[#F35B1A] transition-colors">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
               </span>
             </div>
-            <div class="mt-8">
-              <p class="text-xs leading-relaxed text-[#6B615A] mb-4">
+            <div class="mt-4 sm:mt-8">
+              <p class="hidden sm:block text-xs leading-relaxed text-[#6B615A] mb-4">
                 Scalable acquisition campaigns across Google Ads, Meta, and LinkedIn built to maximize ROI and lower CPA.
               </p>
-              <span class="text-[10px] font-semibold uppercase tracking-widest text-[#120D0B]/70">Google · Meta · LinkedIn Ads</span>
+              <span class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider sm:tracking-widest text-[#120D0B]/70 block">Google · Meta · LinkedIn</span>
             </div>
           </button>
         </div>
 
-        <!-- Service 2 (Featured Orange Accent) -->
-        <div data-motion="from-left" data-motion-stagger="0.12">
+        <!-- Service 2: AI Solutions (Featured Orange) -->
+        <div class="order-2 lg:order-2" data-motion="from-left" data-motion-stagger="0.12">
           <button type="button" onclick="selectServiceAndScroll('AI Solutions & Workflow Automation')"
-            class="v2-card-orange v2-hover-lift rounded-[24px] p-6 xl:p-7 text-left flex flex-col justify-between min-h-[280px] h-full w-full group">
-            <div class="flex items-start justify-between gap-3">
-              <h3 class="text-xl xl:text-2xl font-medium leading-tight tracking-tight text-white">
+            class="v2-card-orange v2-hover-lift rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 xl:p-7 text-left flex flex-col justify-between min-h-[152px] sm:min-h-[250px] lg:min-h-[280px] h-full w-full group">
+            <div class="flex items-start justify-between gap-2 sm:gap-3">
+              <h3 class="text-[15px] sm:text-xl xl:text-2xl font-medium leading-tight tracking-tight text-white">
                 AI Solutions<br />&amp; Automation
               </h3>
-              <span class="w-9 h-9 rounded-full bg-white text-[#120D0B] flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white text-[#120D0B] flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
               </span>
             </div>
-            <div class="mt-8">
-              <p class="text-xs leading-relaxed text-white/90 mb-4">
+            <div class="mt-4 sm:mt-8">
+              <p class="hidden sm:block text-xs leading-relaxed text-white/90 mb-4">
                 Operational web apps, centralized dashboards, and smart pricing tools built with Claude and Gemini to eliminate bottlenecks.
               </p>
-              <span class="text-[10px] font-semibold uppercase tracking-widest text-white/80">Claude · Gemini · React</span>
+              <span class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider sm:tracking-widest text-white/85 block">Claude · Gemini · React</span>
             </div>
           </button>
         </div>
 
-        <!-- Center Breathing Quote Space -->
-        <div data-motion="scale-up" data-motion-stagger="0.24">
-          <div class="rounded-[24px] p-6 xl:p-7 flex flex-col items-center justify-center text-center min-h-[190px] lg:min-h-[280px] h-full border border-dashed border-white/10 bg-white/[0.015]">
-            <span class="w-2 h-2 rounded-full bg-[#F35B1A] mb-4"></span>
-            <p class="text-sm sm:text-base font-normal text-[#A89E96] max-w-[205px] leading-relaxed">
+        <!-- Center Breathing Quote Space (sits beside Service 5 on mobile; slot 3 on desktop) -->
+        <div class="order-6 lg:order-3" data-motion="scale-up" data-motion-stagger="0.24">
+          <div class="rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 xl:p-7 flex flex-col items-center justify-center text-center min-h-[152px] sm:min-h-[235px] lg:min-h-[280px] h-full border border-dashed border-white/10 bg-white/[0.015]">
+            <span class="w-2 h-2 rounded-full bg-[#F35B1A] mb-3 sm:mb-4"></span>
+            <p class="text-xs sm:text-base font-normal text-[#A89E96] max-w-[160px] sm:max-w-[205px] leading-relaxed">
               You don't need everything — just what <span class="text-white">actually converts</span>.
             </p>
           </div>
         </div>
 
-        <!-- Service 3 -->
-        <div data-motion="from-right-deep" data-motion-stagger="0.32">
+        <!-- Service 3: Advanced Analytics -->
+        <div class="order-3 lg:order-4" data-motion="from-right-deep" data-motion-stagger="0.32">
           <button type="button" onclick="selectServiceAndScroll('Analytics Dashboards & Reporting')"
-            class="v2-card-cream v2-hover-lift rounded-[24px] p-6 xl:p-7 text-left flex flex-col justify-between min-h-[280px] h-full w-full group">
-            <div class="flex items-start justify-between gap-3">
-              <h3 class="text-xl xl:text-2xl font-medium leading-tight tracking-tight text-[#120D0B]">
+            class="v2-card-cream v2-hover-lift rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 xl:p-7 text-left flex flex-col justify-between min-h-[152px] sm:min-h-[250px] lg:min-h-[280px] h-full w-full group">
+            <div class="flex items-start justify-between gap-2 sm:gap-3">
+              <h3 class="text-[15px] sm:text-xl xl:text-2xl font-medium leading-tight tracking-tight text-[#120D0B]">
                 Advanced<br />Analytics
               </h3>
-              <span class="w-9 h-9 rounded-full bg-[#120D0B] text-white flex items-center justify-center shrink-0 group-hover:bg-[#F35B1A] transition-colors">
-                <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#120D0B] text-white flex items-center justify-center shrink-0 group-hover:bg-[#F35B1A] transition-colors">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
               </span>
             </div>
-            <div class="mt-8">
-              <p class="text-xs leading-relaxed text-[#6B615A] mb-4">
+            <div class="mt-4 sm:mt-8">
+              <p class="hidden sm:block text-xs leading-relaxed text-[#6B615A] mb-4">
                 Technical GA4 setup, Google Tag Manager architecture, and executive Looker Studio dashboards for every KPI.
               </p>
-              <span class="text-[10px] font-semibold uppercase tracking-widest text-[#120D0B]/70">GA4 · GTM · Looker Studio</span>
+              <span class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider sm:tracking-widest text-[#120D0B]/70 block">GA4 · GTM · Looker</span>
             </div>
           </button>
         </div>
 
-      </div>
-
-      <!-- ROW 2 -->
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-
-        <!-- Service 4 -->
-        <div data-motion="from-left" data-motion-stagger="0.06">
+        <!-- Service 4: Technical SEO & CRO -->
+        <div class="order-4 lg:order-5" data-motion="from-left" data-motion-stagger="0.06">
           <button type="button" onclick="selectServiceAndScroll('Technical SEO & Web Architecture')"
-            class="v2-card-dark v2-hover-lift rounded-[24px] p-6 xl:p-7 text-left flex flex-col justify-between min-h-[235px] h-full w-full group">
-            <div class="flex items-start justify-between gap-3">
-              <h3 class="text-xl xl:text-2xl font-medium leading-tight tracking-tight text-white">
+            class="v2-card-dark v2-hover-lift rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 xl:p-7 text-left flex flex-col justify-between min-h-[152px] sm:min-h-[235px] h-full w-full group">
+            <div class="flex items-start justify-between gap-2 sm:gap-3">
+              <h3 class="text-[15px] sm:text-xl xl:text-2xl font-medium leading-tight tracking-tight text-white">
                 Technical SEO<br />&amp; CRO
               </h3>
-              <span class="w-9 h-9 rounded-full bg-white/10 text-white border border-white/15 flex items-center justify-center shrink-0 group-hover:bg-[#F35B1A] group-hover:border-[#F35B1A] transition-colors">
-                <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white/10 text-white border border-white/15 flex items-center justify-center shrink-0 group-hover:bg-[#F35B1A] group-hover:border-[#F35B1A] transition-colors">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
               </span>
             </div>
-            <p class="text-xs leading-relaxed text-[#9F958E] mt-6">
-              Technical audits, web performance optimization (WPO), multilingual architecture, and continuous conversion rate optimization.
-            </p>
+            <div class="mt-4 sm:mt-6">
+              <p class="hidden sm:block text-xs leading-relaxed text-[#9F958E]">
+                Technical audits, web performance optimization (WPO), multilingual architecture, and continuous conversion rate optimization.
+              </p>
+              <span class="sm:hidden text-[9px] font-semibold uppercase tracking-wider text-white/60 block">SEO · WPO · CRO</span>
+            </div>
           </button>
         </div>
 
-        <!-- Service 5 -->
-        <div data-motion="from-bottom" data-motion-stagger="0.16">
+        <!-- Service 5: Email & CRM Automation -->
+        <div class="order-5 lg:order-6" data-motion="from-bottom" data-motion-stagger="0.16">
           <button type="button" onclick="selectServiceAndScroll('Email Marketing & CRM Automation')"
-            class="v2-card-cream v2-hover-lift rounded-[24px] p-6 xl:p-7 text-left flex flex-col justify-between min-h-[235px] h-full w-full group">
-            <div class="flex items-start justify-between gap-3">
-              <h3 class="text-xl xl:text-2xl font-medium leading-tight tracking-tight text-[#120D0B]">
+            class="v2-card-cream v2-hover-lift rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 xl:p-7 text-left flex flex-col justify-between min-h-[152px] sm:min-h-[235px] h-full w-full group">
+            <div class="flex items-start justify-between gap-2 sm:gap-3">
+              <h3 class="text-[15px] sm:text-xl xl:text-2xl font-medium leading-tight tracking-tight text-[#120D0B]">
                 Email &amp; CRM<br />Automation
               </h3>
-              <span class="w-9 h-9 rounded-full bg-[#120D0B] text-white flex items-center justify-center shrink-0 group-hover:bg-[#F35B1A] transition-colors">
-                <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#120D0B] text-white flex items-center justify-center shrink-0 group-hover:bg-[#F35B1A] transition-colors">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
               </span>
             </div>
-            <p class="text-xs leading-relaxed text-[#6B615A] mt-6">
-              Automated nurturing funnels, lead scoring, and seamless integrations with HubSpot, Mailchimp, and enterprise CRMs.
-            </p>
+            <div class="mt-4 sm:mt-6">
+              <p class="hidden sm:block text-xs leading-relaxed text-[#6B615A]">
+                Automated nurturing funnels, lead scoring, and seamless integrations with HubSpot, Mailchimp, and enterprise CRMs.
+              </p>
+              <span class="sm:hidden text-[9px] font-semibold uppercase tracking-wider text-[#120D0B]/70 block">HubSpot · Mailchimp</span>
+            </div>
           </button>
         </div>
 
-        <!-- Service 6 -->
-        <div class="lg:col-span-2" data-motion="from-right-deep" data-motion-stagger="0.24">
+        <!-- Service 6: Wide Dark Card (2 cols on both mobile and desktop) -->
+        <div class="order-7 lg:order-7 col-span-2" data-motion="from-right-deep" data-motion-stagger="0.24">
           <button type="button" onclick="selectServiceAndScroll('B2B Prospecting & Outbound Growth')"
-            class="v2-card-dark v2-hover-lift rounded-[24px] p-6 xl:p-7 text-left flex flex-col justify-between min-h-[235px] h-full w-full relative overflow-hidden group">
+            class="v2-card-dark v2-hover-lift rounded-[20px] sm:rounded-[24px] p-5 sm:p-6 xl:p-7 text-left flex flex-col justify-between min-h-[175px] sm:min-h-[235px] h-full w-full relative overflow-hidden group">
             <div class="absolute -right-16 -bottom-16 w-56 h-56 rounded-full bg-[#F35B1A]/15 blur-3xl pointer-events-none"></div>
             <div class="relative z-10 flex items-start justify-between gap-4">
               <div>
-                <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F35B1A] block mb-2">Outbound Engine</span>
-                <h3 class="text-2xl xl:text-3xl font-medium leading-tight tracking-tight text-white">
+                <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F35B1A] block mb-1.5 sm:mb-2">Outbound Engine</span>
+                <h3 class="text-xl sm:text-2xl xl:text-3xl font-medium leading-tight tracking-tight text-white">
                   B2B Prospecting &amp; Outbound Growth
                 </h3>
               </div>
-              <span class="w-10 h-10 rounded-full bg-[#F35B1A] text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#F35B1A] text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                 <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
               </span>
             </div>
-            <div class="relative z-10 mt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="relative z-10 mt-4 sm:mt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
               <p class="text-xs sm:text-sm leading-relaxed text-[#9F958E] max-w-md">
                 Enriched Apollo.io lead databases, interactive dashboards with 1-click LinkedIn/CRM access, and ready-to-use outreach copy for Cold Email and WhatsApp.
               </p>
@@ -1489,11 +1490,11 @@
     class="v2-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
     <div data-lenis-prevent class="v2-modal-panel bg-[#140E0B] border border-white/15 rounded-[28px] w-full max-w-3xl max-h-[90vh] overflow-y-auto relative transform scale-95 transition-transform duration-300 shadow-2xl">
       <button type="button" onclick="closeModal('modal-case-1')" aria-label="Close modal"
-        class="sticky top-4 float-right mr-4 mt-4 w-10 h-10 rounded-full bg-[#090605]/90 border border-white/20 hover:border-[#F35B1A] text-white flex items-center justify-center z-20 transition-colors">
+        class="sticky top-3 sm:top-4 float-right mr-3 sm:mr-4 mt-3 sm:mt-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#090605]/90 border border-white/20 hover:border-[#F35B1A] text-white flex items-center justify-center z-20 transition-colors">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
-      <div class="p-7 sm:p-10 clear-both">
-        <div class="v2-eyebrow mb-4">Company · J&amp;J Group</div>
+      <div class="pt-4 sm:pt-6 px-5 sm:px-10 pb-7 sm:pb-10">
+        <div class="v2-eyebrow mb-4" pr-12>Company · J&amp;J Group</div>
         <h2 class="font-display text-3xl sm:text-4xl font-medium uppercase tracking-tight text-white mb-8">
           Multilingual Expansion &amp; Organic Acquisition
         </h2>
@@ -1526,11 +1527,11 @@
     class="v2-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
     <div data-lenis-prevent class="v2-modal-panel bg-[#140E0B] border border-white/15 rounded-[28px] w-full max-w-3xl max-h-[90vh] overflow-y-auto relative transform scale-95 transition-transform duration-300 shadow-2xl">
       <button type="button" onclick="closeModal('modal-case-2')" aria-label="Close modal"
-        class="sticky top-4 float-right mr-4 mt-4 w-10 h-10 rounded-full bg-[#090605]/90 border border-white/20 hover:border-[#F35B1A] text-white flex items-center justify-center z-20 transition-colors">
+        class="sticky top-3 sm:top-4 float-right mr-3 sm:mr-4 mt-3 sm:mt-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#090605]/90 border border-white/20 hover:border-[#F35B1A] text-white flex items-center justify-center z-20 transition-colors">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
-      <div class="p-7 sm:p-10 clear-both">
-        <div class="v2-eyebrow mb-4">Company · Squads Ventures</div>
+      <div class="pt-4 sm:pt-6 px-5 sm:px-10 pb-7 sm:pb-10">
+        <div class="v2-eyebrow mb-4" pr-12>Company · Squads Ventures</div>
         <h2 class="font-display text-3xl sm:text-4xl font-medium uppercase tracking-tight text-white mb-8">
           Client E-E-A-T Development &amp; Internal Web Optimization
         </h2>
@@ -1563,11 +1564,11 @@
     class="v2-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
     <div data-lenis-prevent class="v2-modal-panel bg-[#140E0B] border border-white/15 rounded-[28px] w-full max-w-3xl max-h-[90vh] overflow-y-auto relative transform scale-95 transition-transform duration-300 shadow-2xl">
       <button type="button" onclick="closeModal('modal-case-3')" aria-label="Close modal"
-        class="sticky top-4 float-right mr-4 mt-4 w-10 h-10 rounded-full bg-[#090605]/90 border border-white/20 hover:border-[#F35B1A] text-white flex items-center justify-center z-20 transition-colors">
+        class="sticky top-3 sm:top-4 float-right mr-3 sm:mr-4 mt-3 sm:mt-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#090605]/90 border border-white/20 hover:border-[#F35B1A] text-white flex items-center justify-center z-20 transition-colors">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
-      <div class="p-7 sm:p-10 clear-both">
-        <div class="v2-eyebrow mb-4">Companies · Control Union &amp; Peterson Solutions</div>
+      <div class="pt-4 sm:pt-6 px-5 sm:px-10 pb-7 sm:pb-10">
+        <div class="v2-eyebrow mb-4" pr-12>Companies · Control Union &amp; Peterson Solutions</div>
         <h2 class="font-display text-3xl sm:text-4xl font-medium uppercase tracking-tight text-white mb-8">
           Full-Funnel Automation &amp; Performance Management
         </h2>
@@ -1604,11 +1605,11 @@
     class="v2-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
     <div data-lenis-prevent class="v2-modal-panel bg-[#140E0B] border border-white/15 rounded-[28px] w-full max-w-3xl max-h-[90vh] overflow-y-auto relative transform scale-95 transition-transform duration-300 shadow-2xl">
       <button type="button" onclick="closeModal('modal-tool-1')" aria-label="Close modal"
-        class="sticky top-4 float-right mr-4 mt-4 w-10 h-10 rounded-full bg-[#090605]/90 border border-white/20 hover:border-[#F35B1A] text-white flex items-center justify-center z-20 transition-colors">
+        class="sticky top-3 sm:top-4 float-right mr-3 sm:mr-4 mt-3 sm:mt-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#090605]/90 border border-white/20 hover:border-[#F35B1A] text-white flex items-center justify-center z-20 transition-colors">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
-      <div class="p-7 sm:p-10 clear-both">
-        <div class="flex flex-wrap items-center gap-2 mb-4">
+      <div class="pt-4 sm:pt-6 px-5 sm:px-10 pb-7 sm:pb-10">
+        <div class="flex flex-wrap items-center gap-2 mb-4" pr-12>
           <div class="v2-eyebrow">Internal &amp; Client-Facing Solution</div>
           <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#F35B1A]/15 text-[#FF8C42] border border-[#F35B1A]/30">⚡ Built with Claude</span>
         </div>
@@ -1660,11 +1661,11 @@
     class="v2-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
     <div data-lenis-prevent class="v2-modal-panel bg-[#140E0B] border border-white/15 rounded-[28px] w-full max-w-3xl max-h-[90vh] overflow-y-auto relative transform scale-95 transition-transform duration-300 shadow-2xl">
       <button type="button" onclick="closeModal('modal-tool-2')" aria-label="Close modal"
-        class="sticky top-4 float-right mr-4 mt-4 w-10 h-10 rounded-full bg-[#090605]/90 border border-white/20 hover:border-[#F35B1A] text-white flex items-center justify-center z-20 transition-colors">
+        class="sticky top-3 sm:top-4 float-right mr-3 sm:mr-4 mt-3 sm:mt-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#090605]/90 border border-white/20 hover:border-[#F35B1A] text-white flex items-center justify-center z-20 transition-colors">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
-      <div class="p-7 sm:p-10 clear-both">
-        <div class="flex flex-wrap items-center gap-2 mb-4">
+      <div class="pt-4 sm:pt-6 px-5 sm:px-10 pb-7 sm:pb-10">
+        <div class="flex flex-wrap items-center gap-2 mb-4" pr-12>
           <div class="v2-eyebrow">Sales Intelligence</div>
           <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#F35B1A]/15 text-[#FF8C42] border border-[#F35B1A]/30">⚡ Built with Gemini</span>
         </div>
@@ -1710,11 +1711,11 @@
     class="v2-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
     <div data-lenis-prevent class="v2-modal-panel bg-[#140E0B] border border-white/15 rounded-[28px] w-full max-w-3xl max-h-[90vh] overflow-y-auto relative transform scale-95 transition-transform duration-300 shadow-2xl">
       <button type="button" onclick="closeModal('modal-tool-3')" aria-label="Close modal"
-        class="sticky top-4 float-right mr-4 mt-4 w-10 h-10 rounded-full bg-[#090605]/90 border border-white/20 hover:border-[#F35B1A] text-white flex items-center justify-center z-20 transition-colors">
+        class="sticky top-3 sm:top-4 float-right mr-3 sm:mr-4 mt-3 sm:mt-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#090605]/90 border border-white/20 hover:border-[#F35B1A] text-white flex items-center justify-center z-20 transition-colors">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
-      <div class="p-7 sm:p-10 clear-both">
-        <div class="flex flex-wrap items-center gap-2 mb-4">
+      <div class="pt-4 sm:pt-6 px-5 sm:px-10 pb-7 sm:pb-10">
+        <div class="flex flex-wrap items-center gap-2 mb-4" pr-12>
           <div class="v2-eyebrow">Interactive Estimator</div>
           <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#F35B1A]/15 text-[#FF8C42] border border-[#F35B1A]/30">⚡ Built with Gemini</span>
         </div>
@@ -1760,7 +1761,7 @@
 
   <!-- Lenis Smooth Momentum Scroll + V2 Scrubbed Motion Engine -->
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script defer src="/assets/js/v2.js?v=10"></script>
+  <script defer src="/assets/js/v2.js?v=11"></script>
 </body>
 
 </html>
