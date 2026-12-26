@@ -123,7 +123,7 @@ section {
     linear-gradient(180deg, rgba(10, 6, 4, 0.42) 0%, rgba(10, 6, 4, 0) 26%, rgba(10, 6, 4, 0) 68%, rgba(10, 6, 4, 0.64) 100%);
 }
 
-/* Pronounced Lunar Semicircle Halos bridging Dark Sections (80% current section / 20% bleeding into next) */
+/* Pronounced Lunar Semicircle Halos bridging Dark Sections (80% current / 20% next — pure multi-stop gradient, zero heavy GPU blur pass) */
 .v2-glow-left,
 .v2-glow-right {
   position: absolute;
@@ -134,16 +134,15 @@ section {
   background: radial-gradient(
     circle at 50% 50%,
     rgba(255, 108, 28, 0.42) 0%,
-    rgba(243, 91, 26, 0.32) 22%,
-    rgba(196, 62, 14, 0.20) 44%,
-    rgba(128, 36, 8, 0.10) 64%,
-    rgba(64, 18, 4, 0.036) 80%,
-    transparent 94%
+    rgba(243, 91, 26, 0.34) 18%,
+    rgba(215, 72, 18, 0.24) 35%,
+    rgba(165, 50, 12, 0.14) 52%,
+    rgba(105, 30, 7, 0.065) 68%,
+    rgba(50, 14, 3, 0.02) 82%,
+    transparent 96%
   );
-  filter: blur(16px);
   pointer-events: none;
   z-index: 0;
-  will-change: transform;
 }
 
 .v2-glow-left {
@@ -157,49 +156,74 @@ section {
 @media (min-width: 1024px) {
   .v2-glow-left,
   .v2-glow-right {
-    width: 820px;
-    height: 820px;
-    bottom: -175px;
-    filter: blur(20px);
+    width: 840px;
+    height: 840px;
+    bottom: -180px;
   }
 
   .v2-glow-left {
-    left: -375px;
+    left: -380px;
   }
 
   .v2-glow-right {
-    right: -375px;
+    right: -380px;
   }
 }
 
-/* Glass Surfaces */
+/* Glass Surfaces (lighter blur on touch/tablet for 60fps scroll, full glass on desktop) */
 .v2-nav-pill {
-  background: rgba(14, 9, 7, 0.56);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(14, 9, 7, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.13);
 }
 
 .v2-glass {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(20, 14, 11, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .v2-glass-contact {
-  background: rgba(255, 200, 165, 0.16);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.45);
+  background: rgba(34, 20, 14, 0.76);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.5);
 }
 
 .v2-glass-tag {
-  background: rgba(18, 12, 9, 0.46);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(18, 12, 9, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+@media (min-width: 1024px) {
+  .v2-nav-pill {
+    background: rgba(14, 9, 7, 0.58);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .v2-glass {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .v2-glass-contact {
+    background: rgba(255, 200, 165, 0.16);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .v2-glass-tag {
+    background: rgba(18, 12, 9, 0.46);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
 }
 
 /* Interactive Cards */
@@ -400,9 +424,28 @@ section {
 .v2-hero-delay-3 { animation-delay: 0.3s; }
 .v2-hero-delay-4 { animation-delay: 0.42s; }
 
-/* Scrubbed Motion Wrapper (transforms applied via JS on wrapper so inner card hover stays silky) */
+/* Scrubbed Motion Wrapper (Desktop JS scrubbed / Tablet & Mobile lightweight CSS reveal) */
 [data-motion] {
   transform-origin: center center;
+}
+
+html.v2-touch-lite [data-motion] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.v2-touch-lite [data-motion].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Disable heavy SVG Gaussian blur paths on mobile/tablet while preserving sharp dual border */
+@media (max-width: 1023px) {
+  #v2ContactGlowLeft,
+  #v2ContactGlowRight {
+    display: none;
+  }
 }
 
 /* Vertical Editorial Timeline (inspired by minimalist hairline + triangle pointers) */

@@ -1,0 +1,13 @@
+# Long-lived immutable caching for versioned static assets (0ms reload on ES <-> EN switch)
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fast revalidation for HTML routes
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/en
+  Cache-Control: public, max-age=0, must-revalidate
+/en.html
+  Cache-Control: public, max-age=0, must-revalidate

@@ -221,33 +221,24 @@
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon-v2.svg?v=2" />
 
   <!-- Tipografía editorial variable (DM Sans opsz 9..40, pesos finos 200..700 + cursiva liviana) -->
+  <!-- Preconnect, Prefetch & Instant ES/EN Prerender -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link rel="prefetch" href="/en" as="document" />
+  <script type="speculationrules">
+  {
+    "prerender": [{ "urls": ["/en"], "eagerness": "moderate" }],
+    "prefetch": [{ "urls": ["/en"], "eagerness": "eager" }]
+  }
+  </script>
+
+  <!-- Variable Editorial Typography (DM Sans opsz 9..40, swap for instant paint) -->
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200..700;1,9..40,200..500&amp;display=swap" rel="stylesheet" />
 
-  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            obsidian: '#090605',
-            surface: '#140E0B',
-            accent: '#F35B1A',
-            cream: '#F6F1E9',
-            ink: '#120D0B',
-            muted: '#9F958E'
-          },
-          fontFamily: {
-            sans: ['DM Sans', 'sans-serif'],
-            display: ['DM Sans', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-  <link rel="stylesheet" href="/assets/css/v2.css?v=13" />
+  <!-- Static Pre-compiled Tailwind CSS (replaces 400KB render-blocking Play CDN JS compiler) -->
+  <link rel="stylesheet" href="/assets/css/tailwind-v2.min.css?v=1" />
+  <link rel="stylesheet" href="/assets/css/v2.css?v=14" />
 </head>
 
 <body class="bg-[#090605] text-[#FAF8F5] antialiased selection:bg-[#F35B1A] selection:text-white">
@@ -319,7 +310,11 @@
       <!-- Dramatic Backlit Silhouette Portrait Placeholder with subtle scroll parallax -->
       <img
         data-parallax="0.14"
-        src="https://images.unsplash.com/photo-1767570076534-abf94ea2ec61?auto=format&amp;fit=crop&amp;w=1800&amp;q=85"
+        src="https://images.unsplash.com/photo-1767570076534-abf94ea2ec61?auto=format&amp;fit=crop&amp;w=1400&amp;q=80"
+        srcset="https://images.unsplash.com/photo-1767570076534-abf94ea2ec61?auto=format&amp;fit=crop&amp;w=768&amp;q=75 768w, https://images.unsplash.com/photo-1767570076534-abf94ea2ec61?auto=format&amp;fit=crop&amp;w=1280&amp;q=80 1280w, https://images.unsplash.com/photo-1767570076534-abf94ea2ec61?auto=format&amp;fit=crop&amp;w=1800&amp;q=80 1800w"
+        sizes="100vw"
+        fetchpriority="high"
+        decoding="async"
         alt="Tomas Misrahi - Especialista en Marketing Digital &amp; Performance"
         class="absolute inset-0 w-full h-[112%] -top-[6%] object-cover object-[54%_24%] mix-blend-luminosity opacity-75 scale-[1.03] pointer-events-none select-none"
       />
@@ -401,9 +396,39 @@
           </div>
         </div>
 
-        <!-- Right Floating Frosted Contact Card (mirrors "Available for new projects") -->
+        <!-- Right Floating Frosted Contact Card: Compact horizontal strip on mobile/tablet, full editorial card on desktop -->
         <div class="lg:col-span-4 flex lg:justify-end v2-hero-enter v2-hero-delay-3" data-parallax="-0.06">
-          <div class="v2-glass-contact rounded-[22px] p-3.5 w-full sm:max-w-[320px] lg:max-w-[255px] xl:max-w-[270px]">
+          <!-- Mobile & Tablet Compact Profile Strip (<1024px) -->
+          <div class="lg:hidden v2-glass-contact rounded-2xl p-2.5 sm:p-3 w-full flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img
+                src="/assets/img/foto-perfil-Tomas-Misrahi-opt.jpg"
+                alt="Tomas Misrahi"
+                width="48"
+                height="48"
+                decoding="async"
+                class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-cover object-top border border-white/20 shrink-0"
+              />
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="relative flex h-2 w-2 shrink-0">
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                  </span>
+                  <span class="text-[11px] font-medium text-white/90 truncate">Disponible para proyectos</span>
+                </div>
+                <p class="text-xs font-semibold text-white truncate mt-0.5">tomasmisrahi1@gmail.com</p>
+              </div>
+            </div>
+            <a href="#contact" class="v2-pill-btn v2-btn-orange !py-1 !pl-3 !pr-1 !gap-1.5 !text-[10px] shrink-0">
+              <span>Contactar</span>
+              <span class="v2-arrow-circle !w-6 !h-6">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </span>
+            </a>
+          </div>
+
+          <!-- Desktop Editorial Profile Card (>=1024px) -->
+          <div class="hidden lg:block v2-glass-contact rounded-[22px] p-3.5 w-full lg:max-w-[255px] xl:max-w-[270px]">
             <div class="flex items-center gap-2 px-1 pb-2.5">
               <span class="relative flex h-2 w-2">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -414,8 +439,11 @@
 
             <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-3.5 bg-[#19110D] border border-white/15">
               <img
-                src="/assets/img/foto-perfil-Tomas-Misrahi.png"
+                src="/assets/img/foto-perfil-Tomas-Misrahi-opt.jpg"
                 alt="Tomas Misrahi"
+                width="480"
+                height="525"
+                decoding="async"
                 class="w-full h-full object-cover object-top"
               />
             </div>
@@ -510,7 +538,7 @@
   <!-- ===================================================================== -->
   <!-- SECTION 2: METODOLOGÍA / ABOUT (Directional Scrubbed Bento)           -->
   <!-- ===================================================================== -->
-  <section id="about" class="relative py-20 sm:py-28 scroll-mt-24 px-4 sm:px-6 lg:px-0">
+  <section id="about" class="relative py-14 sm:py-16 lg:py-28 scroll-mt-24 px-4 sm:px-6 lg:px-0">
     <div class="v2-glow-left" data-parallax="0.08"></div>
 
     <div class="relative z-10 v2-container">
@@ -532,7 +560,7 @@
 
         <!-- Left Tall Moody Editorial Device Card glides from Left -->
         <div class="lg:col-span-4" data-motion="from-left-deep">
-          <div class="relative h-full min-h-[410px] lg:min-h-[490px] rounded-[28px] overflow-hidden border border-white/10 bg-[#140B07] flex items-center justify-center p-8 group">
+          <div class="relative h-full min-h-[290px] sm:min-h-[350px] lg:min-h-[490px] rounded-[28px] overflow-hidden border border-white/10 bg-[#140B07] flex items-center justify-center p-6 lg:p-8 group">
             <!-- Warm Terracotta Studio Backlight matching Reference -->
             <div class="absolute inset-0 pointer-events-none"
               style="background: radial-gradient(85% 70% at 88% 18%, rgba(255, 134, 62, 0.85) 0%, rgba(215, 76, 20, 0.48) 38%, rgba(36, 15, 8, 0.92) 78%, rgba(12, 7, 5, 1) 100%);"></div>
@@ -540,7 +568,7 @@
             <div class="absolute -top-12 -right-12 w-56 h-56 rounded-full bg-gradient-to-br from-[#FFE0C2] via-[#FF8C42] to-transparent opacity-65 blur-xl pointer-events-none"></div>
 
             <!-- Minimal Tilted Obsidian Device Mockup with continuous scroll rotation -->
-            <div data-parallax-tilt class="relative z-10 w-[180px] sm:w-[198px] aspect-[9/18.5] rounded-[34px] bg-[#0D0907] p-2.5 shadow-[0_32px_65px_-12px_rgba(0,0,0,0.85)] border border-white/15 will-change-transform">
+            <div data-parallax-tilt class="relative z-10 w-[148px] sm:w-[172px] lg:w-[198px] aspect-[9/18.5] rounded-[34px] bg-[#0D0907] p-2.5 shadow-[0_32px_65px_-12px_rgba(0,0,0,0.85)] border border-white/15 will-change-transform">
               <div class="w-full h-full rounded-[26px] bg-[#EFE8DD] p-4 flex flex-col justify-between text-[#140E0B]">
                 <div class="flex items-center justify-between">
                   <span class="w-8 h-1.5 rounded-full bg-[#140E0B]/20 mx-auto"></span>
@@ -655,7 +683,7 @@
             <div data-motion="from-bottom-right" data-motion-stagger="0.16">
               <div class="relative v2-hover-lift rounded-[24px] p-6 sm:p-7 flex flex-col justify-end min-h-[225px] h-full overflow-hidden border border-white/10 group">
                 <img
-                  src="https://images.unsplash.com/photo-1758653130020-a907ea4123f6?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+                  src="https://images.unsplash.com/photo-1758653130020-a907ea4123f6?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1758653130020-a907ea4123f6?auto=format&amp;fit=crop&amp;w=520&amp;q=72 520w, https://images.unsplash.com/photo-1758653130020-a907ea4123f6?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w" sizes="(max-width: 768px) 95vw, (max-width: 1024px) 48vw, 32vw" loading="lazy" decoding="async"
                   alt="Optimización CRO y velocidad web"
                   class="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-700"
                 />
@@ -678,7 +706,7 @@
   <!-- ===================================================================== -->
   <!-- SECTION 3: SERVICIOS (Directional Left-to-Right Staggered Assembly)   -->
   <!-- ===================================================================== -->
-  <section id="services" class="relative py-20 sm:py-28 scroll-mt-24 px-4 sm:px-6 lg:px-0">
+  <section id="services" class="relative py-14 sm:py-16 lg:py-28 scroll-mt-24 px-4 sm:px-6 lg:px-0">
     <div class="v2-glow-right" data-parallax="0.08"></div>
 
     <div class="relative z-10 v2-container">
@@ -844,7 +872,7 @@
   <!-- ===================================================================== -->
   <!-- SECTION 4: SOLUCIONES & HERRAMIENTAS IA (3 Video Cards Converging)    -->
   <!-- ===================================================================== -->
-  <section id="ai-solutions" class="relative py-20 sm:py-28 scroll-mt-24 px-4 sm:px-6 lg:px-0">
+  <section id="ai-solutions" class="relative py-14 sm:py-16 lg:py-28 scroll-mt-24 px-4 sm:px-6 lg:px-0">
     <div class="v2-glow-left" data-parallax="0.08"></div>
     <div class="relative z-10 v2-container">
 
@@ -862,7 +890,7 @@
         </div>
       </div>
 
-      <div class="grid lg:grid-cols-3 gap-6">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
 
         <!-- AI Tool 1: Glides from Left -->
         <div data-motion="from-left-deep" data-motion-stagger="0">
@@ -870,8 +898,8 @@
           <div>
             <button type="button" onclick="openModal('modal-tool-1')" aria-label="Ver demo completa de Website de Reportes Centralizados"
               class="relative block w-full aspect-video rounded-2xl overflow-hidden bg-[#120C09] border border-white/10 group-hover:border-[#F35B1A]/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F35B1A]/70 transition-all mb-5 text-left">
-              <video class="w-full h-full object-cover opacity-45 group-hover:opacity-62 brightness-[0.82] contrast-[1.12] mix-blend-luminosity group-hover:scale-[1.03] transition-all duration-700 pointer-events-none" autoplay loop muted playsinline preload="metadata">
-                <source src="/assets/video/reportes-marcomms.mp4" type="video/mp4" />
+              <video class="v2-lazy-video w-full h-full object-cover opacity-45 group-hover:opacity-62 brightness-[0.82] contrast-[1.12] mix-blend-luminosity group-hover:scale-[1.03] transition-all duration-700 pointer-events-none" loop muted playsinline preload="none" poster="/assets/img/poster-reportes.jpg">
+                <source data-src="/assets/video/reportes-marcomms.mp4" type="video/mp4" />
                 Tu navegador no soporta reproducción de video.
               </video>
               <div class="absolute inset-0 bg-gradient-to-t from-[#090605]/90 via-[#120B08]/45 to-[#F35B1A]/15 pointer-events-none"></div>
@@ -898,7 +926,7 @@
               Dashboard web full-stack que centraliza métricas de 5 pilares y estandariza reportes bajo una identidad visual única con filtrado dinámico y descargas duales.
             </p>
 
-            <ul class="space-y-2 text-xs text-white/80 mb-6">
+            <ul class="hidden sm:block space-y-2 text-xs text-white/80 mb-6">
               <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>5 Pilares:</strong> Social Media, Paid Media, Email, Webinars y Website.</span></li>
               <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>Descargas Duales:</strong> Reportes ejecutivos externos vs. vistas operativas.</span></li>
               <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>Stack:</strong> React 18, Supabase, Recharts, GitHub y Vercel.</span></li>
@@ -920,8 +948,8 @@
           <div>
             <button type="button" onclick="openModal('modal-tool-2')" aria-label="Ver demo completa de Entrega Profesional de Bases de Datos"
               class="relative block w-full aspect-video rounded-2xl overflow-hidden bg-[#120C09] border border-white/10 group-hover:border-[#F35B1A]/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F35B1A]/70 transition-all mb-5 text-left">
-              <video class="w-full h-full object-cover opacity-45 group-hover:opacity-62 brightness-[0.82] contrast-[1.12] mix-blend-luminosity group-hover:scale-[1.03] transition-all duration-700 pointer-events-none" autoplay loop muted playsinline preload="metadata">
-                <source src="/assets/video/b2b-prospecting-gemini.mp4" type="video/mp4" />
+              <video class="v2-lazy-video w-full h-full object-cover opacity-45 group-hover:opacity-62 brightness-[0.82] contrast-[1.12] mix-blend-luminosity group-hover:scale-[1.03] transition-all duration-700 pointer-events-none" loop muted playsinline preload="none" poster="/assets/img/poster-prospecting.jpg">
+                <source data-src="/assets/video/b2b-prospecting-gemini.mp4" type="video/mp4" />
                 Tu navegador no soporta reproducción de video.
               </video>
               <div class="absolute inset-0 bg-gradient-to-t from-[#090605]/90 via-[#120B08]/45 to-[#F35B1A]/15 pointer-events-none"></div>
@@ -948,7 +976,7 @@
               Template interactivo con Gemini que convierte listados crudos en un cockpit de prospección comercial con filtros en vivo, KPIs y plantillas de outreach.
             </p>
 
-            <ul class="space-y-2 text-xs text-white/80 mb-6">
+            <ul class="hidden sm:block space-y-2 text-xs text-white/80 mb-6">
               <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>Filtros &amp; KPIs en Vivo:</strong> Rol, Empresa y País con exportación Excel.</span></li>
               <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>LinkedIn &amp; CRM:</strong> Acceso en 1 clic a perfiles de tomadores de decisión.</span></li>
               <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>Plantillas de Prospección IA:</strong> Textos para Cold Email, LinkedIn y WhatsApp listos para copiar y usarse comercialmente.</span></li>
@@ -965,13 +993,13 @@
         </div>
 
         <!-- AI Tool 3: Glides from Right -->
-        <div data-motion="from-right-deep" data-motion-stagger="0.24">
+        <div class="md:col-span-2 lg:col-span-1" data-motion="from-right-deep" data-motion-stagger="0.24">
           <article class="v2-card-dark v2-hover-lift rounded-[26px] p-5 sm:p-6 flex flex-col justify-between h-full group">
           <div>
             <button type="button" onclick="openModal('modal-tool-3')" aria-label="Ver demo completa de Cotizador Inteligente de Servicios"
               class="relative block w-full aspect-video rounded-2xl overflow-hidden bg-[#120C09] border border-white/10 group-hover:border-[#F35B1A]/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F35B1A]/70 transition-all mb-5 text-left">
-              <video class="w-full h-full object-cover opacity-45 group-hover:opacity-62 brightness-[0.82] contrast-[1.12] mix-blend-luminosity group-hover:scale-[1.03] transition-all duration-700 pointer-events-none" autoplay loop muted playsinline preload="metadata">
-                <source src="/assets/video/cotizador-servicios-marcomms.mp4" type="video/mp4" />
+              <video class="v2-lazy-video w-full h-full object-cover opacity-45 group-hover:opacity-62 brightness-[0.82] contrast-[1.12] mix-blend-luminosity group-hover:scale-[1.03] transition-all duration-700 pointer-events-none" loop muted playsinline preload="none" poster="/assets/img/poster-cotizador.jpg">
+                <source data-src="/assets/video/cotizador-servicios-marcomms.mp4" type="video/mp4" />
                 Tu navegador no soporta reproducción de video.
               </video>
               <div class="absolute inset-0 bg-gradient-to-t from-[#090605]/90 via-[#120B08]/45 to-[#F35B1A]/15 pointer-events-none"></div>
@@ -998,7 +1026,7 @@
               Estimador interactivo desarrollado con Gemini para proyectar inversiones de marketing en tiempo real y eliminar cadenas interminables de emails.
             </p>
 
-            <ul class="space-y-2 text-xs text-white/80 mb-6">
+            <ul class="hidden sm:block space-y-2 text-xs text-white/80 mb-6">
               <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>8 Pilares:</strong> Diseño, Social, Eventos, Webinars, Paid Media, CRM, Web &amp; SEO.</span></li>
               <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>Cálculo en Vivo:</strong> Rango mín/máx y promedio en barra fija.</span></li>
               <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>Términos &amp; Variables:</strong> Desglose transparente de costos y descuentos.</span></li>
@@ -1021,7 +1049,7 @@
   <!-- ===================================================================== -->
   <!-- SECTION 5: CASOS DE ÉXITO (Editorial Dark + Converging Cards)         -->
   <!-- ===================================================================== -->
-  <section id="portfolio" class="relative py-20 sm:py-28 scroll-mt-24 px-4 sm:px-6 lg:px-0">
+  <section id="portfolio" class="relative py-14 sm:py-16 lg:py-28 scroll-mt-24 px-4 sm:px-6 lg:px-0">
     <div class="v2-glow-right" data-parallax="0.08"></div>
 
     <div class="relative z-10 v2-container">
@@ -1040,12 +1068,12 @@
         </div>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
 
         <!-- Caso 1: J&J Group sweeps from Left -->
         <div data-motion="from-left-deep" data-motion-stagger="0">
-          <article class="group v2-hover-lift relative rounded-[26px] overflow-hidden border border-white/10 hover:border-[#F35B1A]/50 transition-all min-h-[390px] h-full flex flex-col justify-between p-7 bg-[#120C09]">
-            <img alt="Expansión global multilingüe — J&amp;J Group" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+          <article class="group v2-hover-lift relative rounded-[26px] overflow-hidden border border-white/10 hover:border-[#F35B1A]/50 transition-all min-h-[300px] sm:min-h-[340px] lg:min-h-[390px] h-full flex flex-col justify-between p-7 bg-[#120C09]">
+            <img alt="Expansión global multilingüe — J&amp;J Group" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=520&amp;q=72 520w, https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w" sizes="(max-width: 768px) 95vw, (max-width: 1024px) 48vw, 32vw" loading="lazy" decoding="async"
               class="absolute inset-0 w-full h-full object-cover object-[50%_78%] opacity-70 group-hover:opacity-85 group-hover:scale-105 transition-all duration-700" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#090605] via-[#090605]/55 to-transparent"></div>
 
@@ -1073,8 +1101,8 @@
 
         <!-- Caso 2: Squads Ventures rises from Bottom -->
         <div data-motion="from-bottom" data-motion-stagger="0.14">
-          <article class="group v2-hover-lift relative rounded-[26px] overflow-hidden border border-white/10 hover:border-[#F35B1A]/50 transition-all min-h-[390px] h-full flex flex-col justify-between p-7 bg-[#120C09]">
-            <img alt="Optimización y velocidad web — Squads Ventures" src="https://images.unsplash.com/photo-1797185854677-31abbb0318df?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+          <article class="group v2-hover-lift relative rounded-[26px] overflow-hidden border border-white/10 hover:border-[#F35B1A]/50 transition-all min-h-[300px] sm:min-h-[340px] lg:min-h-[390px] h-full flex flex-col justify-between p-7 bg-[#120C09]">
+            <img alt="Optimización y velocidad web — Squads Ventures" src="https://images.unsplash.com/photo-1797185854677-31abbb0318df?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1797185854677-31abbb0318df?auto=format&amp;fit=crop&amp;w=520&amp;q=72 520w, https://images.unsplash.com/photo-1797185854677-31abbb0318df?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w" sizes="(max-width: 768px) 95vw, (max-width: 1024px) 48vw, 32vw" loading="lazy" decoding="async"
               class="absolute inset-0 w-full h-full object-cover object-center opacity-45 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#090605] via-[#090605]/75 to-[#090605]/20"></div>
 
@@ -1101,9 +1129,9 @@
         </div>
 
         <!-- Caso 3: Control Union & Peterson Solutions sweeps from Right -->
-        <div data-motion="from-right-deep" data-motion-stagger="0.24">
-          <article class="group v2-hover-lift relative rounded-[26px] overflow-hidden border border-[#F35B1A]/40 hover:border-[#F35B1A] transition-all min-h-[390px] h-full flex flex-col justify-between p-7 bg-[#160C07]">
-            <img alt="Full-Funnel Automation &amp; Performance — Control Union &amp; Peterson Solutions" src="https://images.unsplash.com/photo-1749680287741-243118ed6b2c?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+        <div class="md:col-span-2 lg:col-span-1" data-motion="from-right-deep" data-motion-stagger="0.24">
+          <article class="group v2-hover-lift relative rounded-[26px] overflow-hidden border border-[#F35B1A]/40 hover:border-[#F35B1A] transition-all min-h-[300px] sm:min-h-[340px] lg:min-h-[390px] h-full flex flex-col justify-between p-7 bg-[#160C07]">
+            <img alt="Full-Funnel Automation &amp; Performance — Control Union &amp; Peterson Solutions" src="https://images.unsplash.com/photo-1749680287741-243118ed6b2c?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1749680287741-243118ed6b2c?auto=format&amp;fit=crop&amp;w=520&amp;q=72 520w, https://images.unsplash.com/photo-1749680287741-243118ed6b2c?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w" sizes="(max-width: 768px) 95vw, (max-width: 1024px) 48vw, 32vw" loading="lazy" decoding="async"
               class="absolute inset-0 w-full h-full object-cover object-center opacity-70 group-hover:opacity-85 group-hover:scale-105 transition-all duration-700" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#090605] via-[#120905]/65 to-transparent"></div>
 
@@ -1136,7 +1164,7 @@
   <!-- ===================================================================== -->
   <!-- SECTION 6: EXPERIENCIA PROFESIONAL (Alternating Directional Glide)    -->
   <!-- ===================================================================== -->
-  <section id="experience" class="relative pt-20 sm:pt-28 pb-0 scroll-mt-24 px-4 sm:px-6 lg:px-0">
+  <section id="experience" class="relative pt-14 sm:pt-16 lg:pt-28 pb-0 scroll-mt-24 px-4 sm:px-6 lg:px-0">
     <div class="v2-glow-left" data-parallax="0.08"></div>
     <div class="relative z-10 v2-container">
 
@@ -1158,7 +1186,7 @@
         <!-- Live Scroll-Drawn Burnt-Orange Progress Beam -->
         <div id="v2TimelineProgress" class="v2-timeline-beam absolute left-3 lg:left-1/2 lg:-translate-x-1/2 top-0 bottom-0 w-[2px]"></div>
 
-        <div class="space-y-16 lg:space-y-24">
+        <div class="space-y-10 sm:space-y-14 lg:space-y-24">
 
           <!-- Entry 1: 2025 — Presente (Date LEFT / Role Card RIGHT) -->
           <div class="v2-timeline-node relative grid lg:grid-cols-2 gap-6 lg:gap-16 items-start pl-10 lg:pl-0">
@@ -1340,7 +1368,7 @@
       </div>
 
       <!-- Spacious Full-Width Netlify Form -->
-      <div class="relative z-10 max-w-4xl mx-auto rounded-[24px] bg-[#0B0705]/75 border border-white/10 p-6 sm:p-10 backdrop-blur-xl" data-motion="from-bottom" data-motion-stagger="0.1">
+      <div class="relative z-10 max-w-4xl mx-auto rounded-[24px] bg-[#0B0705]/85 border border-white/10 p-4 sm:p-8 lg:p-10 lg:backdrop-blur-xl" data-motion="from-bottom" data-motion-stagger="0.1">
         <form class="space-y-6" name="contacto" method="POST" data-netlify="true">
           <input type="hidden" name="form-name" value="contacto" />
 
@@ -1366,7 +1394,7 @@
           <div>
             <span class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#A89E96] mb-3">Servicios de Interés</span>
             <div class="grid sm:grid-cols-2 gap-3">
-              <label class="v2-service-check flex items-start gap-3 p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
+              <label class="v2-service-check flex items-start gap-3 p-3 sm:p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
                 <input type="checkbox" name="servicios" value="Soluciones &amp; Automatización con IA"
                   class="mt-0.5 rounded bg-transparent border-white/30 text-[#F35B1A] focus:ring-[#F35B1A] focus:ring-offset-0 shrink-0" />
                 <span>
@@ -1375,7 +1403,7 @@
                 </span>
               </label>
 
-              <label class="v2-service-check flex items-start gap-3 p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
+              <label class="v2-service-check flex items-start gap-3 p-3 sm:p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
                 <input type="checkbox" name="servicios" value="Prospección B2B &amp; Outbound Growth"
                   class="mt-0.5 rounded bg-transparent border-white/30 text-[#F35B1A] focus:ring-[#F35B1A] focus:ring-offset-0 shrink-0" />
                 <span>
@@ -1384,7 +1412,7 @@
                 </span>
               </label>
 
-              <label class="v2-service-check flex items-start gap-3 p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
+              <label class="v2-service-check flex items-start gap-3 p-3 sm:p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
                 <input type="checkbox" name="servicios" value="Dashboards de Analytics &amp; Reporting"
                   class="mt-0.5 rounded bg-transparent border-white/30 text-[#F35B1A] focus:ring-[#F35B1A] focus:ring-offset-0 shrink-0" />
                 <span>
@@ -1393,7 +1421,7 @@
                 </span>
               </label>
 
-              <label class="v2-service-check flex items-start gap-3 p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
+              <label class="v2-service-check flex items-start gap-3 p-3 sm:p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
                 <input type="checkbox" name="servicios" value="Performance Paid Media &amp; Escala"
                   class="mt-0.5 rounded bg-transparent border-white/30 text-[#F35B1A] focus:ring-[#F35B1A] focus:ring-offset-0 shrink-0" />
                 <span>
@@ -1402,7 +1430,7 @@
                 </span>
               </label>
 
-              <label class="v2-service-check flex items-start gap-3 p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
+              <label class="v2-service-check flex items-start gap-3 p-3 sm:p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
                 <input type="checkbox" name="servicios" value="SEO Técnico &amp; Arquitectura Web"
                   class="mt-0.5 rounded bg-transparent border-white/30 text-[#F35B1A] focus:ring-[#F35B1A] focus:ring-offset-0 shrink-0" />
                 <span>
@@ -1411,7 +1439,7 @@
                 </span>
               </label>
 
-              <label class="v2-service-check flex items-start gap-3 p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
+              <label class="v2-service-check flex items-start gap-3 p-3 sm:p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
                 <input type="checkbox" name="servicios" value="Email Marketing &amp; CRM Automation"
                   class="mt-0.5 rounded bg-transparent border-white/30 text-[#F35B1A] focus:ring-[#F35B1A] focus:ring-offset-0 shrink-0" />
                 <span>
@@ -1604,8 +1632,8 @@
         </h2>
 
         <div class="mb-3 rounded-2xl overflow-hidden border border-white/15 bg-black aspect-video">
-          <video class="w-full h-full object-cover" autoplay loop muted playsinline controls preload="metadata">
-            <source src="/assets/video/reportes-marcomms.mp4" type="video/mp4" />
+          <video class="w-full h-full object-cover" loop muted playsinline controls preload="none" poster="/assets/img/poster-reportes.jpg">
+            <source data-src="/assets/video/reportes-marcomms.mp4" type="video/mp4" />
           </video>
         </div>
         <p class="text-xs text-[#9F958E] italic text-center mb-8">
@@ -1660,8 +1688,8 @@
         </h2>
 
         <div class="mb-8 rounded-2xl overflow-hidden border border-white/15 bg-black aspect-video">
-          <video class="w-full h-full object-cover" autoplay loop muted playsinline controls preload="metadata">
-            <source src="/assets/video/b2b-prospecting-gemini.mp4" type="video/mp4" />
+          <video class="w-full h-full object-cover" loop muted playsinline controls preload="none" poster="/assets/img/poster-prospecting.jpg">
+            <source data-src="/assets/video/b2b-prospecting-gemini.mp4" type="video/mp4" />
           </video>
         </div>
 
@@ -1710,8 +1738,8 @@
         </h2>
 
         <div class="mb-3 rounded-2xl overflow-hidden border border-white/15 bg-black aspect-video">
-          <video class="w-full h-full object-cover" autoplay loop muted playsinline controls preload="metadata">
-            <source src="/assets/video/cotizador-servicios-marcomms.mp4" type="video/mp4" />
+          <video class="w-full h-full object-cover" loop muted playsinline controls preload="none" poster="/assets/img/poster-cotizador.jpg">
+            <source data-src="/assets/video/cotizador-servicios-marcomms.mp4" type="video/mp4" />
           </video>
         </div>
         <p class="text-xs text-[#9F958E] italic text-center mb-8">
@@ -1746,8 +1774,8 @@
   </div>
 
   <!-- Lenis Smooth Momentum Scroll + V2 Scrubbed Motion Engine -->
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="/assets/js/v2.js?v=8"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="/assets/js/v2.js?v=9"></script>
 </body>
 
 </html>

@@ -1,23 +1,28 @@
 // ============================================================================
-// Portfolio V2 — Silky Lenis Smooth Scroll & Scrubbed Card Choreography Engine
+// Portfolio V2 — High-Performance Scroll, Cached Motion & Lazy Media Engine
+// Zero forced reflows per frame, 0% idle CPU, native touch momentum on tablets
 // ============================================================================
+
+const isFineDesktop =
+  window.matchMedia('(hover: hover) and (pointer: fine)').matches && window.innerWidth >= 1024;
 
 let lenisInstance = null;
 
-// 1. Initialize Lenis Silky Inertial Smooth Scroll
-if (typeof window.Lenis === 'function') {
+// 1. Initialize Lenis ONLY on fine-pointer desktop (tablets & phones keep 120Hz native momentum!)
+if (isFineDesktop && typeof window.Lenis === 'function') {
   lenisInstance = new window.Lenis({
-    duration: 1.25,
+    duration: 1.2,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     orientation: 'vertical',
     gestureOrientation: 'vertical',
     smoothWheel: true,
-    wheelMultiplier: 0.92,
-    touchMultiplier: 1.35,
+    wheelMultiplier: 0.94,
   });
+} else {
+  document.documentElement.classList.add('v2-touch-lite');
 }
 
-// Smooth Anchor Navigation via Lenis (or native fallback)
+// Smooth Anchor Navigation
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener('click', (e) => {
     const targetId = anchor.getAttribute('href');
@@ -28,7 +33,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     if (lenisInstance) {
       lenisInstance.scrollTo(targetEl, {
         offset: targetId === '#hero' ? 0 : -88,
-        duration: 1.35,
+        duration: 1.25,
       });
     } else {
       targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -36,19 +41,16 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   });
 });
 
-// 2. Scroll-Scrubbed Directional Motion Choreography Engine
-// Uses live untransformed offsetTop coordinates (immune to Tailwind CDN / font / video layout shifts).
-// Cards glide in smoothly from left, right, diagonal, or below as they enter the viewport
-// and lock cleanly into 100% ordered alignment BEFORE the section reaches center-screen.
+// 2. Cached Layout Coordinates + Zero-Reflow Motion & Circuit Engine
 const MOTION_PRESETS = {
-  'from-left':         { x: -86,  y: 36, rot: -2.2, scale: 0.95 },
-  'from-right':        { x:  86,  y: 36, rot:  2.2, scale: 0.95 },
-  'from-left-deep':    { x: -135, y: 54, rot: -3.5, scale: 0.92 },
-  'from-right-deep':   { x:  135, y: 54, rot:  3.5, scale: 0.92 },
-  'from-bottom':       { x:  0,   y: 86, rot:  0,   scale: 0.93 },
-  'from-bottom-left':  { x: -64,  y: 78, rot: -2.0, scale: 0.93 },
-  'from-bottom-right': { x:  64,  y: 78, rot:  2.0, scale: 0.93 },
-  'scale-up':          { x:  0,   y: 52, rot:  0,   scale: 0.91 },
+  'from-left':         { x: -84,  y: 34, rot: -2.0, scale: 0.95 },
+  'from-right':        { x:  84,  y: 34, rot:  2.0, scale: 0.95 },
+  'from-left-deep':    { x: -130, y: 50, rot: -3.2, scale: 0.92 },
+  'from-right-deep':   { x:  130, y: 50, rot:  3.2, scale: 0.92 },
+  'from-bottom':       { x:  0,   y: 80, rot:  0,   scale: 0.94 },
+  'from-bottom-left':  { x: -60,  y: 72, rot: -1.8, scale: 0.94 },
+  'from-bottom-right': { x:  60,  y: 72, rot:  1.8, scale: 0.94 },
+  'scale-up':          { x:  0,   y: 48, rot:  0,   scale: 0.92 },
 };
 
 function getUntransformedTop(el) {
@@ -69,25 +71,36 @@ const motionItems = Array.from(document.querySelectorAll('[data-motion]')).map((
     el,
     preset,
     stagger,
+    baseTop: 0,
     current: 0,
     settled: false,
   };
 });
 
-const parallaxItems = Array.from(document.querySelectorAll('[data-parallax]')).map((el) => ({
-  el,
-  speed: parseFloat(el.getAttribute('data-parallax') || '0.12'),
-  currentY: 0,
-}));
+const parallaxItems = isFineDesktop
+  ? Array.from(document.querySelectorAll('[data-parallax]')).map((el) => ({
+      el,
+      speed: parseFloat(el.getAttribute('data-parallax') || '0.1'),
+      baseTop: 0,
+      height: 400,
+      currentY: 0,
+    }))
+  : [];
 
-const tiltPhoneEl = document.querySelector('[data-parallax-tilt]');
+const tiltPhoneEl = isFineDesktop ? document.querySelector('[data-parallax-tilt]') : null;
+let tiltBaseTop = 0;
+let tiltHeight = 360;
 let tiltCurrent = 14;
 
 const timelineTrackEl = document.getElementById('v2TimelineTrack');
 const timelineBeamEl = document.getElementById('v2TimelineProgress');
 const connectorTrackEl = document.getElementById('v2ConnectorTrack');
 const connectorBeamEl = document.getElementById('v2ConnectorProgress');
-const timelineNodes = Array.from(document.querySelectorAll('.v2-timeline-node'));
+const timelineNodes = Array.from(document.querySelectorAll('.v2-timeline-node')).map((el) => ({
+  el,
+  top: 0,
+  active: false,
+}));
 
 const contactShellEl = document.getElementById('v2ContactShell');
 const contactSvgEl = document.getElementById('v2ContactBorderSvg');
@@ -97,6 +110,13 @@ const contactGlowLeft = document.getElementById('v2ContactGlowLeft');
 const contactGlowRight = document.getElementById('v2ContactGlowRight');
 const contactJunctionTop = document.getElementById('v2ContactJunctionTop');
 const contactJunctionBottom = document.getElementById('v2ContactJunctionBottom');
+
+let vh = window.innerHeight || 900;
+let docHeight = document.documentElement.scrollHeight;
+let cachedTrackTop = 0;
+let cachedTrackHeight = 1;
+let cachedBridgeHeight = 0;
+let cachedContactTop = 0;
 
 let spineProgressCurrent = 0;
 let borderProgressCurrent = 0;
@@ -114,7 +134,6 @@ function buildContactBorderPaths() {
 
   contactSvgEl.setAttribute('viewBox', `0 0 ${w} ${h}`);
 
-  // Right branch: Top-Center -> Top-Right corner -> Right edge -> Bottom-Right corner -> Bottom-Center
   const dRight = [
     `M ${cx.toFixed(2)} ${s}`,
     `H ${(w - r - s).toFixed(2)}`,
@@ -124,7 +143,6 @@ function buildContactBorderPaths() {
     `H ${cx.toFixed(2)}`,
   ].join(' ');
 
-  // Left branch: exact mirror Top-Center -> Top-Left corner -> Left edge -> Bottom-Left corner -> Bottom-Center
   const dLeft = [
     `M ${cx.toFixed(2)} ${s}`,
     `H ${(r + s).toFixed(2)}`,
@@ -136,23 +154,57 @@ function buildContactBorderPaths() {
 
   contactPathRight.setAttribute('d', dRight);
   contactPathLeft.setAttribute('d', dLeft);
-  if (contactGlowRight) contactGlowRight.setAttribute('d', dRight);
-  if (contactGlowLeft) contactGlowLeft.setAttribute('d', dLeft);
+  if (isFineDesktop) {
+    if (contactGlowRight) contactGlowRight.setAttribute('d', dRight);
+    if (contactGlowLeft) contactGlowLeft.setAttribute('d', dLeft);
+  }
 
   contactHalfLen = contactPathRight.getTotalLength();
-  [contactPathRight, contactPathLeft, contactGlowRight, contactGlowLeft].forEach((p) => {
+  const paths = isFineDesktop
+    ? [contactPathRight, contactPathLeft, contactGlowRight, contactGlowLeft]
+    : [contactPathRight, contactPathLeft];
+
+  paths.forEach((p) => {
     if (!p) return;
     p.style.strokeDasharray = `${contactHalfLen}`;
     p.style.strokeDashoffset = `${contactHalfLen * (1 - borderProgressCurrent)}`;
   });
 }
 
-buildContactBorderPaths();
-window.addEventListener('load', buildContactBorderPaths);
-if (typeof ResizeObserver === 'function' && contactShellEl) {
-  new ResizeObserver(buildContactBorderPaths).observe(contactShellEl);
-} else {
-  window.addEventListener('resize', buildContactBorderPaths);
+// Single batched read pass (ZERO layout reads happen inside requestAnimationFrame!)
+function measureLayout() {
+  vh = window.innerHeight || 900;
+  docHeight = document.documentElement.scrollHeight;
+
+  if (isFineDesktop) {
+    for (let i = 0; i < motionItems.length; i++) {
+      motionItems[i].baseTop = getUntransformedTop(motionItems[i].el);
+    }
+    for (let i = 0; i < parallaxItems.length; i++) {
+      parallaxItems[i].baseTop = getUntransformedTop(parallaxItems[i].el);
+      parallaxItems[i].height = parallaxItems[i].el.offsetHeight || 400;
+    }
+    if (tiltPhoneEl) {
+      tiltBaseTop = getUntransformedTop(tiltPhoneEl);
+      tiltHeight = tiltPhoneEl.offsetHeight || 360;
+    }
+  }
+
+  if (timelineTrackEl) {
+    cachedTrackTop = getUntransformedTop(timelineTrackEl);
+    cachedTrackHeight = Math.max(1, timelineTrackEl.offsetHeight);
+    cachedBridgeHeight = connectorTrackEl ? Math.max(0, connectorTrackEl.offsetHeight) : 0;
+    cachedContactTop = contactShellEl
+      ? getUntransformedTop(contactShellEl)
+      : cachedTrackTop + cachedTrackHeight + cachedBridgeHeight;
+
+    for (let i = 0; i < timelineNodes.length; i++) {
+      timelineNodes[i].top = getUntransformedTop(timelineNodes[i].el);
+    }
+  }
+
+  buildContactBorderPaths();
+  wakeMotionLoop();
 }
 
 function easeOutQuart(t) {
@@ -163,203 +215,292 @@ function clamp01(v) {
   return v < 0 ? 0 : v > 1 ? 1 : v;
 }
 
+// Lightweight Touch / Tablet / Mobile Card Reveals (IntersectionObserver + Fail-Safe)
+if (!isFineDesktop) {
+  const revealAllVisibleOrAbove = () => {
+    const cutoff = window.scrollY + (window.innerHeight || 900) + 140;
+    for (let i = 0; i < motionItems.length; i++) {
+      const item = motionItems[i];
+      if (!item.settled) {
+        const rect = item.el.getBoundingClientRect();
+        if (rect.top <= (window.innerHeight || 900) + 140 || item.baseTop <= cutoff) {
+          item.el.classList.add('is-revealed');
+          item.settled = true;
+        }
+      }
+    }
+  };
+
+  if ('IntersectionObserver' in window) {
+    const revealObs = new IntersectionObserver(
+      (entries) => {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('is-revealed');
+            revealObs.unobserve(entries[i].target);
+          }
+        }
+      },
+      { rootMargin: '120px 0px 80px 0px', threshold: 0.01 }
+    );
+    motionItems.forEach((item) => revealObs.observe(item.el));
+  } else {
+    motionItems.forEach((item) => item.el.classList.add('is-revealed'));
+  }
+
+  // Fail-safe on scroll stop so rapid tablet flings never leave any card hidden
+  let touchScrollTimer = null;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (touchScrollTimer) clearTimeout(touchScrollTimer);
+      touchScrollTimer = setTimeout(revealAllVisibleOrAbove, 140);
+    },
+    { passive: true }
+  );
+  window.addEventListener('load', revealAllVisibleOrAbove);
+  setTimeout(revealAllVisibleOrAbove, 350);
+}
+
+// On-Demand Animation Loop (runs ONLY when scrolling/animating; 0% idle CPU!)
+let motionRafId = null;
 let lastFrameTime = performance.now();
+let lastObservedScrollY = -1;
+
+function wakeMotionLoop() {
+  if (motionRafId !== null) return;
+  lastFrameTime = performance.now();
+  motionRafId = requestAnimationFrame(updateMotionFrame);
+}
 
 function updateMotionFrame(time) {
+  motionRafId = null;
+
   if (lenisInstance) {
     lenisInstance.raf(time);
   }
 
-  // Frame-rate-independent delta time (identical silky smoothness at 60Hz, 120Hz, 144Hz, or low-power/throttled tabs)
-  const dt = Math.min(0.25, Math.max(0.004, (time - lastFrameTime) / 1000));
+  const dt = Math.min(0.2, Math.max(0.004, (time - lastFrameTime) / 1000));
   lastFrameTime = time;
-  const smoothAlpha = 1 - Math.exp(-dt * 11.5);
-  const parallaxAlpha = 1 - Math.exp(-dt * 9.5);
+  const smoothAlpha = 1 - Math.exp(-dt * 12);
+  const parallaxAlpha = 1 - Math.exp(-dt * 10);
 
   const scrollY = window.scrollY;
-  const vh = window.innerHeight || 900;
-  const docHeight = document.documentElement.scrollHeight;
+  const scrollChanged = Math.abs(scrollY - lastObservedScrollY) > 0.25;
+  lastObservedScrollY = scrollY;
+
   const atPageBottom = scrollY + vh >= docHeight - 40;
-  const isMobile = window.innerWidth < 768;
-  const xFactor = isMobile ? 0.24 : 1;
-  const yFactor = isMobile ? 0.48 : 1;
-  const rotFactor = isMobile ? 0.35 : 1;
+  let needsNextFrame = scrollChanged || Boolean(lenisInstance && lenisInstance.isScrolling);
 
-  // Update scrubbed directional elements using live untransformed offsetTop
-  for (let i = 0; i < motionItems.length; i++) {
-    const item = motionItems[i];
-    const baseTop = getUntransformedTop(item.el);
-    const viewportTop = baseTop - scrollY;
+  // Desktop-only scrubbed card directional motion & parallax (reads ONLY cached baseTop!)
+  if (isFineDesktop) {
+    for (let i = 0; i < motionItems.length; i++) {
+      const item = motionItems[i];
+      const viewportTop = item.baseTop - scrollY;
 
-    // Begins assembling as soon as element approaches bottom of viewport (1.06 * vh)
-    // Finishes assembling EARLY (~0.70 * vh, staggered slightly left->right) so by the
-    // time you arrive at a section, every card has smoothly glided into crisp order!
-    const startY = vh * (1.06 + item.stagger * 0.14);
-    const endY = vh * (0.70 - item.stagger * 0.14);
-    const rawProgress = atPageBottom && viewportTop < vh * 1.15
-      ? 1
-      : clamp01((startY - viewportTop) / Math.max(150, startY - endY));
-    const target = easeOutQuart(rawProgress);
+      // Skip far off-screen items
+      if (viewportTop > vh * 1.45 && item.current <= 0.004) continue;
+      if (viewportTop < -vh * 1.2 && item.settled) continue;
 
-    // Frame-rate-independent silky damping
-    const diff = target - item.current;
-    if (Math.abs(diff) > 0.004) {
-      item.current += diff * smoothAlpha;
-      item.settled = false;
-    } else {
-      item.current = target;
-    }
+      const startY = vh * (1.06 + item.stagger * 0.14);
+      const endY = vh * (0.70 - item.stagger * 0.14);
+      const rawProgress =
+        atPageBottom && viewportTop < vh * 1.15
+          ? 1
+          : clamp01((startY - viewportTop) / Math.max(150, startY - endY));
+      const target = easeOutQuart(rawProgress);
 
-    const inv = 1 - item.current;
-    if (item.current >= 0.992 && target >= 0.999) {
-      if (!item.settled) {
-        item.el.style.transform = '';
-        item.el.style.opacity = '1';
-        item.el.style.willChange = 'auto';
-        item.settled = true;
+      const diff = target - item.current;
+      if (Math.abs(diff) > 0.003) {
+        item.current += diff * smoothAlpha;
+        item.settled = false;
+        needsNextFrame = true;
+      } else {
+        item.current = target;
       }
-    } else {
-      const tx = item.preset.x * xFactor * inv;
-      const ty = item.preset.y * yFactor * inv;
-      const rot = item.preset.rot * rotFactor * inv;
-      const sc = item.preset.scale + (1 - item.preset.scale) * item.current;
-      const op = 0.18 + 0.82 * clamp01(item.current * 1.3);
 
-      item.el.style.willChange = 'transform, opacity';
-      item.el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
-      item.el.style.opacity = op.toFixed(3);
+      const inv = 1 - item.current;
+      if (item.current >= 0.992 && target >= 0.999) {
+        if (!item.settled) {
+          item.el.style.transform = '';
+          item.el.style.opacity = '1';
+          item.settled = true;
+        }
+      } else {
+        const tx = item.preset.x * inv;
+        const ty = item.preset.y * inv;
+        const rot = item.preset.rot * inv;
+        const sc = item.preset.scale + (1 - item.preset.scale) * item.current;
+        const op = 0.18 + 0.82 * clamp01(item.current * 1.3);
+        item.el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+        item.el.style.opacity = op.toFixed(3);
+      }
+    }
+
+    // Parallax only for elements currently near viewport
+    for (let i = 0; i < parallaxItems.length; i++) {
+      const item = parallaxItems[i];
+      const topRel = item.baseTop - scrollY;
+      if (topRel > vh * 1.4 || topRel + item.height < -vh * 0.6) continue;
+      const centerOffset = topRel + item.height * 0.5 - vh * 0.5;
+      const targetY = Math.max(-70, Math.min(70, -centerOffset * item.speed));
+      const diff = targetY - item.currentY;
+      if (Math.abs(diff) > 0.15) {
+        item.currentY += diff * parallaxAlpha;
+        needsNextFrame = true;
+      } else {
+        item.currentY = targetY;
+      }
+      item.el.style.transform = `translate3d(0, ${item.currentY.toFixed(1)}px, 0)`;
+    }
+
+    // About phone tilt only when near viewport
+    if (tiltPhoneEl) {
+      const topRel = tiltBaseTop - scrollY;
+      if (topRel < vh * 1.2 && topRel + tiltHeight > -vh * 0.3) {
+        const progress = clamp01((vh - topRel) / (vh + tiltHeight));
+        const targetDeg = 16 - progress * 12;
+        const diff = targetDeg - tiltCurrent;
+        if (Math.abs(diff) > 0.05) {
+          tiltCurrent += diff * parallaxAlpha;
+          needsNextFrame = true;
+        } else {
+          tiltCurrent = targetDeg;
+        }
+        tiltPhoneEl.style.transform = `rotate(${tiltCurrent.toFixed(2)}deg) translate3d(0, ${((0.5 - progress) * 14).toFixed(1)}px, 0)`;
+      }
     }
   }
 
-  // Update subtle scroll parallax layers (hero portrait, floating card, ambient glows)
-  for (let i = 0; i < parallaxItems.length; i++) {
-    const item = parallaxItems[i];
-    const baseTop = getUntransformedTop(item.el);
-    const height = item.el.offsetHeight || 400;
-    const centerOffset = baseTop + height * 0.5 - (scrollY + vh * 0.5);
-    const targetY = Math.max(-75, Math.min(75, -centerOffset * item.speed));
-    item.currentY += (targetY - item.currentY) * parallaxAlpha;
-    item.el.style.transform = `translate3d(0, ${item.currentY.toFixed(2)}px, 0)`;
-  }
-
-  // Update About phone organic tilt rotation on scroll (16deg -> 4deg)
-  if (tiltPhoneEl) {
-    const baseTop = getUntransformedTop(tiltPhoneEl);
-    const height = tiltPhoneEl.offsetHeight || 360;
-    const progress = clamp01((vh - (baseTop - scrollY)) / (vh + height));
-    const targetDeg = 16 - progress * 12;
-    tiltCurrent += (targetDeg - tiltCurrent) * parallaxAlpha;
-    tiltPhoneEl.style.transform = `rotate(${tiltCurrent.toFixed(2)}deg) translate3d(0, ${((0.5 - progress) * 16).toFixed(2)}px, 0)`;
-  }
-
-  // Update Continuous Experience Vertical Beam -> Connector Bridge -> Contact Dual-Side Perimeter Border
+  // Continuous Experience Spine -> Connector -> Contact Dual-Side Perimeter Border (cached coords!)
   if (timelineTrackEl && timelineBeamEl) {
-    const trackTop = getUntransformedTop(timelineTrackEl);
-    const trackHeight = Math.max(1, timelineTrackEl.offsetHeight);
-    const bridgeHeight = connectorTrackEl ? Math.max(0, connectorTrackEl.offsetHeight) : 0;
-    const totalVertical = trackHeight + bridgeHeight;
-
-    const contactTop = contactShellEl
-      ? getUntransformedTop(contactShellEl)
-      : trackTop + totalVertical;
-
+    const totalVertical = cachedTrackHeight + cachedBridgeHeight;
     const maxScroll = Math.max(1, docHeight - vh);
-    const sStart = trackTop - vh * 0.65;
-    // Handoff triggers right as Contact top arrives at lower-mid viewport (~62%), leaving full scroll room to draw the border to 100% at page bottom
-    const sHandoff = Math.min(maxScroll - 160, contactTop - vh * 0.62);
+    const sStart = cachedTrackTop - vh * 0.65;
+    const sHandoff = Math.min(maxScroll - 160, cachedContactTop - vh * 0.62);
 
-    // Stage 1: Unified vertical progress (Experience spine + Connector bridge) from 0 -> 1
     const targetSpine = atPageBottom
       ? 1
       : clamp01((scrollY - sStart) / Math.max(120, sHandoff - sStart));
-    spineProgressCurrent += (targetSpine - spineProgressCurrent) * smoothAlpha;
-    if (targetSpine >= 0.999 && spineProgressCurrent >= 0.992) spineProgressCurrent = 1;
-    if (targetSpine <= 0.001 && spineProgressCurrent <= 0.004) spineProgressCurrent = 0;
+    const spineDiff = targetSpine - spineProgressCurrent;
+
+    if (Math.abs(spineDiff) > 0.002) {
+      spineProgressCurrent += spineDiff * (isFineDesktop ? smoothAlpha : 0.35);
+      needsNextFrame = true;
+    } else {
+      spineProgressCurrent = targetSpine;
+    }
+    if (targetSpine >= 0.999 && spineProgressCurrent >= 0.99) spineProgressCurrent = 1;
+    if (targetSpine <= 0.001 && spineProgressCurrent <= 0.005) spineProgressCurrent = 0;
 
     const filledVerticalPx = spineProgressCurrent * totalVertical;
-    const expScale = clamp01(filledVerticalPx / trackHeight);
+    const expScale = clamp01(filledVerticalPx / cachedTrackHeight);
     timelineBeamEl.style.transform = `scaleY(${expScale.toFixed(4)})`;
 
-    if (connectorBeamEl && bridgeHeight > 0) {
-      const bridgeScale = clamp01((filledVerticalPx - trackHeight) / bridgeHeight);
+    if (connectorBeamEl && cachedBridgeHeight > 0) {
+      const bridgeScale = clamp01((filledVerticalPx - cachedTrackHeight) / cachedBridgeHeight);
       connectorBeamEl.style.transform = `scaleY(${bridgeScale.toFixed(4)})`;
     }
 
-    // Activate each Experience triangle pointer as the vertical orange beam reaches it
-    const beamBottomDocY = trackTop + filledVerticalPx;
+    const beamBottomDocY = cachedTrackTop + filledVerticalPx;
     for (let i = 0; i < timelineNodes.length; i++) {
-      const nodeTop = getUntransformedTop(timelineNodes[i]);
-      if (beamBottomDocY >= nodeTop - 16) {
-        timelineNodes[i].classList.add('is-active');
-      } else {
-        timelineNodes[i].classList.remove('is-active');
+      const shouldBeActive = beamBottomDocY >= timelineNodes[i].top - 16;
+      if (shouldBeActive !== timelineNodes[i].active) {
+        timelineNodes[i].active = shouldBeActive;
+        timelineNodes[i].el.classList.toggle('is-active', shouldBeActive);
       }
     }
 
-    // Stage 2: Contact Dual-Branch Symmetric Perimeter Border (Top-Center -> Left & Right -> Bottom-Center)
     if (contactHalfLen > 0) {
-      // Only begins splitting outward once vertical spine has finished loading into Contact top-center
       const rawBorder = atPageBottom
         ? 1
         : clamp01((scrollY - sHandoff) / Math.max(120, maxScroll - sHandoff));
       const targetBorder = spineProgressCurrent >= 0.96 || atPageBottom ? rawBorder : 0;
+      const borderDiff = targetBorder - borderProgressCurrent;
 
-      borderProgressCurrent += (targetBorder - borderProgressCurrent) * smoothAlpha;
-      if (targetBorder >= 0.999 && borderProgressCurrent >= 0.992) borderProgressCurrent = 1;
-      if (targetBorder <= 0.001 && borderProgressCurrent <= 0.004) borderProgressCurrent = 0;
+      if (Math.abs(borderDiff) > 0.002) {
+        borderProgressCurrent += borderDiff * (isFineDesktop ? smoothAlpha : 0.35);
+        needsNextFrame = true;
+      } else {
+        borderProgressCurrent = targetBorder;
+      }
+      if (targetBorder >= 0.999 && borderProgressCurrent >= 0.99) borderProgressCurrent = 1;
+      if (targetBorder <= 0.001 && borderProgressCurrent <= 0.005) borderProgressCurrent = 0;
 
       const offset = contactHalfLen * (1 - borderProgressCurrent);
       const opacityStr = borderProgressCurrent > 0.004 ? '1' : '0';
 
-      [contactPathRight, contactPathLeft, contactGlowRight, contactGlowLeft].forEach((p) => {
-        if (!p) return;
-        p.style.strokeDashoffset = `${offset.toFixed(2)}`;
-        p.style.opacity = opacityStr;
-      });
-
-      if (contactJunctionTop) {
-        if (spineProgressCurrent >= 0.97) {
-          contactJunctionTop.classList.add('is-lit');
-        } else {
-          contactJunctionTop.classList.remove('is-lit');
-        }
+      const paths = isFineDesktop
+        ? [contactPathRight, contactPathLeft, contactGlowRight, contactGlowLeft]
+        : [contactPathRight, contactPathLeft];
+      for (let i = 0; i < paths.length; i++) {
+        if (!paths[i]) continue;
+        paths[i].style.strokeDashoffset = `${offset.toFixed(2)}`;
+        paths[i].style.opacity = opacityStr;
       }
 
+      if (contactJunctionTop) {
+        contactJunctionTop.classList.toggle('is-lit', spineProgressCurrent >= 0.97);
+      }
       if (contactJunctionBottom) {
-        if (borderProgressCurrent >= 0.985) {
-          contactJunctionBottom.classList.add('is-lit');
-        } else {
-          contactJunctionBottom.classList.remove('is-lit');
-        }
+        contactJunctionBottom.classList.toggle('is-lit', borderProgressCurrent >= 0.985);
       }
     }
   }
 
-  requestAnimationFrame(updateMotionFrame);
+  if (needsNextFrame) {
+    motionRafId = requestAnimationFrame(updateMotionFrame);
+  }
 }
 
-requestAnimationFrame(updateMotionFrame);
+// Re-measure cleanly on resize / font load / layout settle (debounced)
+let resizeTimer = null;
+function scheduleMeasure() {
+  if (resizeTimer) clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(measureLayout, 120);
+}
+
+measureLayout();
+window.addEventListener('load', measureLayout);
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(measureLayout);
+}
+window.addEventListener('resize', scheduleMeasure, { passive: true });
+if (typeof ResizeObserver === 'function' && contactShellEl) {
+  new ResizeObserver(scheduleMeasure).observe(contactShellEl);
+}
+
+window.addEventListener('scroll', wakeMotionLoop, { passive: true });
+if (lenisInstance) {
+  window.addEventListener('wheel', wakeMotionLoop, { passive: true });
+}
 
 // 3. Floating Sticky Nav Bar & Back-to-Top Visibility
 const stickyBar = document.getElementById('v2StickyNav');
 const backToTopBtn = document.getElementById('v2BackToTop');
+let stickyVisible = false;
+let topBtnVisible = false;
 
 window.addEventListener(
   'scroll',
   () => {
     const y = window.scrollY;
     if (stickyBar) {
-      if (y > 520) {
-        stickyBar.classList.remove('-translate-y-24', 'opacity-0', 'pointer-events-none');
-      } else {
-        stickyBar.classList.add('-translate-y-24', 'opacity-0', 'pointer-events-none');
+      const showSticky = y > 520;
+      if (showSticky !== stickyVisible) {
+        stickyVisible = showSticky;
+        stickyBar.classList.toggle('-translate-y-24', !showSticky);
+        stickyBar.classList.toggle('opacity-0', !showSticky);
+        stickyBar.classList.toggle('pointer-events-none', !showSticky);
       }
     }
     if (backToTopBtn) {
-      if (y > 400) {
-        backToTopBtn.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
-      } else {
-        backToTopBtn.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      const showTop = y > 400;
+      if (showTop !== topBtnVisible) {
+        topBtnVisible = showTop;
+        backToTopBtn.classList.toggle('translate-y-20', !showTop);
+        backToTopBtn.classList.toggle('opacity-0', !showTop);
+        backToTopBtn.classList.toggle('pointer-events-none', !showTop);
       }
     }
   },
@@ -377,14 +518,11 @@ if ('IntersectionObserver' in window && navLinks.length && sections.length) {
         if (entry.isIntersecting) {
           const id = entry.target.getAttribute('id');
           navLinks.forEach((link) => {
-            const href = link.getAttribute('href');
-            if (href === `#${id}`) {
-              link.classList.add('bg-white', 'text-[#120D0B]');
-              link.classList.remove('text-white/75', 'hover:text-white');
-            } else {
-              link.classList.remove('bg-white', 'text-[#120D0B]');
-              link.classList.add('text-white/75', 'hover:text-white');
-            }
+            const isMatch = link.getAttribute('href') === `#${id}`;
+            link.classList.toggle('bg-white', isMatch);
+            link.classList.toggle('text-[#120D0B]', isMatch);
+            link.classList.toggle('text-white/75', !isMatch);
+            link.classList.toggle('hover:text-white', !isMatch);
           });
         }
       });
@@ -394,7 +532,44 @@ if ('IntersectionObserver' in window && navLinks.length && sections.length) {
   sections.forEach((sec) => sectionObserver.observe(sec));
 }
 
-// 4. Mobile Menu Toggle
+// 4. Smart Lazy Video Streaming (0 KB on initial load; desktop auto-streams in view; tablets/mobile keep crisp poster until modal tap)
+function hydrateVideo(video) {
+  if (!video || video.dataset.hydrated === '1') return;
+  const sources = video.querySelectorAll('source[data-src]');
+  let updated = false;
+  sources.forEach((srcEl) => {
+    srcEl.src = srcEl.dataset.src;
+    srcEl.removeAttribute('data-src');
+    updated = true;
+  });
+  if (updated) {
+    video.dataset.hydrated = '1';
+    video.load();
+  }
+}
+
+if (isFineDesktop && 'IntersectionObserver' in window) {
+  const cardVideos = document.querySelectorAll('video.v2-lazy-video');
+  if (cardVideos.length) {
+    const videoObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+          if (entry.isIntersecting) {
+            hydrateVideo(video);
+            video.play().catch(() => {});
+          } else if (video.dataset.hydrated === '1' && !video.paused) {
+            video.pause();
+          }
+        });
+      },
+      { rootMargin: '220px 0px', threshold: 0.05 }
+    );
+    cardVideos.forEach((v) => videoObs.observe(v));
+  }
+}
+
+// 5. Mobile Menu Toggle
 const mobileMenuBtn = document.getElementById('v2MobileMenuBtn');
 const mobileMenuClose = document.getElementById('v2MobileMenuClose');
 const mobileMenu = document.getElementById('v2MobileMenu');
@@ -422,7 +597,7 @@ document.querySelectorAll('#v2MobileMenu a[href^="#"]').forEach((link) => {
   link.addEventListener('click', closeMobileMenu);
 });
 
-// 5. Modals Logic (pauses Lenis so modal inner scroll stays native)
+// 6. Modals Logic (On-demand video loading when opened, instant pause when closed)
 window.openModal = function (id) {
   const modal = document.getElementById(id);
   if (modal) {
@@ -431,12 +606,22 @@ window.openModal = function (id) {
     if (inner) inner.classList.remove('scale-95');
     document.body.style.overflow = 'hidden';
     if (lenisInstance) lenisInstance.stop();
+
+    const modalVideo = modal.querySelector('video');
+    if (modalVideo) {
+      hydrateVideo(modalVideo);
+      modalVideo.play().catch(() => {});
+    }
   }
 };
 
 window.closeModal = function (id) {
   const modal = document.getElementById(id);
   if (modal) {
+    const modalVideo = modal.querySelector('video');
+    if (modalVideo && !modalVideo.paused) {
+      modalVideo.pause();
+    }
     modal.classList.add('opacity-0', 'pointer-events-none');
     const inner = modal.querySelector('.v2-modal-panel');
     if (inner) inner.classList.add('scale-95');
@@ -460,7 +645,7 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-// 6. Service Card Click -> Pre-select Checkbox & Smooth Scroll to Contact
+// 7. Service Card Click -> Pre-select Checkbox & Smooth Scroll to Contact
 window.selectServiceAndScroll = function (serviceValue) {
   const checkbox = document.querySelector(`input[name="servicios"][value="${serviceValue}"]`);
   if (checkbox) {
@@ -469,14 +654,14 @@ window.selectServiceAndScroll = function (serviceValue) {
   const contact = document.getElementById('contact');
   if (contact) {
     if (lenisInstance) {
-      lenisInstance.scrollTo(contact, { offset: -80, duration: 1.4 });
+      lenisInstance.scrollTo(contact, { offset: -80, duration: 1.3 });
     } else {
       contact.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 };
 
-// 7. Netlify Form AJAX Submit Handler (Bilingual ES / EN)
+// 8. Netlify Form AJAX Submit Handler (Bilingual ES / EN)
 const v2Form = document.querySelector('form[name="contacto"]');
 if (v2Form) {
   const isEnPage = (document.documentElement.lang || '').toLowerCase().startsWith('en');
@@ -532,13 +717,10 @@ if (v2Form) {
   });
 }
 
-// 8. Custom Glowing Orange Comet-Dot Pointer (Desktop fine-pointer only)
+// 9. Custom Glowing Orange Comet-Dot Pointer (Desktop fine-pointer only)
 (function initCometCursor() {
   const canvas = document.getElementById('v2CursorCanvas');
-  if (!canvas) return;
-
-  const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
-  if (!finePointerQuery.matches) return;
+  if (!canvas || !isFineDesktop) return;
 
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -557,7 +739,6 @@ if (v2Form) {
   }
   resizeCanvas();
 
-  // State
   let hasPointer = false;
   let isInsideWindow = false;
   let isHoveringInteractive = false;
@@ -574,33 +755,30 @@ if (v2Form) {
 
   const TRAIL_LIFE_MS = 360;
   const MAX_TRAIL_POINTS = 72;
-  const FOLLOW_SPEED = 14.5; // Smooth exponential follow slightly behind native cursor
+  const FOLLOW_SPEED = 14.5;
   const trail = [];
 
   let rafId = null;
-  let lastFrameTime = performance.now();
+  let lastCursorTime = performance.now();
 
   const INTERACTIVE_SELECTOR = 'a, button, input, textarea, select, label, [role="button"], .v2-service-card';
 
   function startLoop() {
     if (rafId !== null) return;
-    lastFrameTime = performance.now();
+    lastCursorTime = performance.now();
     rafId = requestAnimationFrame(renderFrame);
   }
 
   function onPointerMove(e) {
     if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
-
     targetX = e.clientX;
     targetY = e.clientY;
-
     if (!hasPointer || visibilityAlpha < 0.04) {
       headX = targetX;
       headY = targetY;
       trail.length = 0;
       hasPointer = true;
     }
-
     isInsideWindow = true;
     const el = e.target && e.target.closest ? e.target.closest(INTERACTIVE_SELECTOR) : null;
     isHoveringInteractive = Boolean(el);
@@ -636,15 +814,13 @@ if (v2Form) {
   }, { passive: true });
 
   function renderFrame(now) {
-    const dt = Math.min(Math.max((now - lastFrameTime) / 1000, 0.001), 0.05);
-    lastFrameTime = now;
+    const dt = Math.min(Math.max((now - lastCursorTime) / 1000, 0.001), 0.05);
+    lastCursorTime = now;
 
-    // Smooth exponential follow (frame-rate independent)
     const followAlpha = 1 - Math.exp(-dt * FOLLOW_SPEED);
     headX += (targetX - headX) * followAlpha;
     headY += (targetY - headY) * followAlpha;
 
-    // Visibility & hover transitions
     const targetVisibility = hasPointer && isInsideWindow ? 1 : 0;
     const visStep = 1 - Math.exp(-dt * (targetVisibility > visibilityAlpha ? 18 : 12));
     visibilityAlpha += (targetVisibility - visibilityAlpha) * visStep;
@@ -658,7 +834,6 @@ if (v2Form) {
     const baseRadius = isPointerDown ? 3.5 : (4.6 + currentHoverMix * 1.9);
     currentRadius += (baseRadius - currentRadius) * (1 - Math.exp(-dt * 18));
 
-    // Append current head position into trail when moving
     if (visibilityAlpha > 0.02) {
       const lastPoint = trail[trail.length - 1];
       const dx = lastPoint ? headX - lastPoint.x : 999;
@@ -671,19 +846,15 @@ if (v2Form) {
       }
     }
 
-    // Prune expired points so the comet tail retracts smoothly into the dot on stop
     while (trail.length > 0 && now - trail[0].t > TRAIL_LIFE_MS) {
       trail.shift();
     }
 
-    // Clear viewport
     ctx.clearRect(0, 0, width, height);
 
     if (visibilityAlpha > 0.005) {
-      // Build full live curve ending precisely at (headX, headY)
       const pts = trail.length > 0 ? trail.concat([{ x: headX, y: headY, t: now }]) : [];
 
-      // Draw smooth curved tapering comet flare behind the dot
       if (pts.length >= 2) {
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
@@ -700,11 +871,9 @@ if (v2Form) {
 
           const age = Math.min(Math.max((now - p2.t) / TRAIL_LIFE_MS, 0), 1);
           const posFactor = i / (pts.length - 1);
-          // Combine time decay and positional taper for a luminous, razor-sharp shooting-star tail
           const strength = Math.pow(1 - age, 0.85) * Math.pow(posFactor, 0.95);
           if (strength <= 0.01) continue;
 
-          // Pass 1: Soft burnt-orange outer reflection / halo along the curve
           ctx.beginPath();
           ctx.moveTo(startX, startY);
           ctx.quadraticCurveTo(p1.x, p1.y, endX, endY);
@@ -712,8 +881,7 @@ if (v2Form) {
           ctx.lineWidth = 1.0 + strength * 8.0;
           ctx.stroke();
 
-          // Pass 2: Crisp luminous fiery-orange core filament
-          const greenChannel = Math.round(108 + strength * 88); // #F36C1A -> #FFC45E near head
+          const greenChannel = Math.round(108 + strength * 88);
           const blueChannel = Math.round(32 + strength * 80);
           ctx.beginPath();
           ctx.moveTo(startX, startY);
@@ -724,7 +892,6 @@ if (v2Form) {
         }
       }
 
-      // Outer ambient orange bloom around the dot
       const haloRadius = (isPointerDown ? 26 : 20) + currentHoverMix * 8;
       const haloGrad = ctx.createRadialGradient(headX, headY, 0, headX, headY, haloRadius);
       haloGrad.addColorStop(0, `rgba(255, 138, 56, ${(0.48 * visibilityAlpha).toFixed(3)})`);
@@ -735,7 +902,6 @@ if (v2Form) {
       ctx.fillStyle = haloGrad;
       ctx.fill();
 
-      // Subtle tactile focus ring when hovering interactive targets
       if (currentHoverMix > 0.03) {
         ctx.beginPath();
         ctx.arc(headX, headY, currentRadius + 5.5, 0, Math.PI * 2);
@@ -744,7 +910,6 @@ if (v2Form) {
         ctx.stroke();
       }
 
-      // Main crisp circular luminous orange dot
       const dotGrad = ctx.createRadialGradient(
         headX - currentRadius * 0.22,
         headY - currentRadius * 0.22,
@@ -763,7 +928,6 @@ if (v2Form) {
       ctx.fill();
     }
 
-    // Check if settled at rest so we avoid burning idle CPU
     const distToTarget = Math.hypot(targetX - headX, targetY - headY);
     const isSettled =
       trail.length === 0 &&
