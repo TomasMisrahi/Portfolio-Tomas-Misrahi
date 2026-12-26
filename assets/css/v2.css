@@ -385,6 +385,24 @@ section {
   transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Bulletproof Sticky Nav Link Active State (eliminates specificity/hover white-on-white conflicts) */
+.v2-section-link {
+  color: rgba(255, 255, 255, 0.78);
+  background-color: transparent;
+  white-space: nowrap;
+}
+
+.v2-section-link:hover {
+  color: #ffffff;
+}
+
+.v2-section-link.is-current,
+.v2-section-link.is-current:hover,
+.v2-section-link.is-current:focus-visible {
+  background-color: #ffffff !important;
+  color: #120D0B !important;
+}
+
 /* Custom Checkbox Cards inside Contact Form */
 .v2-service-check:has(input:checked) {
   border-color: rgba(243, 91, 26, 0.85);

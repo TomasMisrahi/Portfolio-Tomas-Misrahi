@@ -22,7 +22,7 @@ if (isFineDesktop && typeof window.Lenis === 'function') {
   document.documentElement.classList.add('v2-touch-lite');
 }
 
-// Smooth Anchor Navigation
+// Smooth Anchor Navigation (closes mobile drawer FIRST so iOS/iPadOS never blocks scroll)
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener('click', (e) => {
     const targetId = anchor.getAttribute('href');
@@ -30,6 +30,9 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     const targetEl = document.querySelector(targetId);
     if (!targetEl) return;
     e.preventDefault();
+    if (anchor.closest('#v2MobileMenu')) {
+      closeMobileMenu();
+    }
     if (lenisInstance) {
       lenisInstance.scrollTo(targetEl, {
         offset: targetId === '#hero' ? 0 : -88,
@@ -518,11 +521,7 @@ if ('IntersectionObserver' in window && navLinks.length && sections.length) {
         if (entry.isIntersecting) {
           const id = entry.target.getAttribute('id');
           navLinks.forEach((link) => {
-            const isMatch = link.getAttribute('href') === `#${id}`;
-            link.classList.toggle('bg-white', isMatch);
-            link.classList.toggle('text-[#120D0B]', isMatch);
-            link.classList.toggle('text-white/75', !isMatch);
-            link.classList.toggle('hover:text-white', !isMatch);
+            link.classList.toggle('is-current', link.getAttribute('href') === `#${id}`);
           });
         }
       });
@@ -592,10 +591,6 @@ if (mobileMenuBtn && mobileMenu) {
 if (mobileMenuClose) {
   mobileMenuClose.addEventListener('click', closeMobileMenu);
 }
-
-document.querySelectorAll('#v2MobileMenu a[href^="#"]').forEach((link) => {
-  link.addEventListener('click', closeMobileMenu);
-});
 
 // 6. Modals Logic (On-demand video loading when opened, instant pause when closed)
 window.openModal = function (id) {
@@ -682,7 +677,8 @@ if (v2Form) {
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams(formData).toString(),
     })
-      .then(() => {
+      .then((res) => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         if (typeof window.gtag === 'function') {
           window.gtag('event', 'generate_lead', {
             event_category: isEnPage ? 'Contact' : 'Contacto',

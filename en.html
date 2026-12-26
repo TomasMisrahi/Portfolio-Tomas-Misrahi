@@ -219,6 +219,7 @@
   </script>
 
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon-v2.svg?v=2" />
+  <link rel="apple-touch-icon" href="/assets/img/foto-perfil-Tomas-Misrahi-opt.jpg" />
 
   <!-- Variable Editorial Typography (DM Sans opsz 9..40, slender weights 200..700 + light italic) -->
   <!-- Preconnect, Prefetch & Instant ES/EN Prerender -->
@@ -237,8 +238,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200..700;1,9..40,200..500&amp;display=swap" rel="stylesheet" />
 
   <!-- Static Pre-compiled Tailwind CSS (replaces 400KB render-blocking Play CDN JS compiler) -->
-  <link rel="stylesheet" href="/assets/css/tailwind-v2.min.css?v=1" />
-  <link rel="stylesheet" href="/assets/css/v2.css?v=14" />
+  <link rel="stylesheet" href="/assets/css/tailwind-v2.min.css?v=2" />
+  <link rel="stylesheet" href="/assets/css/v2.css?v=15" />
 </head>
 
 <body class="bg-[#090605] text-[#FAF8F5] antialiased selection:bg-[#F35B1A] selection:text-white">
@@ -251,12 +252,12 @@
     class="v2-sticky-header fixed top-4 left-0 right-0 z-50 px-4 flex justify-center -translate-y-24 opacity-0 pointer-events-none">
     <div class="v2-nav-pill rounded-full px-2.5 py-2 flex items-center gap-2 md:gap-3 shadow-2xl shadow-black/70 max-w-full">
       <div class="hidden lg:flex items-center gap-1">
-        <a href="#hero" class="v2-section-link bg-white text-[#120D0B] px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Home</a>
-        <a href="#about" class="v2-section-link text-white/75 hover:text-white px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Methodology</a>
-        <a href="#services" class="v2-section-link text-white/75 hover:text-white px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Services</a>
-        <a href="#ai-solutions" class="v2-section-link text-white/75 hover:text-white px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">AI Solutions</a>
-        <a href="#portfolio" class="v2-section-link text-white/75 hover:text-white px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Cases</a>
-        <a href="#experience" class="v2-section-link text-white/75 hover:text-white px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Experience</a>
+        <a href="#hero" class="v2-section-link is-current px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Home</a>
+        <a href="#about" class="v2-section-link px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Methodology</a>
+        <a href="#services" class="v2-section-link px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Services</a>
+        <a href="#ai-solutions" class="v2-section-link px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">AI Solutions</a>
+        <a href="#portfolio" class="v2-section-link px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Cases</a>
+        <a href="#experience" class="v2-section-link px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Experience</a>
       </div>
       <div role="group" aria-label="Language switcher"
         class="inline-flex items-center rounded-full bg-white/[0.06] border border-white/15 p-0.5 text-[10px] font-semibold tracking-wider shrink-0">
@@ -324,28 +325,28 @@
       <div class="v2-hero-vignette absolute inset-0 pointer-events-none"></div>
 
       <!-- TOP BAR INSIDE HERO -->
-      <header class="relative z-20 flex items-center justify-between px-4 sm:px-8 lg:px-10 pt-4 sm:pt-6">
+      <header class="relative z-20 flex items-center justify-between gap-2 lg:gap-3 px-4 sm:px-8 lg:px-5 xl:px-10 pt-4 sm:pt-6">
         <!-- Brand Wordmark -->
-        <a href="#hero" class="text-[15px] sm:text-2xl font-bold tracking-tight text-white flex items-baseline gap-0.5 whitespace-nowrap shrink-0">
+        <a href="#hero" class="text-[15px] sm:text-xl lg:text-[17px] xl:text-2xl font-bold tracking-tight text-white flex items-baseline gap-0.5 whitespace-nowrap shrink-0">
           Tomas Misrahi<span class="text-[#F35B1A] text-xl sm:text-3xl leading-none">.</span>
         </a>
 
         <!-- Center Floating Pill Nav -->
-        <nav class="hidden lg:flex items-center gap-1 v2-nav-pill rounded-full p-1.5">
-          <a href="#hero" class="bg-white text-[#120D0B] px-3.5 xl:px-4 py-1.5 rounded-full text-xs font-medium transition-all">Home</a>
-          <a href="#about" class="text-white/80 hover:text-white px-3.5 xl:px-4 py-1.5 rounded-full text-xs font-medium transition-all">Methodology</a>
-          <a href="#services" class="text-white/80 hover:text-white px-3.5 xl:px-4 py-1.5 rounded-full text-xs font-medium transition-all">Services</a>
-          <a href="#ai-solutions" class="text-white/80 hover:text-white px-3.5 xl:px-4 py-1.5 rounded-full text-xs font-medium transition-all">AI Solutions</a>
-          <a href="#portfolio" class="text-white/80 hover:text-white px-3.5 xl:px-4 py-1.5 rounded-full text-xs font-medium transition-all">Cases</a>
-          <a href="#experience" class="text-white/80 hover:text-white px-3.5 xl:px-4 py-1.5 rounded-full text-xs font-medium transition-all">Experience</a>
-          <a href="#contact" class="text-white/80 hover:text-white px-3.5 xl:px-4 py-1.5 rounded-full text-xs font-medium transition-all">Contact</a>
+        <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 v2-nav-pill rounded-full p-1 xl:p-1.5 shrink-0">
+          <a href="#hero" class="bg-white text-[#120D0B] px-2.5 xl:px-4 py-1.5 rounded-full text-[11px] xl:text-xs font-medium whitespace-nowrap transition-all">Home</a>
+          <a href="#about" class="text-white/80 hover:text-white px-2.5 xl:px-4 py-1.5 rounded-full text-[11px] xl:text-xs font-medium whitespace-nowrap transition-all">Methodology</a>
+          <a href="#services" class="text-white/80 hover:text-white px-2.5 xl:px-4 py-1.5 rounded-full text-[11px] xl:text-xs font-medium whitespace-nowrap transition-all">Services</a>
+          <a href="#ai-solutions" class="text-white/80 hover:text-white px-2.5 xl:px-4 py-1.5 rounded-full text-[11px] xl:text-xs font-medium whitespace-nowrap transition-all">AI Solutions</a>
+          <a href="#portfolio" class="text-white/80 hover:text-white px-2.5 xl:px-4 py-1.5 rounded-full text-[11px] xl:text-xs font-medium whitespace-nowrap transition-all">Cases</a>
+          <a href="#experience" class="text-white/80 hover:text-white px-2.5 xl:px-4 py-1.5 rounded-full text-[11px] xl:text-xs font-medium whitespace-nowrap transition-all">Experience</a>
+          <a href="#contact" class="text-white/80 hover:text-white px-2.5 xl:px-4 py-1.5 rounded-full text-[11px] xl:text-xs font-medium whitespace-nowrap transition-all">Contact</a>
         </nav>
 
         <!-- Right Controls: Resume Icon, Certs Icon, Language Pill [ES | EN], Orange CTA Pill -->
         <div class="flex items-center gap-1.5 sm:gap-2">
           <a href="/assets/cv/CV%20-%20Tomas%20Misrahi%20-%20EN.pdf" download="CV - Tomas Misrahi - EN.pdf" title="Download Resume (PDF)"
             aria-label="Download Resume"
-            class="hidden sm:inline-flex w-9 h-9 rounded-full v2-glass items-center justify-center text-white/90 hover:bg-white hover:text-[#120D0B] transition-all">
+            class="hidden sm:inline-flex w-8 h-8 xl:w-9 xl:h-9 rounded-full v2-glass items-center justify-center text-white/90 hover:bg-white hover:text-[#120D0B] transition-all shrink-0">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           </a>
           <a href="https://www.linkedin.com/in/tomas-misrahi/details/certifications/" target="_blank" rel="noopener noreferrer"
@@ -359,7 +360,7 @@
             <a href="/" hreflang="es" class="px-2 sm:px-2.5 py-1.5 rounded-full text-white/75 hover:text-white leading-none transition-colors">ES</a>
             <span aria-current="page" class="px-2 sm:px-2.5 py-1.5 rounded-full bg-white text-[#120D0B] leading-none">EN</span>
           </div>
-          <a href="#contact" class="v2-pill-btn v2-btn-orange max-sm:!py-1 max-sm:!pl-2.5 max-sm:!pr-1 max-sm:!gap-1.5 max-sm:!text-[10px]">
+          <a href="#contact" class="v2-pill-btn v2-btn-orange whitespace-nowrap shrink-0 max-sm:!py-1 max-sm:!pl-2.5 max-sm:!pr-1 max-sm:!gap-1.5 max-sm:!text-[10px] lg:!pl-3 xl:!pl-4 lg:!gap-2 xl:!gap-3">
             <span>Let's Talk</span>
             <span class="v2-arrow-circle max-sm:!w-6 max-sm:!h-6">
               <svg class="w-3 sm:w-3.5 h-3 sm:h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
@@ -895,7 +896,7 @@
           <div>
             <button type="button" onclick="openModal('modal-tool-1')" aria-label="Expand full demo of Centralized Reporting Platform"
               class="relative block w-full aspect-video rounded-2xl overflow-hidden bg-[#120C09] border border-white/10 group-hover:border-[#F35B1A]/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F35B1A]/70 transition-all mb-5 text-left">
-              <video class="v2-lazy-video w-full h-full object-cover opacity-45 group-hover:opacity-62 brightness-[0.82] contrast-[1.12] mix-blend-luminosity group-hover:scale-[1.03] transition-all duration-700 pointer-events-none" loop muted playsinline preload="none" poster="/assets/img/poster-reportes.jpg">
+              <video class="v2-lazy-video w-full h-full object-cover opacity-45 group-hover:opacity-60 brightness-[0.82] contrast-[1.12] mix-blend-luminosity group-hover:scale-[1.03] transition-all duration-700 pointer-events-none" loop muted playsinline preload="none" poster="/assets/img/poster-reportes.jpg">
                 <source data-src="/assets/video/reportes-marcomms.mp4" type="video/mp4" />
                 Your browser does not support video playback.
               </video>
@@ -945,7 +946,7 @@
           <div>
             <button type="button" onclick="openModal('modal-tool-2')" aria-label="Expand full demo of Interactive B2B Database Delivery"
               class="relative block w-full aspect-video rounded-2xl overflow-hidden bg-[#120C09] border border-white/10 group-hover:border-[#F35B1A]/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F35B1A]/70 transition-all mb-5 text-left">
-              <video class="v2-lazy-video w-full h-full object-cover opacity-45 group-hover:opacity-62 brightness-[0.82] contrast-[1.12] mix-blend-luminosity group-hover:scale-[1.03] transition-all duration-700 pointer-events-none" loop muted playsinline preload="none" poster="/assets/img/poster-prospecting.jpg">
+              <video class="v2-lazy-video w-full h-full object-cover opacity-45 group-hover:opacity-60 brightness-[0.82] contrast-[1.12] mix-blend-luminosity group-hover:scale-[1.03] transition-all duration-700 pointer-events-none" loop muted playsinline preload="none" poster="/assets/img/poster-prospecting.jpg">
                 <source data-src="/assets/video/b2b-prospecting-gemini.mp4" type="video/mp4" />
                 Your browser does not support video playback.
               </video>
@@ -995,7 +996,7 @@
           <div>
             <button type="button" onclick="openModal('modal-tool-3')" aria-label="Expand full demo of Smart Services Pricing Estimator"
               class="relative block w-full aspect-video rounded-2xl overflow-hidden bg-[#120C09] border border-white/10 group-hover:border-[#F35B1A]/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F35B1A]/70 transition-all mb-5 text-left">
-              <video class="v2-lazy-video w-full h-full object-cover opacity-45 group-hover:opacity-62 brightness-[0.82] contrast-[1.12] mix-blend-luminosity group-hover:scale-[1.03] transition-all duration-700 pointer-events-none" loop muted playsinline preload="none" poster="/assets/img/poster-cotizador.jpg">
+              <video class="v2-lazy-video w-full h-full object-cover opacity-45 group-hover:opacity-60 brightness-[0.82] contrast-[1.12] mix-blend-luminosity group-hover:scale-[1.03] transition-all duration-700 pointer-events-none" loop muted playsinline preload="none" poster="/assets/img/poster-cotizador.jpg">
                 <source data-src="/assets/video/cotizador-servicios-marcomms.mp4" type="video/mp4" />
                 Your browser does not support video playback.
               </video>
@@ -1352,8 +1353,9 @@
 
       <!-- Spacious Full-Width Netlify Form (unified with 'contacto' Netlify Forms inbox) -->
       <div class="relative z-10 max-w-4xl mx-auto rounded-[24px] bg-[#0B0705]/85 border border-white/10 p-4 sm:p-8 lg:p-10 lg:backdrop-blur-xl" data-motion="from-bottom" data-motion-stagger="0.1">
-        <form class="space-y-6" name="contacto" method="POST" data-netlify="true">
+        <form class="space-y-6" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="contacto" />
+          <p class="hidden"><label>Do not fill this out: <input name="bot-field" /></label></p>
 
           <div class="grid md:grid-cols-2 gap-5">
             <div>
@@ -1377,7 +1379,7 @@
           <div>
             <span class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#A89E96] mb-3">Services of Interest</span>
             <div class="grid sm:grid-cols-2 gap-3">
-              <label class="v2-service-check flex items-start gap-3 p-3 sm:p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
+              <label class="v2-service-check flex items-start gap-3 p-3 sm:p-4 rounded-xl border border-white/15 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
                 <input type="checkbox" name="servicios" value="AI Solutions &amp; Workflow Automation"
                   class="mt-0.5 rounded bg-transparent border-white/30 text-[#F35B1A] focus:ring-[#F35B1A] focus:ring-offset-0 shrink-0" />
                 <span>
@@ -1386,7 +1388,7 @@
                 </span>
               </label>
 
-              <label class="v2-service-check flex items-start gap-3 p-3 sm:p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
+              <label class="v2-service-check flex items-start gap-3 p-3 sm:p-4 rounded-xl border border-white/15 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
                 <input type="checkbox" name="servicios" value="B2B Prospecting &amp; Outbound Growth"
                   class="mt-0.5 rounded bg-transparent border-white/30 text-[#F35B1A] focus:ring-[#F35B1A] focus:ring-offset-0 shrink-0" />
                 <span>
@@ -1395,7 +1397,7 @@
                 </span>
               </label>
 
-              <label class="v2-service-check flex items-start gap-3 p-3 sm:p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
+              <label class="v2-service-check flex items-start gap-3 p-3 sm:p-4 rounded-xl border border-white/15 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
                 <input type="checkbox" name="servicios" value="Analytics Dashboards &amp; Reporting"
                   class="mt-0.5 rounded bg-transparent border-white/30 text-[#F35B1A] focus:ring-[#F35B1A] focus:ring-offset-0 shrink-0" />
                 <span>
@@ -1404,7 +1406,7 @@
                 </span>
               </label>
 
-              <label class="v2-service-check flex items-start gap-3 p-3 sm:p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
+              <label class="v2-service-check flex items-start gap-3 p-3 sm:p-4 rounded-xl border border-white/15 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
                 <input type="checkbox" name="servicios" value="Performance Paid Media &amp; Scaling"
                   class="mt-0.5 rounded bg-transparent border-white/30 text-[#F35B1A] focus:ring-[#F35B1A] focus:ring-offset-0 shrink-0" />
                 <span>
@@ -1413,7 +1415,7 @@
                 </span>
               </label>
 
-              <label class="v2-service-check flex items-start gap-3 p-3 sm:p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
+              <label class="v2-service-check flex items-start gap-3 p-3 sm:p-4 rounded-xl border border-white/15 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
                 <input type="checkbox" name="servicios" value="Technical SEO &amp; Web Architecture"
                   class="mt-0.5 rounded bg-transparent border-white/30 text-[#F35B1A] focus:ring-[#F35B1A] focus:ring-offset-0 shrink-0" />
                 <span>
@@ -1422,7 +1424,7 @@
                 </span>
               </label>
 
-              <label class="v2-service-check flex items-start gap-3 p-3 sm:p-4 rounded-xl border border-white/12 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
+              <label class="v2-service-check flex items-start gap-3 p-3 sm:p-4 rounded-xl border border-white/15 bg-white/[0.03] hover:border-white/30 cursor-pointer transition-all">
                 <input type="checkbox" name="servicios" value="Email Marketing &amp; CRM Automation"
                   class="mt-0.5 rounded bg-transparent border-white/30 text-[#F35B1A] focus:ring-[#F35B1A] focus:ring-offset-0 shrink-0" />
                 <span>
@@ -1467,7 +1469,7 @@
         </a>
         <a href="https://www.linkedin.com/in/tomas-misrahi/" target="_blank" rel="noopener noreferrer" class="text-xs text-[#9F958E] hover:text-white transition-colors">LinkedIn</a>
         <a href="https://github.com/TomasMisrahi" target="_blank" rel="noopener noreferrer" class="text-xs text-[#9F958E] hover:text-white transition-colors">GitHub</a>
-        <a href="mailto:tomasmisrahi1@gmail.com" class="text-xs text-[#9F958E] hover:text-white transition-colors">Email</a>
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tomasmisrahi1@gmail.com&amp;su=Inquiry%20regarding%20Marketing%20Services&amp;body=Hi%20Tomas!%20I%20came%20from%20your%20portfolio%20and%20would%20love%20to%20chat%20about%20your%20marketing%20services..." target="_blank" rel="noopener noreferrer" class="text-xs text-[#9F958E] hover:text-white transition-colors">Email</a>
       </div>
     </div>
   </footer>
@@ -1508,7 +1510,7 @@
               We implemented a <strong class="text-white">comprehensive technical SEO and omnichannel content strategy</strong>. The entire web architecture was restructured to support 4 languages (ES, EN, ZH, DE), paired with consistent distribution of +20 high-value organic assets guided by Google Analytics 4 (GA4).
             </p>
           </div>
-          <div class="rounded-2xl bg-[#F35B1A]/12 border border-[#F35B1A]/35 p-6">
+          <div class="rounded-2xl bg-[#F35B1A]/15 border border-[#F35B1A]/35 p-6">
             <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF8C42] mb-2">The Result</h3>
             <p class="text-sm sm:text-base text-white/95 leading-relaxed">
               Achieved a <strong>sustained +40% growth</strong> in monthly organic traffic volume and a direct lift in qualified organic leads contributing to bottom-line revenue.
@@ -1545,7 +1547,7 @@
               Externally, we built <strong class="text-white">30+ biographical landing pages</strong> across multiple CMS platforms (WordPress, Webflow, etc.) to reinforce project credibility. Internally, we led deep WPO (Web Performance Optimization) audits alongside advanced security hardening with 2FA and access obfuscation.
             </p>
           </div>
-          <div class="rounded-2xl bg-[#F35B1A]/12 border border-[#F35B1A]/35 p-6">
+          <div class="rounded-2xl bg-[#F35B1A]/15 border border-[#F35B1A]/35 p-6">
             <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF8C42] mb-2">The Result</h3>
             <p class="text-sm sm:text-base text-white/95 leading-relaxed">
               Significantly strengthened <strong>brand authority and E-E-A-T</strong> across client portfolios. Internally, load times dropped by <strong>40% (from 5s down to 3s)</strong> while eliminating external security vulnerabilities.
@@ -1582,7 +1584,7 @@
               Led end-to-end hyper-segmented paid media across Google and Meta Ads (managing monthly budgets of <strong class="text-white">$5,000 to $10,000 USD/month</strong>). At the bottom of the funnel, unified HubSpot workflows by building and automating direct capture across <strong class="text-white">+80 forms integrated into the corporate CRM</strong>.
             </p>
           </div>
-          <div class="rounded-2xl bg-[#F35B1A]/12 border border-[#F35B1A]/35 p-6">
+          <div class="rounded-2xl bg-[#F35B1A]/15 border border-[#F35B1A]/35 p-6">
             <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF8C42] mb-2">The Result</h3>
             <p class="text-sm sm:text-base text-white/95 leading-relaxed">
               Immediate improvement in lead hygiene and commercial quality. Full automation delivered <strong>complete end-to-end lifecycle visibility</strong>, directly optimizing account-level ROI.
@@ -1642,7 +1644,7 @@
               <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span><strong class="text-white">Dual Exports:</strong> Clean executive reports for external clients vs. detailed operational views for internal teams.</span></li>
             </ul>
           </div>
-          <div class="rounded-2xl bg-[#F35B1A]/12 border border-[#F35B1A]/35 p-6">
+          <div class="rounded-2xl bg-[#F35B1A]/15 border border-[#F35B1A]/35 p-6">
             <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF8C42] mb-2">The Impact</h3>
             <p class="text-sm sm:text-base text-white/95 leading-relaxed">
               Eliminated data silos, visual inconsistency, and manual spreadsheet compilation — drastically cutting turnaround times and giving leadership clear, comparable visibility into global performance.
@@ -1692,7 +1694,7 @@
               <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span><strong class="text-white">AI Prospecting Copy:</strong> Ready-to-use Cold Email, LinkedIn, and WhatsApp outreach templates.</span></li>
             </ul>
           </div>
-          <div class="rounded-2xl bg-[#F35B1A]/12 border border-[#F35B1A]/35 p-6">
+          <div class="rounded-2xl bg-[#F35B1A]/15 border border-[#F35B1A]/35 p-6">
             <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF8C42] mb-2">The Impact</h3>
             <p class="text-sm sm:text-base text-white/95 leading-relaxed">
               Accelerates SDR execution velocity, turning flat contact lists into an interactive sales-enablement workspace ready to run in minutes.
@@ -1745,7 +1747,7 @@
               <li class="flex gap-2.5"><span class="text-[#F35B1A]">●</span><span><strong class="text-white">Terms &amp; Variables View:</strong> Full clarity on rush fees (&lt;48h), design complexity, and multilingual scope.</span></li>
             </ul>
           </div>
-          <div class="rounded-2xl bg-[#F35B1A]/12 border border-[#F35B1A]/35 p-6">
+          <div class="rounded-2xl bg-[#F35B1A]/15 border border-[#F35B1A]/35 p-6">
             <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF8C42] mb-2">The Impact</h3>
             <p class="text-sm sm:text-base text-white/95 leading-relaxed">
               Removes commercial scoping bottlenecks, allowing internal teams and clients to project budgets in seconds with complete transparency and faster approvals.
@@ -1758,7 +1760,7 @@
 
   <!-- Lenis Smooth Momentum Scroll + V2 Scrubbed Motion Engine -->
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script defer src="/assets/js/v2.js?v=9"></script>
+  <script defer src="/assets/js/v2.js?v=10"></script>
 </body>
 
 </html>
