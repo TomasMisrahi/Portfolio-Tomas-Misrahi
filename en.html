@@ -238,7 +238,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200..700;1,9..40,200..500&amp;display=swap" rel="stylesheet" />
 
   <!-- Static Pre-compiled Tailwind CSS (replaces 400KB render-blocking Play CDN JS compiler) -->
-  <link rel="stylesheet" href="/assets/css/tailwind-v2.min.css?v=3" />
+  <link rel="stylesheet" href="/assets/css/tailwind-v2.min.css?v=4" />
   <link rel="stylesheet" href="/assets/css/v2.css?v=16" />
 </head>
 
@@ -251,6 +251,10 @@
   <div id="v2StickyNav"
     class="v2-sticky-header fixed top-4 left-0 right-0 z-50 px-4 flex justify-center -translate-y-24 opacity-0 pointer-events-none">
     <div class="v2-nav-pill rounded-full px-2.5 py-2 flex items-center gap-2 md:gap-3 shadow-2xl shadow-black/70 max-w-full">
+      <button id="v2StickyMenuBtn" type="button" aria-label="Open menu"
+        class="lg:hidden w-8 h-8 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center text-white shrink-0">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>
+      </button>
       <div class="hidden lg:flex items-center gap-1">
         <a href="#hero" class="v2-section-link is-current px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Home</a>
         <a href="#about" class="v2-section-link px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Methodology</a>
@@ -275,24 +279,24 @@
 
   <!-- Mobile Fullscreen Navigation Drawer -->
   <div id="v2MobileMenu"
-    class="fixed inset-0 z-[90] bg-[#090605]/95 backdrop-blur-2xl flex flex-col justify-between p-6 opacity-0 pointer-events-none transition-opacity duration-300">
-    <div class="flex items-center justify-between">
-      <span class="text-xl font-bold tracking-tight text-white">Misrahi<span class="text-[#F35B1A]">.</span></span>
-      <button id="v2MobileMenuClose" aria-label="Close menu"
+    class="fixed inset-0 h-[100dvh] z-[90] bg-[#090605]/95 backdrop-blur-2xl flex flex-col justify-between p-6 overflow-y-auto opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="flex items-center justify-between shrink-0">
+      <span class="text-lg font-bold tracking-tight text-white">Tomas Misrahi<span class="text-[#F35B1A]">.</span></span>
+      <button id="v2MobileMenuClose" type="button" aria-label="Close menu"
         class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:border-[#F35B1A] transition-colors">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
-    <nav class="flex flex-col gap-5 my-auto">
-      <a href="#hero" class="font-display text-4xl font-normal uppercase text-white hover:text-[#F35B1A] transition-colors">Home</a>
-      <a href="#about" class="font-display text-4xl font-normal uppercase text-white hover:text-[#F35B1A] transition-colors">Methodology</a>
-      <a href="#services" class="font-display text-4xl font-normal uppercase text-white hover:text-[#F35B1A] transition-colors">Services</a>
-      <a href="#ai-solutions" class="font-display text-4xl font-normal uppercase text-white hover:text-[#F35B1A] transition-colors">AI Solutions</a>
-      <a href="#portfolio" class="font-display text-4xl font-normal uppercase text-white hover:text-[#F35B1A] transition-colors">Case Studies</a>
-      <a href="#experience" class="font-display text-4xl font-normal uppercase text-white hover:text-[#F35B1A] transition-colors">Experience</a>
-      <a href="#contact" class="font-display text-4xl font-normal uppercase text-[#F35B1A]">Contact</a>
+    <nav class="flex flex-col gap-4 my-auto py-6">
+      <a href="#hero" class="font-display text-3xl sm:text-4xl font-normal uppercase text-white hover:text-[#F35B1A] transition-colors">Home</a>
+      <a href="#about" class="font-display text-3xl sm:text-4xl font-normal uppercase text-white hover:text-[#F35B1A] transition-colors">Methodology</a>
+      <a href="#services" class="font-display text-3xl sm:text-4xl font-normal uppercase text-white hover:text-[#F35B1A] transition-colors">Services</a>
+      <a href="#ai-solutions" class="font-display text-3xl sm:text-4xl font-normal uppercase text-white hover:text-[#F35B1A] transition-colors">AI Solutions</a>
+      <a href="#portfolio" class="font-display text-3xl sm:text-4xl font-normal uppercase text-white hover:text-[#F35B1A] transition-colors">Case Studies</a>
+      <a href="#experience" class="font-display text-3xl sm:text-4xl font-normal uppercase text-white hover:text-[#F35B1A] transition-colors">Experience</a>
+      <a href="#contact" class="font-display text-3xl sm:text-4xl font-normal uppercase text-[#F35B1A]">Contact</a>
     </nav>
-    <div class="flex items-center justify-between pt-6 border-t border-white/10">
+    <div class="flex items-center justify-between pt-6 border-t border-white/10 shrink-0">
       <a href="/assets/cv/CV%20-%20Tomas%20Misrahi%20-%20EN.pdf" download="CV - Tomas Misrahi - EN.pdf" class="text-xs uppercase tracking-widest text-white/80 hover:text-white">Download Resume ↓</a>
       <div role="group" aria-label="Language switcher"
         class="inline-flex items-center rounded-full border border-white/20 p-0.5 text-[11px] font-semibold tracking-wider">
@@ -569,7 +573,7 @@
             <!-- Minimal Tilted Obsidian Device Mockup -->
             <div data-parallax-tilt class="relative z-10 w-[148px] sm:w-[172px] lg:w-[198px] aspect-[9/18.5] rounded-[34px] bg-[#0D0907] p-2.5 shadow-[0_32px_65px_-12px_rgba(0,0,0,0.85)] border border-white/15 will-change-transform">
               <div class="w-full h-full rounded-[26px] bg-[#EFE8DD] p-4 flex flex-col justify-between text-[#140E0B]">
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between shrink-0">
                   <span class="w-8 h-1.5 rounded-full bg-[#140E0B]/20 mx-auto"></span>
                 </div>
                 <div class="my-auto space-y-3">
@@ -1494,7 +1498,7 @@
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
       <div class="pt-4 sm:pt-6 px-5 sm:px-10 pb-7 sm:pb-10">
-        <div class="v2-eyebrow mb-4" pr-12>Company · J&amp;J Group</div>
+        <div class="v2-eyebrow mb-4 pr-12">Company · J&amp;J Group</div>
         <h2 class="font-display text-3xl sm:text-4xl font-medium uppercase tracking-tight text-white mb-8">
           Multilingual Expansion &amp; Organic Acquisition
         </h2>
@@ -1531,7 +1535,7 @@
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
       <div class="pt-4 sm:pt-6 px-5 sm:px-10 pb-7 sm:pb-10">
-        <div class="v2-eyebrow mb-4" pr-12>Company · Squads Ventures</div>
+        <div class="v2-eyebrow mb-4 pr-12">Company · Squads Ventures</div>
         <h2 class="font-display text-3xl sm:text-4xl font-medium uppercase tracking-tight text-white mb-8">
           Client E-E-A-T Development &amp; Internal Web Optimization
         </h2>
@@ -1568,7 +1572,7 @@
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
       <div class="pt-4 sm:pt-6 px-5 sm:px-10 pb-7 sm:pb-10">
-        <div class="v2-eyebrow mb-4" pr-12>Companies · Control Union &amp; Peterson Solutions</div>
+        <div class="v2-eyebrow mb-4 pr-12">Companies · Control Union &amp; Peterson Solutions</div>
         <h2 class="font-display text-3xl sm:text-4xl font-medium uppercase tracking-tight text-white mb-8">
           Full-Funnel Automation &amp; Performance Management
         </h2>
@@ -1609,7 +1613,7 @@
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
       <div class="pt-4 sm:pt-6 px-5 sm:px-10 pb-7 sm:pb-10">
-        <div class="flex flex-wrap items-center gap-2 mb-4" pr-12>
+        <div class="flex flex-wrap items-center gap-2 mb-4 pr-12">
           <div class="v2-eyebrow">Internal &amp; Client-Facing Solution</div>
           <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#F35B1A]/15 text-[#FF8C42] border border-[#F35B1A]/30">⚡ Built with Claude</span>
         </div>
@@ -1665,7 +1669,7 @@
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
       <div class="pt-4 sm:pt-6 px-5 sm:px-10 pb-7 sm:pb-10">
-        <div class="flex flex-wrap items-center gap-2 mb-4" pr-12>
+        <div class="flex flex-wrap items-center gap-2 mb-4 pr-12">
           <div class="v2-eyebrow">Sales Intelligence</div>
           <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#F35B1A]/15 text-[#FF8C42] border border-[#F35B1A]/30">⚡ Built with Gemini</span>
         </div>
@@ -1715,7 +1719,7 @@
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
       <div class="pt-4 sm:pt-6 px-5 sm:px-10 pb-7 sm:pb-10">
-        <div class="flex flex-wrap items-center gap-2 mb-4" pr-12>
+        <div class="flex flex-wrap items-center gap-2 mb-4 pr-12">
           <div class="v2-eyebrow">Interactive Estimator</div>
           <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#F35B1A]/15 text-[#FF8C42] border border-[#F35B1A]/30">⚡ Built with Gemini</span>
         </div>
@@ -1761,7 +1765,7 @@
 
   <!-- Lenis Smooth Momentum Scroll + V2 Scrubbed Motion Engine -->
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script defer src="/assets/js/v2.js?v=11"></script>
+  <script defer src="/assets/js/v2.js?v=12"></script>
 </body>
 
 </html>

@@ -22,7 +22,24 @@ if (isFineDesktop && typeof window.Lenis === 'function') {
   document.documentElement.classList.add('v2-touch-lite');
 }
 
-// Smooth Anchor Navigation (closes mobile drawer FIRST so iOS/iPadOS never blocks scroll)
+// Unified Smooth Scroll Helper (always wakes motion loop on desktop Lenis, respects sticky offset on mobile)
+function smoothScrollToEl(targetEl, offset = -88) {
+  if (!targetEl) return;
+  if (lenisInstance) {
+    lenisInstance.start();
+    lenisInstance.scrollTo(targetEl, {
+      offset,
+      duration: 1.15,
+    });
+    wakeMotionLoop();
+  } else {
+    const targetTop = Math.max(0, getUntransformedTop(targetEl) + offset);
+    window.scrollTo({ top: targetTop, behavior: 'smooth' });
+    wakeMotionLoop();
+  }
+}
+
+// Smooth Anchor Navigation (desktop Lenis wake + zero-race mobile drawer history unwind)
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener('click', (e) => {
     const targetId = anchor.getAttribute('href');
@@ -30,17 +47,27 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     const targetEl = document.querySelector(targetId);
     if (!targetEl) return;
     e.preventDefault();
-    if (anchor.closest('#v2MobileMenu')) {
-      closeMobileMenu();
+    const offset = targetId === '#hero' ? 0 : (isFineDesktop ? -88 : -76);
+
+    if (anchor.closest('#v2MobileMenu') && mobileMenuOpen) {
+      closeMobileMenuDom();
+      if (history.state && history.state.v2Overlay === 'mobile-menu') {
+        let scrolled = false;
+        const runScroll = () => {
+          if (scrolled) return;
+          scrolled = true;
+          setTimeout(() => {
+            requestAnimationFrame(() => smoothScrollToEl(targetEl, offset));
+          }, 35);
+        };
+        window.addEventListener('popstate', runScroll, { once: true });
+        history.back();
+        setTimeout(runScroll, 150);
+        return;
+      }
     }
-    if (lenisInstance) {
-      lenisInstance.scrollTo(targetEl, {
-        offset: targetId === '#hero' ? 0 : -88,
-        duration: 1.25,
-      });
-    } else {
-      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+
+    smoothScrollToEl(targetEl, offset);
   });
 });
 
@@ -273,6 +300,10 @@ let lastObservedScrollY = -1;
 function wakeMotionLoop() {
   if (motionRafId !== null) return;
   lastFrameTime = performance.now();
+  if (lenisInstance) {
+    // Prevent stale multi-second deltaTime jump on first Lenis frame after idle sleep
+    lenisInstance.time = 0;
+  }
   motionRafId = requestAnimationFrame(updateMotionFrame);
 }
 
@@ -293,7 +324,12 @@ function updateMotionFrame(time) {
   lastObservedScrollY = scrollY;
 
   const atPageBottom = scrollY + vh >= docHeight - 40;
-  let needsNextFrame = scrollChanged || Boolean(lenisInstance && lenisInstance.isScrolling);
+  const lenisActive = Boolean(
+    lenisInstance &&
+      (lenisInstance.isScrolling ||
+        Math.abs((lenisInstance.targetScroll || 0) - (lenisInstance.animatedScroll || 0)) > 0.5)
+  );
+  let needsNextFrame = scrollChanged || lenisActive;
 
   // Desktop-only scrubbed card directional motion & parallax (reads ONLY cached baseTop!)
   if (isFineDesktop) {
@@ -569,12 +605,23 @@ if (isFineDesktop && 'IntersectionObserver' in window) {
 }
 
 // 5. Mobile Menu & Modals Logic with Browser/Phone Back-Button Support (History API)
-const mobileMenuBtn = document.getElementById('v2MobileMenuBtn');
+const mobileMenuBtns = document.querySelectorAll('#v2MobileMenuBtn, #v2StickyMenuBtn');
 const mobileMenuClose = document.getElementById('v2MobileMenuClose');
 const mobileMenu = document.getElementById('v2MobileMenu');
 
 let activeModalId = null;
 let mobileMenuOpen = false;
+
+function openMobileMenu() {
+  if (!mobileMenu || mobileMenuOpen) return;
+  mobileMenuOpen = true;
+  mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+  document.body.style.overflow = 'hidden';
+  if (lenisInstance) lenisInstance.stop();
+  try {
+    history.pushState({ v2Overlay: 'mobile-menu' }, '', window.location.pathname + window.location.search);
+  } catch (_) {}
+}
 
 function closeMobileMenuDom() {
   if (!mobileMenu || !mobileMenuOpen) return;
@@ -592,18 +639,9 @@ function closeMobileMenu(fromPopState = false) {
   }
 }
 
-if (mobileMenuBtn && mobileMenu) {
-  mobileMenuBtn.addEventListener('click', () => {
-    if (mobileMenuOpen) return;
-    mobileMenuOpen = true;
-    mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
-    document.body.style.overflow = 'hidden';
-    if (lenisInstance) lenisInstance.stop();
-    try {
-      history.pushState({ v2Overlay: 'mobile-menu' }, '', window.location.pathname + window.location.search);
-    } catch (_) {}
-  });
-}
+mobileMenuBtns.forEach((btn) => {
+  btn.addEventListener('click', openMobileMenu);
+});
 
 if (mobileMenuClose) {
   mobileMenuClose.addEventListener('click', () => closeMobileMenu(false));
@@ -698,11 +736,7 @@ window.selectServiceAndScroll = function (serviceValue) {
   }
   const contact = document.getElementById('contact');
   if (contact) {
-    if (lenisInstance) {
-      lenisInstance.scrollTo(contact, { offset: -80, duration: 1.3 });
-    } else {
-      contact.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    smoothScrollToEl(contact, -80);
   }
 };
 
