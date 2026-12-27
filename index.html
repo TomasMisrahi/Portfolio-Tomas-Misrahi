@@ -239,7 +239,7 @@
 
   <!-- Static Pre-compiled Tailwind CSS (replaces 400KB render-blocking Play CDN JS compiler) -->
   <link rel="stylesheet" href="/assets/css/tailwind-v2.min.css?v=4" />
-  <link rel="stylesheet" href="/assets/css/v2.css?v=16" />
+  <link rel="stylesheet" href="/assets/css/v2.css?v=17" />
 </head>
 
 <body class="bg-[#090605] text-[#FAF8F5] antialiased selection:bg-[#F35B1A] selection:text-white">
@@ -1780,14 +1780,14 @@
     </div>
   </div>
 
-  <!-- Preserve exact reading position before first paint when switching ES <-> EN -->
+  <!-- Preserve exact reading position & smooth transition before first paint when switching ES <-> EN -->
   <script>
-    (function(){try{if(document.prerendering)return;var r=sessionStorage.getItem('v2LangScroll');if(!r)return;var d=JSON.parse(r);if(!d||Date.now()-d.ts>10000)return;if(d.scrollY<20&&!d.atBottom)return;if('scrollRestoration' in history)history.scrollRestoration='manual';var max=Math.max(0,document.documentElement.scrollHeight-(window.innerHeight||900));var y=d.atBottom?max:d.scrollY;if(!d.atBottom&&d.sectionId){var s=document.getElementById(d.sectionId);if(s){var t=0,c=s;while(c){t+=c.offsetTop;c=c.offsetParent;}y=Math.round(t+(d.sectionOffsetRatio||0)*Math.max(1,s.offsetHeight)-120);}}window.scrollTo(0,Math.max(0,Math.min(max,y)));}catch(_){}})();
+    (function(){try{if(document.prerendering)return;var r=sessionStorage.getItem('v2LangScroll');if(!r)return;var d=JSON.parse(r);if(!d||Date.now()-d.ts>10000)return;var h=document.documentElement;h.classList.add('v2-hero-settled');if(!('onpagereveal' in window))h.classList.add('v2-lang-entering');if(d.scrollY<20&&!d.atBottom)return;h.classList.add('v2-lang-snap');if('scrollRestoration' in history)history.scrollRestoration='manual';var max=Math.max(0,document.documentElement.scrollHeight-(window.innerHeight||900));var y=d.atBottom?max:d.scrollY;if(!d.atBottom&&d.sectionId){var s=document.getElementById(d.sectionId);if(s){var t=0,c=s;while(c){t+=c.offsetTop;c=c.offsetParent;}y=Math.round(t+(d.sectionOffsetRatio||0)*Math.max(1,s.offsetHeight)-120);}}y=Math.max(0,Math.min(max,y));window.scrollTo(0,y);if(y>520){var nav=document.getElementById('v2StickyNav');if(nav)nav.classList.remove('-translate-y-24','opacity-0','pointer-events-none');}if(y>400){var topBtn=document.getElementById('v2BackToTop');if(topBtn)topBtn.classList.remove('translate-y-20','opacity-0','pointer-events-none');}if(d.sectionId){var ls=document.querySelectorAll('.v2-section-link');for(var i=0;i<ls.length;i++)ls[i].classList.toggle('is-current',ls[i].getAttribute('href')==='#'+d.sectionId);}}catch(_){}})();
   </script>
 
   <!-- Lenis Smooth Momentum Scroll + V2 Scrubbed Motion Engine -->
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script defer src="/assets/js/v2.js?v=13"></script>
+  <script defer src="/assets/js/v2.js?v=14"></script>
 </body>
 
 </html>

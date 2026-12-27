@@ -664,8 +664,26 @@ function saveLangScrollPosition() {
   } catch (_) {}
 }
 
+const supportsCrossDocVT = 'onpagereveal' in window;
+
 document.querySelectorAll('a[hreflang]').forEach((langLink) => {
-  langLink.addEventListener('click', saveLangScrollPosition);
+  langLink.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    saveLangScrollPosition();
+    if (!supportsCrossDocVT) {
+      e.preventDefault();
+      document.documentElement.classList.add('v2-lang-leaving');
+      setTimeout(() => {
+        window.location.href = langLink.href;
+      }, 170);
+    }
+  });
+});
+
+window.addEventListener('pageshow', () => {
+  document.documentElement.classList.remove('v2-lang-leaving', 'v2-lang-entering', 'v2-lang-snap');
 });
 
 function computeTargetYFromLangData(data) {
@@ -708,15 +726,42 @@ function restoreLangScrollPosition() {
     return;
   }
 
-  if (!data || Date.now() - data.ts > 10000) return;
+  if (!data || Date.now() - data.ts > 10000) {
+    document.documentElement.classList.remove('v2-lang-entering', 'v2-lang-snap');
+    return;
+  }
+
+  document.documentElement.classList.add('v2-hero-settled');
+
   if (data.scrollY < 20 && !data.atBottom) {
     if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    document.documentElement.classList.remove('v2-lang-snap');
+    if (document.documentElement.classList.contains('v2-lang-entering')) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.documentElement.classList.remove('v2-lang-entering');
+        });
+      });
+    }
     return;
   }
 
   measureLayout();
   const initialTargetY = computeTargetYFromLangData(data);
   applyLangScrollTarget(initialTargetY, data.sectionId);
+
+  requestAnimationFrame(() => {
+    document.documentElement.classList.remove('v2-lang-snap');
+    if (document.documentElement.classList.contains('v2-lang-entering')) {
+      requestAnimationFrame(() => {
+        document.documentElement.classList.remove('v2-lang-entering');
+      });
+    }
+  });
+
+  setTimeout(() => {
+    document.documentElement.classList.remove('v2-lang-entering', 'v2-lang-snap', 'v2-lang-leaving');
+  }, 500);
 
   let userMoved = false;
   const markMoved = () => {

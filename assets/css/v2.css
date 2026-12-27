@@ -545,3 +545,81 @@ html.v2-touch-lite [data-motion].is-revealed {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-orange);
 }
+
+/* Smooth Cross-Document Language Transition (Native View Transitions + Graceful Fallback) */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(root) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root) {
+  animation: v2LangCrossFadeOut 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: v2LangCrossFadeIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes v2LangCrossFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes v2LangCrossFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Prevent hero re-entrance flash & mid-page card pop-in during language crossfade */
+html.v2-hero-settled .v2-hero-enter {
+  opacity: 1 !important;
+  animation: none !important;
+  transform: none !important;
+}
+
+html.v2-lang-snap [data-motion] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Graceful fade fallback for browsers without Cross-Document View Transitions */
+html {
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.v2-lang-leaving {
+  opacity: 0;
+  transition: opacity 170ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.v2-lang-entering {
+  opacity: 0;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+  }
+  html,
+  html.v2-lang-leaving,
+  html.v2-lang-entering {
+    transition: none !important;
+    opacity: 1 !important;
+  }
+}
