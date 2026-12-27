@@ -246,21 +246,23 @@ function clamp01(v) {
 }
 
 // Lightweight Touch / Tablet / Mobile Card Reveals (IntersectionObserver + Fail-Safe)
-if (!isFineDesktop) {
-  const revealAllVisibleOrAbove = () => {
-    const cutoff = window.scrollY + (window.innerHeight || 900) + 140;
-    for (let i = 0; i < motionItems.length; i++) {
-      const item = motionItems[i];
-      if (!item.settled) {
-        const rect = item.el.getBoundingClientRect();
-        if (rect.top <= (window.innerHeight || 900) + 140 || item.baseTop <= cutoff) {
-          item.el.classList.add('is-revealed');
-          item.settled = true;
-        }
+function revealTouchVisibleOrAbove() {
+  if (isFineDesktop) return;
+  const winH = window.innerHeight || 900;
+  const cutoff = window.scrollY + winH + 140;
+  for (let i = 0; i < motionItems.length; i++) {
+    const item = motionItems[i];
+    if (!item.settled) {
+      const rect = item.el.getBoundingClientRect();
+      if (rect.top <= winH + 140 || item.baseTop <= cutoff) {
+        item.el.classList.add('is-revealed');
+        item.settled = true;
       }
     }
-  };
+  }
+}
 
+if (!isFineDesktop) {
   if ('IntersectionObserver' in window) {
     const revealObs = new IntersectionObserver(
       (entries) => {
@@ -284,12 +286,63 @@ if (!isFineDesktop) {
     'scroll',
     () => {
       if (touchScrollTimer) clearTimeout(touchScrollTimer);
-      touchScrollTimer = setTimeout(revealAllVisibleOrAbove, 140);
+      touchScrollTimer = setTimeout(revealTouchVisibleOrAbove, 140);
     },
     { passive: true }
   );
-  window.addEventListener('load', revealAllVisibleOrAbove);
-  setTimeout(revealAllVisibleOrAbove, 350);
+  window.addEventListener('load', revealTouchVisibleOrAbove);
+  setTimeout(revealTouchVisibleOrAbove, 350);
+}
+
+function snapMotionToScroll(targetY) {
+  const atPageBottom = targetY + vh >= docHeight - 40;
+  if (isFineDesktop) {
+    for (let i = 0; i < motionItems.length; i++) {
+      const item = motionItems[i];
+      const viewportTop = item.baseTop - targetY;
+      const startY = vh * (1.06 + item.stagger * 0.14);
+      const endY = vh * (0.70 - item.stagger * 0.14);
+      const rawProgress =
+        atPageBottom && viewportTop < vh * 1.15
+          ? 1
+          : clamp01((startY - viewportTop) / Math.max(150, startY - endY));
+      const target = easeOutQuart(rawProgress);
+      item.current = target;
+      if (target >= 0.992) {
+        item.el.style.transform = '';
+        item.el.style.opacity = '1';
+        item.settled = true;
+      } else if (viewportTop <= vh * 1.45) {
+        const inv = 1 - target;
+        const tx = item.preset.x * inv;
+        const ty = item.preset.y * inv;
+        const rot = item.preset.rot * inv;
+        const sc = item.preset.scale + (1 - item.preset.scale) * target;
+        const op = 0.18 + 0.82 * clamp01(target * 1.3);
+        item.el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+        item.el.style.opacity = op.toFixed(3);
+        item.settled = false;
+      }
+    }
+  } else {
+    revealTouchVisibleOrAbove();
+  }
+
+  if (timelineTrackEl && timelineBeamEl) {
+    const maxScroll = Math.max(1, docHeight - vh);
+    const sStart = cachedTrackTop - vh * 0.65;
+    const sHandoff = Math.min(maxScroll - 160, cachedContactTop - vh * 0.62);
+    spineProgressCurrent = atPageBottom
+      ? 1
+      : clamp01((targetY - sStart) / Math.max(120, sHandoff - sStart));
+    const rawBorder = atPageBottom
+      ? 1
+      : clamp01((targetY - sHandoff) / Math.max(120, maxScroll - sHandoff));
+    borderProgressCurrent = spineProgressCurrent >= 0.96 || atPageBottom ? rawBorder : 0;
+  }
+
+  lastObservedScrollY = targetY;
+  wakeMotionLoop();
 }
 
 // On-Demand Animation Loop (runs ONLY when scrolling/animating; 0% idle CPU!)
@@ -520,51 +573,183 @@ const backToTopBtn = document.getElementById('v2BackToTop');
 let stickyVisible = false;
 let topBtnVisible = false;
 
+function syncScrollBars(y) {
+  if (stickyBar) {
+    const showSticky = y > 520;
+    if (showSticky !== stickyVisible) {
+      stickyVisible = showSticky;
+      stickyBar.classList.toggle('-translate-y-24', !showSticky);
+      stickyBar.classList.toggle('opacity-0', !showSticky);
+      stickyBar.classList.toggle('pointer-events-none', !showSticky);
+    }
+  }
+  if (backToTopBtn) {
+    const showTop = y > 400;
+    if (showTop !== topBtnVisible) {
+      topBtnVisible = showTop;
+      backToTopBtn.classList.toggle('translate-y-20', !showTop);
+      backToTopBtn.classList.toggle('opacity-0', !showTop);
+      backToTopBtn.classList.toggle('pointer-events-none', !showTop);
+    }
+  }
+}
+
 window.addEventListener(
   'scroll',
   () => {
-    const y = window.scrollY;
-    if (stickyBar) {
-      const showSticky = y > 520;
-      if (showSticky !== stickyVisible) {
-        stickyVisible = showSticky;
-        stickyBar.classList.toggle('-translate-y-24', !showSticky);
-        stickyBar.classList.toggle('opacity-0', !showSticky);
-        stickyBar.classList.toggle('pointer-events-none', !showSticky);
-      }
-    }
-    if (backToTopBtn) {
-      const showTop = y > 400;
-      if (showTop !== topBtnVisible) {
-        topBtnVisible = showTop;
-        backToTopBtn.classList.toggle('translate-y-20', !showTop);
-        backToTopBtn.classList.toggle('opacity-0', !showTop);
-        backToTopBtn.classList.toggle('pointer-events-none', !showTop);
-      }
-    }
+    syncScrollBars(window.scrollY);
   },
   { passive: true }
 );
+syncScrollBars(window.scrollY);
 
 // Active Section Highlight for Sticky Nav Pills
 const navLinks = document.querySelectorAll('.v2-section-link');
 const sections = document.querySelectorAll('section[id]');
+
+function setActiveSectionLink(id) {
+  if (!navLinks.length) return;
+  navLinks.forEach((link) => {
+    link.classList.toggle('is-current', link.getAttribute('href') === `#${id}`);
+  });
+}
 
 if ('IntersectionObserver' in window && navLinks.length && sections.length) {
   const sectionObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          const id = entry.target.getAttribute('id');
-          navLinks.forEach((link) => {
-            link.classList.toggle('is-current', link.getAttribute('href') === `#${id}`);
-          });
+          setActiveSectionLink(entry.target.getAttribute('id'));
         }
       });
     },
     { rootMargin: '-35% 0px -55% 0px' }
   );
   sections.forEach((sec) => sectionObserver.observe(sec));
+}
+
+// 3B. Seamless Scroll Position Preservation across ES <-> EN Language Switch
+const LANG_SCROLL_KEY = 'v2LangScroll';
+
+function saveLangScrollPosition() {
+  try {
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const curVh = window.innerHeight || 900;
+    const curDocH = document.documentElement.scrollHeight || 1;
+    const atBottom = scrollY > 100 && scrollY + curVh >= curDocH - 36;
+    const anchorY = scrollY + 120;
+    let sectionId = 'hero';
+    let sectionOffsetRatio = 0;
+
+    for (let i = 0; i < sections.length; i++) {
+      const sec = sections[i];
+      const top = getUntransformedTop(sec);
+      if (top <= anchorY) {
+        sectionId = sec.id;
+        const h = Math.max(1, sec.offsetHeight);
+        sectionOffsetRatio = clamp01((anchorY - top) / h);
+      }
+    }
+
+    sessionStorage.setItem(
+      LANG_SCROLL_KEY,
+      JSON.stringify({
+        sectionId,
+        sectionOffsetRatio,
+        scrollY,
+        atBottom,
+        ts: Date.now(),
+      })
+    );
+  } catch (_) {}
+}
+
+document.querySelectorAll('a[hreflang]').forEach((langLink) => {
+  langLink.addEventListener('click', saveLangScrollPosition);
+});
+
+function computeTargetYFromLangData(data) {
+  const curVh = window.innerHeight || 900;
+  const curDocH = document.documentElement.scrollHeight;
+  const maxScroll = Math.max(0, curDocH - curVh);
+  let targetY = data.atBottom ? maxScroll : (data.scrollY || 0);
+  if (!data.atBottom && data.sectionId) {
+    const targetSec = document.getElementById(data.sectionId);
+    if (targetSec) {
+      const secTop = getUntransformedTop(targetSec);
+      const secH = Math.max(1, targetSec.offsetHeight);
+      targetY = Math.round(secTop + (data.sectionOffsetRatio || 0) * secH - 120);
+    }
+  }
+  return Math.max(0, Math.min(maxScroll, targetY));
+}
+
+function applyLangScrollTarget(targetY, sectionId) {
+  window.scrollTo(0, targetY);
+  if (lenisInstance) {
+    lenisInstance.scrollTo(targetY, { immediate: true, force: true });
+  }
+  syncScrollBars(targetY);
+  if (sectionId) {
+    setActiveSectionLink(sectionId);
+  }
+  snapMotionToScroll(targetY);
+}
+
+function restoreLangScrollPosition() {
+  if (document.prerendering) return;
+  let data = null;
+  try {
+    const raw = sessionStorage.getItem(LANG_SCROLL_KEY);
+    if (!raw) return;
+    sessionStorage.removeItem(LANG_SCROLL_KEY);
+    data = JSON.parse(raw);
+  } catch (_) {
+    return;
+  }
+
+  if (!data || Date.now() - data.ts > 10000) return;
+  if (data.scrollY < 20 && !data.atBottom) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    return;
+  }
+
+  measureLayout();
+  const initialTargetY = computeTargetYFromLangData(data);
+  applyLangScrollTarget(initialTargetY, data.sectionId);
+
+  let userMoved = false;
+  const markMoved = () => {
+    userMoved = true;
+  };
+  window.addEventListener('wheel', markMoved, { passive: true, once: true });
+  window.addEventListener('touchstart', markMoved, { passive: true, once: true });
+  window.addEventListener('keydown', markMoved, { passive: true, once: true });
+
+  const refineAfterFonts = () => {
+    if (!userMoved) {
+      measureLayout();
+      const refinedY = computeTargetYFromLangData(data);
+      if (Math.abs(refinedY - window.scrollY) > 16) {
+        applyLangScrollTarget(refinedY, data.sectionId);
+      }
+    }
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'auto';
+    }
+  };
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => setTimeout(refineAfterFonts, 40));
+  } else {
+    setTimeout(refineAfterFonts, 120);
+  }
+}
+
+if (document.prerendering) {
+  document.addEventListener('prerenderingchange', restoreLangScrollPosition, { once: true });
+} else {
+  restoreLangScrollPosition();
 }
 
 // 4. Smart Lazy Video Streaming (0 KB on initial load; desktop auto-streams in view; tablets/mobile keep crisp poster until modal tap)

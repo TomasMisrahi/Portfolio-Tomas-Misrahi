@@ -251,10 +251,6 @@
   <div id="v2StickyNav"
     class="v2-sticky-header fixed top-4 left-0 right-0 z-50 px-4 flex justify-center -translate-y-24 opacity-0 pointer-events-none">
     <div class="v2-nav-pill rounded-full px-2.5 py-2 flex items-center gap-2 md:gap-3 shadow-2xl shadow-black/70 max-w-full">
-      <button id="v2StickyMenuBtn" type="button" aria-label="Abrir menú"
-        class="lg:hidden w-8 h-8 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center text-white shrink-0">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>
-      </button>
       <div class="hidden lg:flex items-center gap-1">
         <a href="#hero" class="v2-section-link is-current px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Inicio</a>
         <a href="#about" class="v2-section-link px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Metodología</a>
@@ -274,6 +270,10 @@
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </span>
       </a>
+      <button id="v2StickyMenuBtn" type="button" aria-label="Abrir menú"
+        class="lg:hidden w-8 h-8 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center text-white shrink-0">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>
+      </button>
     </div>
   </div>
 
@@ -1780,9 +1780,14 @@
     </div>
   </div>
 
+  <!-- Preserve exact reading position before first paint when switching ES <-> EN -->
+  <script>
+    (function(){try{if(document.prerendering)return;var r=sessionStorage.getItem('v2LangScroll');if(!r)return;var d=JSON.parse(r);if(!d||Date.now()-d.ts>10000)return;if(d.scrollY<20&&!d.atBottom)return;if('scrollRestoration' in history)history.scrollRestoration='manual';var max=Math.max(0,document.documentElement.scrollHeight-(window.innerHeight||900));var y=d.atBottom?max:d.scrollY;if(!d.atBottom&&d.sectionId){var s=document.getElementById(d.sectionId);if(s){var t=0,c=s;while(c){t+=c.offsetTop;c=c.offsetParent;}y=Math.round(t+(d.sectionOffsetRatio||0)*Math.max(1,s.offsetHeight)-120);}}window.scrollTo(0,Math.max(0,Math.min(max,y)));}catch(_){}})();
+  </script>
+
   <!-- Lenis Smooth Momentum Scroll + V2 Scrubbed Motion Engine -->
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script defer src="/assets/js/v2.js?v=12"></script>
+  <script defer src="/assets/js/v2.js?v=13"></script>
 </body>
 
 </html>
