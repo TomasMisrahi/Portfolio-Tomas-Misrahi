@@ -449,13 +449,84 @@ section {
 
 html.v2-touch-lite [data-motion] {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 34px, 0) scale(0.96);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+html.v2-touch-lite [data-motion="from-left"],
+html.v2-touch-lite [data-motion="from-bottom-left"] {
+  transform: translate3d(-44px, 16px, 0) scale(0.96);
+}
+
+html.v2-touch-lite [data-motion="from-left-deep"] {
+  transform: translate3d(-58px, 18px, 0) scale(0.95);
+}
+
+html.v2-touch-lite [data-motion="from-right"],
+html.v2-touch-lite [data-motion="from-bottom-right"] {
+  transform: translate3d(44px, 16px, 0) scale(0.96);
+}
+
+html.v2-touch-lite [data-motion="from-right-deep"] {
+  transform: translate3d(58px, 18px, 0) scale(0.95);
+}
+
+html.v2-touch-lite [data-motion="scale-up"] {
+  transform: translate3d(0, 28px, 0) scale(0.93);
 }
 
 html.v2-touch-lite [data-motion].is-revealed {
   opacity: 1;
-  transform: none;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+
+/* Mobile-only Horizontal Snap Carousels (AI Solutions & Case Studies; desktop grid untouched) */
+@media (max-width: 767px) {
+  .v2-mobile-carousel {
+    display: flex !important;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.875rem;
+    margin-left: -1rem;
+    margin-right: -1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .v2-mobile-carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .v2-mobile-carousel > [data-motion] {
+    flex: 0 0 86%;
+    width: 86%;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}
+
+.v2-carousel-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.25);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease;
+}
+
+.v2-carousel-dot.is-active {
+  width: 24px;
+  background-color: var(--accent-orange);
 }
 
 /* Disable heavy SVG Gaussian blur paths on mobile/tablet while preserving sharp dual border */
