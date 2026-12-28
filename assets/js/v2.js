@@ -308,6 +308,8 @@ if (!isFineDesktop) {
 }
 
 // 2B. Mobile-Only Infinite Centered Snap Carousels (starts on center Card 2 with Card 1 left & Card 3 right)
+let lazyVideoObs = null;
+
 (function initMobileInfiniteCarousels() {
   const tracks = Array.from(document.querySelectorAll('[data-carousel-track]'));
   if (!tracks.length) return;
@@ -388,18 +390,21 @@ if (!isFineDesktop) {
       cloneBefore.setAttribute('data-carousel-clone', '1');
       cloneBefore.setAttribute('aria-hidden', 'true');
       cloneBefore.classList.add('is-revealed');
+      cloneBefore.querySelectorAll('video.v2-lazy-video').forEach((v) => delete v.dataset.v2Obs);
       beforeFrag.appendChild(cloneBefore);
 
       const cloneAfter = node.cloneNode(true);
       cloneAfter.setAttribute('data-carousel-clone', '1');
       cloneAfter.setAttribute('aria-hidden', 'true');
       cloneAfter.classList.add('is-revealed');
+      cloneAfter.querySelectorAll('video.v2-lazy-video').forEach((v) => delete v.dataset.v2Obs);
       afterFrag.appendChild(cloneAfter);
     });
 
     track.insertBefore(beforeFrag, track.firstChild);
     track.appendChild(afterFrag);
     st.mounted = true;
+    observeLazyVideos(track);
 
     // Position silently on the middle card of the center set (index = count + 1 for 3 cards)
     const middleIndex = count + Math.floor(count / 2);
@@ -1037,9 +1042,23 @@ if (document.prerendering) {
   restoreLangScrollPosition();
 }
 
-// 4. Smart Lazy Video Streaming (0 KB on initial load; desktop auto-streams in view; tablets/mobile keep crisp poster until modal tap)
+// 4. Smart Lazy Video Streaming (0 KB on initial load; auto-plays visible cards on both Desktop & Mobile, pausing offscreen ones)
+const pendingAutoplayVideos = new Set();
+
+function ensureSilentInline(video) {
+  if (!video) return;
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.setAttribute('muted', '');
+  video.setAttribute('playsinline', '');
+  video.setAttribute('webkit-playsinline', '');
+}
+
 function hydrateVideo(video) {
-  if (!video || video.dataset.hydrated === '1') return;
+  if (!video) return;
+  ensureSilentInline(video);
+  if (video.dataset.hydrated === '1') return;
   const sources = video.querySelectorAll('source[data-src]');
   let updated = false;
   sources.forEach((srcEl) => {
@@ -1053,26 +1072,65 @@ function hydrateVideo(video) {
   }
 }
 
-if (isFineDesktop && 'IntersectionObserver' in window) {
-  const cardVideos = document.querySelectorAll('video.v2-lazy-video');
-  if (cardVideos.length) {
-    const videoObs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const video = entry.target;
-          if (entry.isIntersecting) {
-            hydrateVideo(video);
-            video.play().catch(() => {});
-          } else if (video.dataset.hydrated === '1' && !video.paused) {
-            video.pause();
-          }
-        });
-      },
-      { rootMargin: '220px 0px', threshold: 0.05 }
-    );
-    cardVideos.forEach((v) => videoObs.observe(v));
+function tryPlayVideo(video) {
+  if (!video) return;
+  ensureSilentInline(video);
+  const p = video.play();
+  if (p && typeof p.catch === 'function') {
+    p.catch(() => {
+      pendingAutoplayVideos.add(video);
+    });
   }
 }
+
+function resumePendingVideos() {
+  if (!pendingAutoplayVideos.size) return;
+  pendingAutoplayVideos.forEach((video) => {
+    if (document.body.contains(video)) {
+      ensureSilentInline(video);
+      video.play().then(() => pendingAutoplayVideos.delete(video)).catch(() => {});
+    } else {
+      pendingAutoplayVideos.delete(video);
+    }
+  });
+}
+
+window.addEventListener('touchstart', resumePendingVideos, { passive: true });
+window.addEventListener('pointerdown', resumePendingVideos, { passive: true });
+
+if ('IntersectionObserver' in window) {
+  lazyVideoObs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target;
+        if (entry.isIntersecting) {
+          hydrateVideo(video);
+          tryPlayVideo(video);
+        } else {
+          pendingAutoplayVideos.delete(video);
+          if (video.dataset.hydrated === '1' && !video.paused) {
+            video.pause();
+          }
+        }
+      });
+    },
+    isFineDesktop
+      ? { rootMargin: '220px 0px', threshold: 0.05 }
+      : { rootMargin: '40px 0px', threshold: 0.35 }
+  );
+}
+
+function observeLazyVideos(scopeEl = document) {
+  if (!lazyVideoObs || !scopeEl) return;
+  scopeEl.querySelectorAll('video.v2-lazy-video').forEach((v) => {
+    ensureSilentInline(v);
+    if (v.dataset.v2Obs === '1') return;
+    v.dataset.v2Obs = '1';
+    lazyVideoObs.observe(v);
+  });
+}
+
+observeLazyVideos(document);
 
 // 5. Mobile Menu & Modals Logic with Browser/Phone Back-Button Support (History API)
 const mobileMenuBtns = document.querySelectorAll('#v2MobileMenuBtn, #v2StickyMenuBtn');
