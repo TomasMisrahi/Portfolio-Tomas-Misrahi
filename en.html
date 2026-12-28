@@ -239,7 +239,7 @@
 
   <!-- Static Pre-compiled Tailwind CSS (replaces 400KB render-blocking Play CDN JS compiler) -->
   <link rel="stylesheet" href="/assets/css/tailwind-v2.min.css?v=6" />
-  <link rel="stylesheet" href="/assets/css/v2.css?v=18" />
+  <link rel="stylesheet" href="/assets/css/v2.css?v=19" />
 </head>
 
 <body class="bg-[#090605] text-[#FAF8F5] antialiased selection:bg-[#F35B1A] selection:text-white">
@@ -901,61 +901,10 @@
         </div>
       </div>
 
-      <div data-carousel-root>
       <div data-carousel-track class="v2-mobile-carousel grid md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
 
-        <!-- AI Tool 1 -->
-        <div data-motion="from-left-deep" data-motion-stagger="0">
-          <article class="v2-card-dark v2-hover-lift rounded-[26px] p-5 sm:p-6 flex flex-col justify-between h-full group">
-          <div>
-            <button type="button" onclick="openModal('modal-tool-1')" aria-label="Expand full demo of Centralized Reporting Platform"
-              class="relative block w-full aspect-video rounded-2xl overflow-hidden bg-[#120C09] border border-white/10 group-hover:border-[#F35B1A]/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F35B1A]/70 transition-all mb-5 text-left">
-              <video class="v2-lazy-video w-full h-full object-cover opacity-45 group-hover:opacity-60 brightness-[0.82] contrast-[1.12] mix-blend-luminosity group-hover:scale-[1.03] transition-all duration-700 pointer-events-none" loop muted playsinline preload="none" poster="/assets/img/poster-reportes.jpg">
-                <source data-src="/assets/video/reportes-marcomms.mp4" type="video/mp4" />
-                Your browser does not support video playback.
-              </video>
-              <div class="absolute inset-0 bg-gradient-to-t from-[#090605]/90 via-[#120B08]/45 to-[#F35B1A]/15 pointer-events-none"></div>
-              <div class="absolute inset-0 shadow-[inset_0_0_38px_rgba(9,6,5,0.65)] pointer-events-none"></div>
-              <span class="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#090605]/75 backdrop-blur-md border border-white/15 text-[10px] font-medium uppercase tracking-wider text-white/85 group-hover:border-[#F35B1A]/60 group-hover:text-white transition-all pointer-events-none">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#F35B1A]"></span>
-                Expand demo
-              </span>
-            </button>
-
-            <div class="flex flex-wrap items-center gap-2 mb-3">
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#F35B1A]/15 text-[#FF8C42] border border-[#F35B1A]/30">
-                ⚡ Claude · Full-Stack
-              </span>
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-medium uppercase tracking-wider bg-white/5 text-white/70 border border-white/10">
-                Internal &amp; Client-Facing
-              </span>
-            </div>
-
-            <h3 class="text-xl sm:text-2xl font-medium text-white tracking-tight mb-2.5">
-              Centralized Reporting Platform
-            </h3>
-            <p class="text-xs sm:text-[13px] text-[#9F958E] leading-relaxed mb-5">
-              Full-stack web dashboard unifying metrics across 5 marketing pillars under one consistent visual identity with dynamic filtering and dual exports.
-            </p>
-
-            <ul class="hidden sm:block space-y-2 text-xs text-white/80 mb-6">
-              <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>5 Pillars:</strong> Social Media, Paid Media, Email, Webinars, and Website.</span></li>
-              <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>Dual Exports:</strong> Clean executive client reports vs. operational team views.</span></li>
-              <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>Stack:</strong> React 18, Supabase, Recharts, GitHub, and Vercel.</span></li>
-            </ul>
-          </div>
-
-          <button type="button" onclick="openModal('modal-tool-1')" class="v2-pill-btn v2-btn-glass w-full">
-            <span>View details &amp; architecture</span>
-            <span class="v2-arrow-circle">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
-            </span>
-          </button>
-          </article>
-        </div>
-
         <!-- AI Tool 2 -->
-        <div data-motion="from-bottom" data-motion-stagger="0.14">
+        <div data-motion="from-left-deep" data-motion-stagger="0">
           <article class="v2-card-dark v2-hover-lift rounded-[26px] p-5 sm:p-6 flex flex-col justify-between h-full group">
           <div>
             <button type="button" onclick="openModal('modal-tool-2')" aria-label="Expand full demo of Interactive B2B Database Delivery"
@@ -996,6 +945,56 @@
           </div>
 
           <button type="button" onclick="openModal('modal-tool-2')" class="v2-pill-btn v2-btn-glass w-full">
+            <span>View details &amp; architecture</span>
+            <span class="v2-arrow-circle">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </span>
+          </button>
+          </article>
+        </div>
+
+        <!-- AI Tool 1 -->
+        <div data-motion="from-bottom" data-motion-stagger="0.14">
+          <article class="v2-card-dark v2-hover-lift rounded-[26px] p-5 sm:p-6 flex flex-col justify-between h-full group">
+          <div>
+            <button type="button" onclick="openModal('modal-tool-1')" aria-label="Expand full demo of Centralized Reporting Platform"
+              class="relative block w-full aspect-video rounded-2xl overflow-hidden bg-[#120C09] border border-white/10 group-hover:border-[#F35B1A]/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F35B1A]/70 transition-all mb-5 text-left">
+              <video class="v2-lazy-video w-full h-full object-cover opacity-45 group-hover:opacity-60 brightness-[0.82] contrast-[1.12] mix-blend-luminosity group-hover:scale-[1.03] transition-all duration-700 pointer-events-none" loop muted playsinline preload="none" poster="/assets/img/poster-reportes.jpg">
+                <source data-src="/assets/video/reportes-marcomms.mp4" type="video/mp4" />
+                Your browser does not support video playback.
+              </video>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090605]/90 via-[#120B08]/45 to-[#F35B1A]/15 pointer-events-none"></div>
+              <div class="absolute inset-0 shadow-[inset_0_0_38px_rgba(9,6,5,0.65)] pointer-events-none"></div>
+              <span class="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#090605]/75 backdrop-blur-md border border-white/15 text-[10px] font-medium uppercase tracking-wider text-white/85 group-hover:border-[#F35B1A]/60 group-hover:text-white transition-all pointer-events-none">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#F35B1A]"></span>
+                Expand demo
+              </span>
+            </button>
+
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#F35B1A]/15 text-[#FF8C42] border border-[#F35B1A]/30">
+                ⚡ Claude · Full-Stack
+              </span>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-medium uppercase tracking-wider bg-white/5 text-white/70 border border-white/10">
+                Internal &amp; Client-Facing
+              </span>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-medium text-white tracking-tight mb-2.5">
+              Centralized Reporting Platform
+            </h3>
+            <p class="text-xs sm:text-[13px] text-[#9F958E] leading-relaxed mb-5">
+              Full-stack web dashboard unifying metrics across 5 marketing pillars under one consistent visual identity with dynamic filtering and dual exports.
+            </p>
+
+            <ul class="hidden sm:block space-y-2 text-xs text-white/80 mb-6">
+              <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>5 Pillars:</strong> Social Media, Paid Media, Email, Webinars, and Website.</span></li>
+              <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>Dual Exports:</strong> Clean executive client reports vs. operational team views.</span></li>
+              <li class="flex items-start gap-2"><span class="text-[#F35B1A] mt-0.5">●</span><span><strong>Stack:</strong> React 18, Supabase, Recharts, GitHub, and Vercel.</span></li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openModal('modal-tool-1')" class="v2-pill-btn v2-btn-glass w-full">
             <span>View details &amp; architecture</span>
             <span class="v2-arrow-circle">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
@@ -1055,26 +1054,6 @@
         </div>
 
       </div>
-      <!-- Mobile Slider Controls (AI Solutions) -->
-      <div class="md:hidden flex items-center justify-center gap-4 mt-5 pt-1">
-        <button type="button" data-carousel-prev aria-label="Previous AI solution"
-          class="w-9 h-9 rounded-full v2-glass flex items-center justify-center text-white/90 active:scale-95 hover:border-[#F35B1A] transition-all shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <div class="flex items-center gap-2.5">
-          <div class="flex items-center gap-1.5" role="tablist" aria-label="AI Solutions">
-            <button type="button" data-carousel-dot aria-label="View AI tool 1" class="v2-carousel-dot is-active"></button>
-            <button type="button" data-carousel-dot aria-label="View AI tool 2" class="v2-carousel-dot"></button>
-            <button type="button" data-carousel-dot aria-label="View AI tool 3" class="v2-carousel-dot"></button>
-          </div>
-          <span data-carousel-counter class="text-[11px] font-medium tracking-[0.14em] text-white/55 tabular-nums">01 / 03</span>
-        </div>
-        <button type="button" data-carousel-next aria-label="Next AI solution"
-          class="w-9 h-9 rounded-full v2-glass flex items-center justify-center text-white/90 active:scale-95 hover:border-[#F35B1A] transition-all shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-      </div>
-      </div>
     </div>
   </section>
 
@@ -1100,7 +1079,6 @@
         </div>
       </div>
 
-      <div data-carousel-root>
       <div data-carousel-track class="v2-mobile-carousel grid md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
 
         <!-- Case 1: J&J Group -->
@@ -1132,37 +1110,8 @@
           </article>
         </div>
 
-        <!-- Case 2: Squads Ventures -->
-        <div data-motion="from-bottom" data-motion-stagger="0.14">
-          <article class="group v2-hover-lift relative rounded-[26px] overflow-hidden border border-white/10 hover:border-[#F35B1A]/50 transition-all min-h-[300px] sm:min-h-[340px] lg:min-h-[390px] h-full flex flex-col justify-between p-7 bg-[#120C09]">
-            <img alt="Web optimization and speed — Squads Ventures" src="https://images.unsplash.com/photo-1797185854677-31abbb0318df?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1797185854677-31abbb0318df?auto=format&amp;fit=crop&amp;w=520&amp;q=72 520w, https://images.unsplash.com/photo-1797185854677-31abbb0318df?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w" sizes="(max-width: 768px) 95vw, (max-width: 1024px) 48vw, 32vw" loading="lazy" decoding="async"
-              class="absolute inset-0 w-full h-full object-cover object-center opacity-45 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#090605] via-[#090605]/75 to-[#090605]/20"></div>
-
-            <div class="relative z-10 flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F35B1A]">Squads Ventures</span>
-              <span class="px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-[11px] font-semibold text-white whitespace-nowrap">+40% Web Speed</span>
-            </div>
-
-            <div class="relative z-10 mt-auto">
-              <h3 class="text-2xl font-medium text-white leading-tight tracking-tight mb-3">
-                E-E-A-T Authority &amp; Internal Web Optimization
-              </h3>
-              <p class="text-xs text-[#A89E96] leading-relaxed mb-6">
-                +30 biographical landing pages across multiple CMS platforms, WPO across 5 websites (5s to 3s), and 2FA hardening.
-              </p>
-              <button type="button" onclick="openModal('modal-case-2')" class="v2-pill-btn v2-btn-cream">
-                <span>View case</span>
-                <span class="v2-arrow-circle">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                </span>
-              </button>
-            </div>
-          </article>
-        </div>
-
         <!-- Case 3: Control Union & Peterson Solutions -->
-        <div class="md:col-span-2 lg:col-span-1" data-motion="from-right-deep" data-motion-stagger="0.24">
+        <div data-motion="from-bottom" data-motion-stagger="0.14">
           <article class="group v2-hover-lift relative rounded-[26px] overflow-hidden border border-[#F35B1A]/40 hover:border-[#F35B1A] transition-all min-h-[300px] sm:min-h-[340px] lg:min-h-[390px] h-full flex flex-col justify-between p-7 bg-[#160C07]">
             <img alt="Full-Funnel Automation &amp; Performance — Control Union &amp; Peterson Solutions" src="https://images.unsplash.com/photo-1749680287741-243118ed6b2c?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1749680287741-243118ed6b2c?auto=format&amp;fit=crop&amp;w=520&amp;q=72 520w, https://images.unsplash.com/photo-1749680287741-243118ed6b2c?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w" sizes="(max-width: 768px) 95vw, (max-width: 1024px) 48vw, 32vw" loading="lazy" decoding="async"
               class="absolute inset-0 w-full h-full object-cover object-center opacity-70 group-hover:opacity-85 group-hover:scale-105 transition-all duration-700" />
@@ -1190,26 +1139,35 @@
           </article>
         </div>
 
-      </div>
-      <!-- Mobile Slider Controls (Case Studies) -->
-      <div class="md:hidden flex items-center justify-center gap-4 mt-5 pt-1">
-        <button type="button" data-carousel-prev aria-label="Previous case study"
-          class="w-9 h-9 rounded-full v2-glass flex items-center justify-center text-white/90 active:scale-95 hover:border-[#F35B1A] transition-all shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <div class="flex items-center gap-2.5">
-          <div class="flex items-center gap-1.5" role="tablist" aria-label="Case Studies">
-            <button type="button" data-carousel-dot aria-label="View case study 1" class="v2-carousel-dot is-active"></button>
-            <button type="button" data-carousel-dot aria-label="View case study 2" class="v2-carousel-dot"></button>
-            <button type="button" data-carousel-dot aria-label="View case study 3" class="v2-carousel-dot"></button>
-          </div>
-          <span data-carousel-counter class="text-[11px] font-medium tracking-[0.14em] text-white/55 tabular-nums">01 / 03</span>
+        <!-- Case 2: Squads Ventures -->
+        <div class="md:col-span-2 lg:col-span-1" data-motion="from-right-deep" data-motion-stagger="0.24">
+          <article class="group v2-hover-lift relative rounded-[26px] overflow-hidden border border-white/10 hover:border-[#F35B1A]/50 transition-all min-h-[300px] sm:min-h-[340px] lg:min-h-[390px] h-full flex flex-col justify-between p-7 bg-[#120C09]">
+            <img alt="Web optimization and speed — Squads Ventures" src="https://images.unsplash.com/photo-1797185854677-31abbb0318df?auto=format&amp;fit=crop&amp;w=800&amp;q=78" srcset="https://images.unsplash.com/photo-1797185854677-31abbb0318df?auto=format&amp;fit=crop&amp;w=520&amp;q=72 520w, https://images.unsplash.com/photo-1797185854677-31abbb0318df?auto=format&amp;fit=crop&amp;w=960&amp;q=80 960w" sizes="(max-width: 768px) 95vw, (max-width: 1024px) 48vw, 32vw" loading="lazy" decoding="async"
+              class="absolute inset-0 w-full h-full object-cover object-center opacity-45 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#090605] via-[#090605]/75 to-[#090605]/20"></div>
+
+            <div class="relative z-10 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F35B1A]">Squads Ventures</span>
+              <span class="px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-[11px] font-semibold text-white whitespace-nowrap">+40% Web Speed</span>
+            </div>
+
+            <div class="relative z-10 mt-auto">
+              <h3 class="text-2xl font-medium text-white leading-tight tracking-tight mb-3">
+                E-E-A-T Authority &amp; Internal Web Optimization
+              </h3>
+              <p class="text-xs text-[#A89E96] leading-relaxed mb-6">
+                +30 biographical landing pages across multiple CMS platforms, WPO across 5 websites (5s to 3s), and 2FA hardening.
+              </p>
+              <button type="button" onclick="openModal('modal-case-2')" class="v2-pill-btn v2-btn-cream">
+                <span>View case</span>
+                <span class="v2-arrow-circle">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </span>
+              </button>
+            </div>
+          </article>
         </div>
-        <button type="button" data-carousel-next aria-label="Next case study"
-          class="w-9 h-9 rounded-full v2-glass flex items-center justify-center text-white/90 active:scale-95 hover:border-[#F35B1A] transition-all shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-      </div>
+
       </div>
     </div>
   </section>
@@ -1817,7 +1775,7 @@
 
   <!-- Lenis Smooth Momentum Scroll + V2 Scrubbed Motion Engine -->
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script defer src="/assets/js/v2.js?v=15"></script>
+  <script defer src="/assets/js/v2.js?v=16"></script>
 </body>
 
 </html>

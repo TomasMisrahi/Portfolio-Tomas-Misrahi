@@ -307,74 +307,232 @@ if (!isFineDesktop) {
   setTimeout(revealTouchVisibleOrAbove, 260);
 }
 
-// 2B. Mobile Horizontal Carousels (AI Solutions & Case Studies — Swipe + Circular Prev/Next + Dots)
-document.querySelectorAll('[data-carousel-root]').forEach((root) => {
-  const track = root.querySelector('[data-carousel-track]');
-  if (!track) return;
-  const slides = Array.from(track.children);
-  if (slides.length < 2) return;
+// 2B. Mobile-Only Infinite Centered Snap Carousels (starts on center Card 2 with Card 1 left & Card 3 right)
+(function initMobileInfiniteCarousels() {
+  const tracks = Array.from(document.querySelectorAll('[data-carousel-track]'));
+  if (!tracks.length) return;
 
-  const prevBtn = root.querySelector('[data-carousel-prev]');
-  const nextBtn = root.querySelector('[data-carousel-next]');
-  const dots = Array.from(root.querySelectorAll('[data-carousel-dot]'));
-  const counterEl = root.querySelector('[data-carousel-counter]');
+  const states = tracks.map((track) => ({
+    track,
+    originals: Array.from(track.children),
+    mounted: false,
+    isTouching: false,
+    recenterTimer: null,
+    suppressWrap: false,
+  }));
 
-  let activeIdx = 0;
-  let scrollSyncRaf = null;
+  function centerSlideInstant(track, slideEl) {
+    if (!slideEl) return;
+    const targetLeft = Math.max(0, slideEl.offsetLeft - (track.clientWidth - slideEl.offsetWidth) / 2);
+    track.scrollLeft = targetLeft;
+  }
 
-  function updateIndicators(idx) {
-    activeIdx = idx;
-    dots.forEach((dot, i) => {
-      dot.classList.toggle('is-active', i === idx);
-      dot.setAttribute('aria-current', i === idx ? 'true' : 'false');
-    });
-    if (counterEl) {
-      counterEl.textContent = `0${idx + 1} / 0${slides.length}`;
+  function getSetWidth(track, count) {
+    const firstOrig = track.children[count];
+    const firstRightClone = track.children[count * 2];
+    if (firstOrig && firstRightClone) {
+      const span = firstRightClone.offsetLeft - firstOrig.offsetLeft;
+      if (span > 0) return span;
     }
+    return 0;
   }
 
-  function goToSlide(idx) {
-    const wrapped = (idx + slides.length) % slides.length;
-    const slide = slides[wrapped];
-    if (!slide) return;
-    const targetLeft = Math.max(0, slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2);
-    track.scrollTo({ left: targetLeft, behavior: 'smooth' });
-    updateIndicators(wrapped);
-  }
+  function recenterLoopIfNeeded(st) {
+    if (!st.mounted || st.isTouching || st.suppressWrap) return;
+    const { track, originals } = st;
+    const count = originals.length;
+    if (count < 2 || track.children.length < count * 3) return;
 
-  function syncActiveFromScroll() {
-    scrollSyncRaf = null;
+    const setWidth = getSetWidth(track, count);
+    if (setWidth <= 0) return;
+
     const center = track.scrollLeft + track.clientWidth / 2;
-    let closestIdx = 0;
+    let closestIdx = count + Math.floor(count / 2);
     let closestDist = Infinity;
-    for (let i = 0; i < slides.length; i++) {
-      const slideCenter = slides[i].offsetLeft + slides[i].offsetWidth / 2;
-      const dist = Math.abs(slideCenter - center);
+    for (let i = 0; i < track.children.length; i++) {
+      const child = track.children[i];
+      const childCenter = child.offsetLeft + child.offsetWidth / 2;
+      const dist = Math.abs(childCenter - center);
       if (dist < closestDist) {
         closestDist = dist;
         closestIdx = i;
       }
     }
-    if (closestIdx !== activeIdx) {
-      updateIndicators(closestIdx);
+
+    if (closestIdx < count) {
+      st.suppressWrap = true;
+      track.scrollLeft += setWidth;
+      requestAnimationFrame(() => {
+        st.suppressWrap = false;
+      });
+    } else if (closestIdx >= count * 2) {
+      st.suppressWrap = true;
+      track.scrollLeft -= setWidth;
+      requestAnimationFrame(() => {
+        st.suppressWrap = false;
+      });
     }
   }
 
-  track.addEventListener(
-    'scroll',
+  function mountInfinite(st) {
+    if (st.mounted) return;
+    const { track, originals } = st;
+    const count = originals.length;
+    if (count < 2) return;
+
+    const beforeFrag = document.createDocumentFragment();
+    const afterFrag = document.createDocumentFragment();
+
+    originals.forEach((node) => {
+      const cloneBefore = node.cloneNode(true);
+      cloneBefore.setAttribute('data-carousel-clone', '1');
+      cloneBefore.setAttribute('aria-hidden', 'true');
+      cloneBefore.classList.add('is-revealed');
+      beforeFrag.appendChild(cloneBefore);
+
+      const cloneAfter = node.cloneNode(true);
+      cloneAfter.setAttribute('data-carousel-clone', '1');
+      cloneAfter.setAttribute('aria-hidden', 'true');
+      cloneAfter.classList.add('is-revealed');
+      afterFrag.appendChild(cloneAfter);
+    });
+
+    track.insertBefore(beforeFrag, track.firstChild);
+    track.appendChild(afterFrag);
+    st.mounted = true;
+
+    // Position silently on the middle card of the center set (index = count + 1 for 3 cards)
+    const middleIndex = count + Math.floor(count / 2);
+    const positionCenter = () => {
+      if (!st.mounted) return;
+      centerSlideInstant(track, track.children[middleIndex]);
+    };
+    positionCenter();
+    requestAnimationFrame(positionCenter);
+  }
+
+  function unmountInfinite(st) {
+    if (!st.mounted) return;
+    const { track } = st;
+    track.querySelectorAll('[data-carousel-clone="1"]').forEach((el) => el.remove());
+    track.scrollLeft = 0;
+    st.mounted = false;
+  }
+
+  states.forEach((st) => {
+    const { track } = st;
+
+    const scheduleRecenter = (delay) => {
+      if (st.recenterTimer) clearTimeout(st.recenterTimer);
+      st.recenterTimer = setTimeout(() => recenterLoopIfNeeded(st), delay);
+    };
+
+    track.addEventListener(
+      'touchstart',
+      () => {
+        st.isTouching = true;
+        if (st.recenterTimer) clearTimeout(st.recenterTimer);
+      },
+      { passive: true }
+    );
+
+    track.addEventListener(
+      'touchend',
+      () => {
+        st.isTouching = false;
+        scheduleRecenter(180);
+      },
+      { passive: true }
+    );
+
+    track.addEventListener(
+      'touchcancel',
+      () => {
+        st.isTouching = false;
+        scheduleRecenter(180);
+      },
+      { passive: true }
+    );
+
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (!st.mounted || st.suppressWrap) return;
+        const count = st.originals.length;
+        const setWidth = getSetWidth(track, count);
+        // Immediate edge-guard if a fast fling approaches either outer wall
+        if (setWidth > 0 && !st.isTouching) {
+          const maxLeft = track.scrollWidth - track.clientWidth;
+          if (track.scrollLeft < 24) {
+            st.suppressWrap = true;
+            track.scrollLeft += setWidth;
+            requestAnimationFrame(() => {
+              st.suppressWrap = false;
+            });
+            return;
+          }
+          if (track.scrollLeft > maxLeft - 24) {
+            st.suppressWrap = true;
+            track.scrollLeft -= setWidth;
+            requestAnimationFrame(() => {
+              st.suppressWrap = false;
+            });
+            return;
+          }
+        }
+        if (!st.isTouching) {
+          scheduleRecenter(120);
+        }
+      },
+      { passive: true }
+    );
+
+    if ('onscrollend' in window) {
+      track.addEventListener(
+        'scrollend',
+        () => {
+          if (!st.isTouching) recenterLoopIfNeeded(st);
+        },
+        { passive: true }
+      );
+    }
+  });
+
+  function syncAllCarousels() {
+    const isMobileSlider = window.innerWidth < 768;
+    states.forEach((st) => {
+      if (isMobileSlider) {
+        mountInfinite(st);
+      } else {
+        unmountInfinite(st);
+      }
+    });
+  }
+
+  syncAllCarousels();
+  window.addEventListener('load', () => {
+    if (window.innerWidth < 768) {
+      states.forEach((st) => {
+        if (st.mounted) {
+          const middleIndex = st.originals.length + Math.floor(st.originals.length / 2);
+          if (st.track.scrollLeft === 0) {
+            centerSlideInstant(st.track, st.track.children[middleIndex]);
+          }
+        }
+      });
+    }
+  });
+
+  let carouselResizeTimer = null;
+  window.addEventListener(
+    'resize',
     () => {
-      if (scrollSyncRaf !== null) return;
-      scrollSyncRaf = requestAnimationFrame(syncActiveFromScroll);
+      if (carouselResizeTimer) clearTimeout(carouselResizeTimer);
+      carouselResizeTimer = setTimeout(syncAllCarousels, 150);
     },
     { passive: true }
   );
-
-  if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(activeIdx - 1));
-  if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(activeIdx + 1));
-  dots.forEach((dot, i) => dot.addEventListener('click', () => goToSlide(i)));
-
-  updateIndicators(0);
-});
+})();
 
 function snapMotionToScroll(targetY) {
   const atPageBottom = targetY + vh >= docHeight - 40;

@@ -482,22 +482,22 @@ html.v2-touch-lite [data-motion].is-revealed {
   will-change: auto;
 }
 
-/* Mobile-only Horizontal Snap Carousels (AI Solutions & Case Studies; desktop grid untouched) */
+/* Mobile-only Infinite Centered Snap Carousels (AI Solutions & Case Studies; desktop grid untouched) */
 @media (max-width: 767px) {
   .v2-mobile-carousel {
     display: flex !important;
     flex-wrap: nowrap;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    gap: 0.875rem;
+    gap: 0.75rem;
     margin-left: -1rem;
     margin-right: -1rem;
     padding-left: 1rem;
     padding-right: 1rem;
-    padding-bottom: 0.35rem;
+    padding-bottom: 0.25rem;
   }
 
   .v2-mobile-carousel::-webkit-scrollbar {
@@ -505,8 +505,8 @@ html.v2-touch-lite [data-motion].is-revealed {
   }
 
   .v2-mobile-carousel > [data-motion] {
-    flex: 0 0 86%;
-    width: 86%;
+    flex: 0 0 80%;
+    width: 80%;
     scroll-snap-align: center;
     scroll-snap-stop: always;
     opacity: 1 !important;
@@ -514,19 +514,6 @@ html.v2-touch-lite [data-motion].is-revealed {
     transition: none !important;
     will-change: auto !important;
   }
-}
-
-.v2-carousel-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background-color: rgba(255, 255, 255, 0.25);
-  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease;
-}
-
-.v2-carousel-dot.is-active {
-  width: 24px;
-  background-color: var(--accent-orange);
 }
 
 /* Disable heavy SVG Gaussian blur paths on mobile/tablet while preserving sharp dual border */
