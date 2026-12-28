@@ -1554,3 +1554,12 @@ if (v2Form) {
     }
   }
 })();
+
+// 10. Dynamic Copyright Year (auto-updates to 2027, 2028, ... on Jan 1 at 00:00)
+const currentYear = new Date().getFullYear();
+if (currentYear >= 2026) {
+  document.querySelectorAll('.v2-year').forEach((el) => {
+    el.textContent = String(currentYear);
+  });
+}
+
