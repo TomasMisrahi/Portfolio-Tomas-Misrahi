@@ -1,5 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <!-- T mayuscula + m minuscula en declive escalonado, sin fondo (naranja vibrante) -->
-  <path d="M6 13.5H31V20H21.8V43.5H15.2V20H6V13.5Z" fill="#FF6B2B" />
-  <path d="M25.5 31H31.5V34.3C32.9 31.9 35.3 30.5 38.3 30.5C41.2 30.5 43.3 31.8 44.3 34.2C45.8 31.8 48.4 30.5 51.3 30.5C55.9 30.5 58.5 33.6 58.5 38.7V50.5H52.3V39.7C52.3 36.9 51 35.6 48.8 35.6C46.5 35.6 45.1 37.1 45.1 40V50.5H38.9V39.7C38.9 36.9 37.6 35.6 35.4 35.6C33.1 35.6 31.7 37.1 31.7 40V50.5H25.5V31Z" fill="#FF6B2B" />
+  <style>
+    .tm-ink { fill: #120D0B; }
+    @media (prefers-color-scheme: dark) {
+      .tm-ink { fill: #FFFFFF; }
+    }
+  </style>
+  <!-- T mayuscula + m minuscula geometricas en linea de base, sin fondo ni borde + punto naranja -->
+  <path class="tm-ink" d="M1.5 16H23V22.4H15.6V48H8.9V22.4H1.5V16Z" />
+  <path class="tm-ink" d="M22.5 24H28V27.4C29.3 24.8 31.6 23.5 34.5 23.5C37.2 23.5 39 24.8 39.9 27.3C41.3 24.8 43.6 23.5 46.5 23.5C50.1 23.5 52.1 26.1 52.1 31V48H46.1V32.5C46.1 30.2 45 29.2 43.2 29.2C41.3 29.2 40.3 30.5 40.3 33.1V48H34.3V32.5C34.3 30.2 33.2 29.2 31.4 29.2C29.5 29.2 28.5 30.5 28.5 33.1V48H22.5V24Z" />
+  <circle cx="58.4" cy="43.8" r="4.2" fill="#F35B1A" />
 </svg>
